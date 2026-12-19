@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171714" />
+    <title>Delulu 大飯店｜一至三樓・午夜放映</title>
+    <script type="module" crossorigin src="./assets/index-CwHFOF-P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B8ELn-LR.css">
+  </head>
+  <body>
+    <main id="game">
+      <div id="scene" aria-label="Delulu 大飯店探索場景"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="crosshair" aria-hidden="true"><i></i></div>
+      <aside class="hud">
+        <div class="brand">DELULU GRAND HOTEL</div>
+        <div class="hud-line"><span>所在位置</span><b id="location">南側正門</b></div>
+        <div class="hud-line"><span>異常紀錄 <small>J</small></span><b id="record-count">0</b></div>
+        <div class="hud-line timer"><span>探索時間</span><b id="stay-time">00:00:00.00</b></div>
+      </aside>
+      <div id="hearts" role="img"></div>
+      <div id="frozen" hidden></div>
+      <div id="sting"></div>
+      <section id="game-over" hidden>
+        <div>DELULU　 GRAND HOTEL　 ·　 1928</div><h2>本次住宿結束</h2>
+        <p>GAME OVER</p>
+        <p>異常紀錄　<strong></strong>　已保留</p>
+        <button type="button" id="return-to-hotel">重新入住　·　10 ♥</button>
+      </section>
+      <div id="hint" class="hint">南側正門</div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div class="touch-layer" id="touch-layer" hidden>
+        <div id="stick" aria-hidden="true"><i></i></div>
+        <button type="button" id="register" aria-label="住宿紀錄">紀錄</button>
+        <button type="button" id="question" hidden>詢問</button>
+        <button type="button" id="pause" aria-label="暫停與設定">暫停</button>
+        <button type="button" id="camcorder" aria-label="拿出或收起 V8 攝影機" aria-pressed="false">V8</button>
+        <button type="button" id="shutter" hidden>拍照</button>
+        <div class="actions">
+          <button type="button" id="listen" hidden>廣播</button>
+          <button type="button" id="sit" hidden>坐下</button>
+          <button type="button" id="brisk" aria-pressed="false">快走</button>
+          <button type="button" id="jump">跳躍</button>
+        </div>
+      </div>
+      <section id="folio" hidden aria-label="住宿紀錄">
+        <article>
+          <header>DELULU　GRAND　HOTEL　 ·　 1928</header>
+          <button type="button" aria-label="關閉住宿紀錄">×</button>
+          <h2>住宿紀錄 <strong></strong></h2>
+          <p class="stay-clock"></p>
+          <div id="bonus-tape" hidden></div>
+          <div class="floor-counts" aria-label="各樓層進度"></div>
+          <div class="certificate" hidden>
+            <div>✦　GUEST REGISTER　✦</div><h3>已集滿 30 枚印章</h3>
+            <time></time>
+            <div><button type="button" id="credits-replay">看片尾</button>
+            <button type="button" id="receipt-open">通關圖卡</button>
+            <button type="button" id="new-run">挑戰最快紀錄</button></div>
+          </div>
+          <ol></ol><footer></footer>
+        </article>
+      </section>
+      <section id="start-panel" class="start-panel">
+        <div class="eyebrow">D E L U L U　／　G R A N D　 H O T E L　 ·　1 9 2 8</div>
+        <h1>Delulu 大飯店</h1>
+        <p>32 處異常任找 30 處　·　用 V8 定住員工</p>
+        <div class="controls">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動</span>
+          <span>滑鼠或方向鍵轉頭</span>
+          <span><kbd>Shift</kbd> 快走</span>
+          <span><kbd>Space</kbd> 跳躍</span>
+          <span><kbd>V</kbd> V8 攝影機　<kbd>P</kbd> 拍照</span>
+          <span><kbd>J</kbd> 住宿紀錄</span>
+          <span><kbd>Esc</kbd> 暫停</span>
+        </div>
+        <div class="touch-only instructions">左側滑動移動　·　右側滑動轉頭<br>V8 照住員工　·　點哈瓦那問線索</div>
+        <details class="settings"><summary>畫質與轉頭速度</summary><label class="quality">畫質
+          <select id="quality" aria-label="畫質">
+            <option value="auto">自動</option><option value="high">高</option>
+            <option value="medium">中</option><option value="low">低</option>
+          </select><output id="current-tier"></output>
+        </label>
+        <label>轉頭速度 <input id="look-speed" type="range" min="35" max="130" value="65" step="5"> <output id="look-value">65%</output></label>
+        <label class="tilt"><input type="checkbox" id="tilt" checked> 被螫傷時輕微傾斜</label>
+        </details>
+        <button type="button" id="lobby-music" aria-pressed="false">▷　蜂蜜色失憶</button>
+        <div class="check-in">
+          <label class="signature" for="guest-name">
+            <span>住客簽名</span>
+            <input id="guest-name" type="text" maxlength="24" required autocomplete="off"
+              placeholder="輸入你的暱稱" enterkeyhint="go" spellcheck="false" />
+          </label>
+          <button id="start-button" disabled type="button">進入飯店</button>
+        </div>
+        
+      </section>
+      <div class="version-tag"></div>
+      <section id="rotate" class="touch-only">
+        <div class="eyebrow">DELULU GRAND HOTEL · 1928</div>
+        <svg width="84" height="84" viewBox="0 0 84 84" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+          <rect x="10" y="31" width="64" height="34" rx="5"/><path d="M65 31v34M20 22q8-14 25-10l11 5m-6-11 6 11-11 4"/>
+        </svg><strong>請將手機橫放</strong><span>旋轉螢幕後即可探索飯店</span>
+      </section>
+    </main>
+  </body>
+</html>
