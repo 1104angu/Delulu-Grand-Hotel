@@ -20,8 +20,8 @@
     <meta name="twitter:image" content="https://1104angu.github.io/Delulu-Grand-Hotel/og.jpg" />
     <meta name="twitter:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" />
     <title>Delulu 大飯店｜一至三樓・午夜放映</title>
-    <script type="module" crossorigin src="./assets/index-FoPc0FIL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-S71ZsYm6.css">
+    <script type="module" crossorigin src="./assets/index-IuvN0w7d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css">
   </head>
   <body>
     <main id="game">
@@ -60,7 +60,16 @@
           <button type="button" id="jump">跳躍</button>
         </div>
       </div>
-      <section id="folio" hidden aria-label="住宿紀錄">
+      <button type="button" id="map-open" hidden aria-controls="folio" aria-haspopup="dialog" aria-label="開啟所在樓層地圖">
+        <svg viewBox="0 0 28 26" width="25" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <path d="m2 6 8-3 8 3 8-3v17l-8 3-8-3-8 3Z" fill="currentColor" fill-opacity=".09"/>
+          <path d="M10 3v17m8-14v17" opacity=".65"/>
+          <path d="m5 16 3-3 4 1 3-4" stroke-dasharray="1 2" stroke-linecap="round"/>
+          <path d="m20 10 2-3 2 3-2 4Z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>地圖</span><kbd>M</kbd>
+      </button>
+      <section id="folio" role="dialog" hidden aria-label="住宿紀錄">
         <article>
           <header>DELULU　GRAND　HOTEL　 ·　 1928</header>
           <button type="button" aria-label="關閉住宿紀錄">×</button>
@@ -93,10 +102,11 @@
           <span><kbd>Shift</kbd> 快走</span>
           <span><kbd>Space</kbd> 跳躍</span>
           <span><kbd>V</kbd> V8 攝影機　右鍵拍照　<kbd>P</kbd> 定住一人 30 秒</span>
-          <span><kbd>J</kbd> 地圖與紀錄</span>
+          <span><kbd>M</kbd> 地圖</span>
+            <span><kbd>J</kbd> 住宿紀錄</span>
           <span><kbd>Esc</kbd> 暫停</span>
         </div>
-        <div class="touch-only instructions">左側滑動移動　·　右側滑動轉頭<br>V8 照住員工　·　點紀錄看地圖　·　點哈瓦那問線索</div>
+        <div class="touch-only instructions">左側滑動移動　·　右側滑動轉頭<br>V8 照住員工　·　左下角看地圖　·　點哈瓦那問線索</div>
         <details class="settings"><summary>畫質與轉頭速度</summary><label class="quality">畫質
           <select id="quality" aria-label="畫質">
             <option value="auto">自動</option><option value="high">高</option>
