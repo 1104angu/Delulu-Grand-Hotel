@@ -55,3 +55,26 @@ test('empty landing longer than 12s expires',()=>{const {tick,a}=pursuit();tick(
 test('safe room, reset or a broken pursuit clears chain',()=>{for(let i=0;i<3;i++){const {tick,a}=pursuit();tick(1,1,[0,1,2]);if(!i)tick(1.5,1,[],false,true);if(i===1)a.endChase();if(i===2)tick(5,1,[]);tick(5.1,2,[4]);assert(!a.earned.parade)}});
 test('no duplicate when returning to previous floor',()=>{const {tick,a}=pursuit();tick(1,1,[0,1]);tick(2,2,[3]);tick(3,1,[0,1]);assert(!a.earned.parade)});
 
+
+
+import {publicRows} from '../assets/angu/room.js';
+const headers='時間戳記,名字,留言,隱藏\r\n';
+test('show public posts in reverse order and omit timestamps',()=>{
+ assert.deepEqual(publicRows('\uFEFF'+headers+'t,A,first,\r\nx,,second,FALSE\r\nx,B,third,否'),[{by:'B',body:'third'},{by:'匿名住客',body:'second'},{by:'A',body:'first'}])
+});
+test('never show checked, hidden or unknown flags',()=>{
+ for(const val of ['TRUE','真','是','x','1','隱藏','未知',' ☑ '])assert.deepEqual(publicRows(headers+'t,A,private,'+val),[])
+});
+test('newlines, commas and quote escapes stay in the same message',()=>{
+ assert.deepEqual(publicRows(headers+'t,"A,B","hi,\r\n""there""",\r\nt,C,"secret,\nline",TRUE'),[{by:'A,B',body:'hi,\r\n"there"'}])
+});
+test('empty sheet and dropped flag cells show no messages',()=>{
+ assert.deepEqual(publicRows(headers+',,,\r\nt,test,missing flag\r\n'),[])
+});
+test('reject missing or duplicate moderation columns, login pages and broken CSV',()=>{
+ for(const v of ['名字,留言\nA,B','名字,留言,隱藏,隱藏\nA,B,,TRUE','<html>sign in</html>',headers+'t,A,"bad,'])assert.throws(()=>publicRows(v))
+});
+test('read by exact labels even after reordering, never project other fields',()=>{
+ assert.deepEqual(publicRows('留言,其他,隱藏,名字\n文字,私人內容,0,某某'),[{by:'某某',body:'文字'}])
+});
+

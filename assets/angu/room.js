@@ -8,8 +8,8 @@ export const tracks={
   roof:'',    // 謝幕
   thanks:''  // 安谷的錄音，首次進房自動播放，之後可在卡帶機重播
 };
-export {hotelRules,installAlbum,createStudio,connectHotel};
-export const styles="\n#folio:not(.quick-map) #guest-map nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:3px;box-sizing:border-box}\n#folio:not(.quick-map) #guest-map nav button{min-width:0;width:auto;padding-inline:2px;letter-spacing:normal;white-space:nowrap}\n#folio.quick-map .ang-tab,#folio .ang-ledger[hidden],#folio.ang-reading article>ol,#folio.ang-reading article>footer,#folio.ang-reading .certificate,#folio.ang-reading .floor-counts,#folio.ang-reading #bonus-tape{display:none!important}\n#folio #guest-map .ang-ledger{color:#412a1b;text-align:left;font:14px/1.6 \"Microsoft JhengHei\",sans-serif;letter-spacing:.035em;padding:7px 0 0}\n.ang-ledger .ang-row,.ang-ledger .ang-title,.ang-ledger .ang-copy,.ang-note,.ang-note div{box-sizing:border-box}\n.ang-title{display:flex;align-items:center;justify-content:space-between;font:700 17px/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.16em;padding:9px 5px;border-bottom:3px double #97754b}\n.ang-title b{font:italic bold 18px Georgia,serif;color:#70452d}\n.ang-ledger .ang-row{display:grid;grid-template-columns:clamp(44px,11vw,70px) 1fr max-content;gap:clamp(7px,1.4vw,16px);align-items:center;border-bottom:1px dashed #96693280;padding:10px 2px;background:transparent}\n.ang-row.done{color:#233f33;background:linear-gradient(90deg,#eac17b24,transparent)}\n.ang-medal{display:block;position:static;max-width:100%;width:100%;height:auto;aspect-ratio:1}\n.ang-copy{font-size:clamp(12px,2vw,14px);color:#684b34;line-height:1.55}\n.ang-copy strong{display:flex;align-items:center;gap:9px;margin:0 0 2px;color:#442b1f;font:700 clamp(15px,2.7vw,18px)/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.07em}\n.ang-copy small{font:600 11px/1.3 \"Microsoft JhengHei\";border:1px solid currentColor;border-radius:3px;padding:1px 4px;color:#805938}\n.ang-state{min-width:55px;text-align:right;color:#755636;display:grid;justify-items:end;font:600 14px/1.4 Georgia,\"Microsoft JhengHei\",serif}\n.ang-state b{color:inherit;font-size:14px}\n.ang-state time{font:11px/1.5 Georgia;letter-spacing:.04em}\n.ang-state progress{width:53px;height:5px;accent-color:#926537;margin-top:4px}\n.done .ang-state{color:#265342}\n.ang-foot{font:12px/1.6 \"Microsoft JhengHei\";color:#785831;text-align:center;padding:12px 0}\n.ang-note{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;width:max-content;max-width:94vw;z-index:2147483646;display:flex;gap:13px;align-items:center;padding:9px 27px 9px 12px;color:#ffe4a0;background:linear-gradient(112deg,#0b302c,#1c423b 54%,#142c26);border:1px solid #c99451;box-shadow:0 7px 22px #160c063b,inset 0 0 0 4px #13261e,inset 0 0 0 5px #cda5649c;pointer-events:none;opacity:0;transform:translate(-50%,-14px);transition:opacity .28s,transform .35s;font:14px/1.5 \"Microsoft JhengHei\",sans-serif}\n.ang-note.show{opacity:1;transform:translate(-50%,0)}\n.ang-note .ang-medal{width:54px}\n.ang-note small{display:block;font-size:11px;letter-spacing:.18em}\n.ang-note strong{color:#fff3d7;font-size:18px;letter-spacing:.1em}\n@media(max-height:520px){.ang-note{top:6px;padding:6px 16px 6px 10px}.ang-note .ang-medal{width:39px}.ang-note strong{font-size:15px}.ang-ledger .ang-row{grid-template-columns:42px 1fr max-content;padding:5px 0}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:none}}\n\r\n\n#folio.quick-map #guest-map nav button:nth-child(5){display:none!important}\n\n.ang-room,.ang-detail{position:fixed;inset:0;z-index:2147483600;color:#fae8bf;background:#311e17;font:16px/1.5 \"Microsoft JhengHei\",sans-serif;isolation:isolate;user-select:none}\n.ang-room [hidden],.ang-room[hidden],#game button.ang-door[hidden]{display:none!important}\n.ang-room *{box-sizing:border-box}\n.ang-stage,.ang-stage canvas{position:absolute!important;display:block;inset:0;width:100%!important;height:100%!important;touch-action:none}\n.ang-stage{cursor:grab}\n.ang-stage canvas:active{cursor:grabbing}\n.ang-stage:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 48%,#ffc5700a 20%,#2a0f1233 80%,#13071588)}\n.ang-stage.demo{background:radial-gradient(ellipse at 35% 40%,#e8b371,#5a3021 60%,#291a14)}\n.ang-room button,#game button.ang-door{all:unset;display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:40px;color:#ffe9bc;background:#211812e6;border:1px solid #d5aa66a6;border-radius:4px;cursor:pointer;padding:7px 17px;font:600 14px/1.4 \"Microsoft JhengHei\";letter-spacing:.1em;touch-action:manipulation;pointer-events:auto}\n#game button.ang-door{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:110}\n.ang-room button:hover,.ang-room button:focus-visible,#game button.ang-door:hover{background:#573b26;border-color:#ffe2a4;outline:1px solid #f4dca2}\n.ang-ledge,.ang-actions{display:flex;position:absolute;align-items:center;justify-content:space-between;gap:12px;z-index:4;top:0;left:0;width:100%;padding:18px max(18px,env(safe-area-inset-left));pointer-events:none}\n.ang-ledge span{font-size:17px;letter-spacing:.16em;font-weight:700;text-shadow:0 1px 7px #260f02}\n.ang-actions{top:auto;bottom:2%;justify-content:center}\n.ang-detail{display:grid;place-items:center;padding:12px;background:#190e09b8;backdrop-filter:blur(5px)}\n.ang-deck{width:min(700px,96vw);background:radial-gradient(circle at top left,#724936,#39251e);border:1px solid #c9965e;border-radius:12px;box-shadow:inset 0 0 0 4px #372014,0 28px 80px #180d0b99;padding:18px 22px 22px;max-height:95dvh;overflow:auto}\n.ang-deck .ang-ledge{position:relative;padding:0 0 15px;border-bottom:1px solid #f0cb873d;margin-bottom:16px}\n.ang-screen{color:#b69767;text-align:center;overflow:auto;padding:12px;background:#141914;border:9px solid #271813;border-radius:9px;box-shadow:inset 0 0 22px #0e0a07}\n.ang-screen img{display:block;max-width:100%;margin:auto}\n.ang-screen strong{font-size:26px;display:block;margin:10vh 0 0}\n.ang-screen p{margin:1em 0 10vh;color:#f0d7af}\n.ang-player{display:grid;grid-template-columns:1.23fr 1fr;gap:20px}\n.ang-tray,.ang-tape-list{display:flex;flex-direction:column;gap:5px;min-width:0}\n.ang-tray{border:1px solid #26150c;background:#281b16;padding:16px;border-radius:5px;text-align:center;justify-content:center}\n.ang-tray p{color:#edd9ae;margin:9px auto;font-size:14px}\n.ang-tray audio{display:block;width:100%;height:36px;min-width:0}\n.ang-tray small{color:#eac286}\n.ang-tape{background:var(--tape,#925239);border:7px solid #161410;box-shadow:inset 0 0 0 2px #efdfb657,0 4px 0 #130c07;aspect-ratio:1.68;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;border-radius:7px;padding:5px 8px 15px}\n.ang-tape strong{display:block;background:repeating-linear-gradient(#f4e5c7 0px,#f4e5c7 14px,#ba926a 15px);color:#372c20;width:90%;font:700 17px/2 \"Microsoft JhengHei\";letter-spacing:.12em;transform:rotate(-1deg)}\n.ang-reels{display:flex;align-items:center;justify-content:space-between;width:75%;background:#161510;padding:4px;border-radius:100px}\n.ang-reels i{display:block;width:22%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#f4e1b6 0 14deg,#625440 14deg 60deg);border:4px solid #f4e1b6;box-shadow:inset 0 0 0 4px #2b231b80}\n.spin .ang-reels i{animation:angu-spin 2.6s linear infinite}\n@keyframes angu-spin{to{transform:rotate(360deg)}}\n.ang-tape-list button{display:grid;grid-template-columns:39px 1fr auto;gap:11px;padding:6px 10px;font-size:14px;border-color:#c989583b;color:#f2dcb8;letter-spacing:.06em}\n.ang-tape-list button[aria-pressed=true]{background:#e8c387;color:#332014}\n.ang-art{display:grid;place-items:center;height:37px;width:37px;border-radius:2px;font:italic 17px Georgia;color:#ffe3b3;background:var(--cover);position:relative;overflow:hidden}\n.ang-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n@media(max-height:490px){.ang-deck{padding:10px 16px 14px}.ang-deck .ang-ledge{padding-bottom:6px;margin-bottom:7px}.ang-tray{padding:5px 10px}.ang-tray p{margin:2px}.ang-tape{width:200px;max-width:100%;margin:auto;gap:6px}.ang-tape-list button{padding:2px 6px;min-height:33px}.ang-art{height:28px;width:28px}.ang-room .ang-ledge{padding-top:4px}.ang-actions{padding-bottom:5px}}\n@media(max-width:510px){.ang-player{grid-template-columns:1fr}.ang-tape{max-width:230px;width:100%;margin:auto}.ang-tape-list button{min-height:34px;padding:4px 8px}.ang-art{height:27px;width:27px}.ang-deck{padding:14px}.ang-room .ang-ledge span{font-size:14px}}\n@media(prefers-reduced-motion:reduce){.spin .ang-reels i{animation:none}}\n\r\n\n.ang-screen canvas{display:block;width:100%;height:auto}\n.ang-deck:has(.ang-screen:not([hidden])){width:min(1150px,96vw)}\n.ang-purr{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:#fff2c4;background:#1c291df2;border:1px solid #c3a273;z-index:24;padding:10px 22px;border-radius:30px;font-size:16px;white-space:nowrap;letter-spacing:.08em;pointer-events:none}\n@media(max-width:530px){.ang-actions{gap:6px}.ang-actions button{font-size:13px;padding:7px 10px}}\n\n.ang-walk{display:none;position:absolute;left:max(14px,env(safe-area-inset-left));bottom:26%;z-index:4;gap:7px;flex-direction:column}\n.ang-walk button{font-size:19px;width:45px;height:45px;touch-action:none;user-select:none}\n@media(pointer:coarse){.ang-walk{display:flex}}\n\n.ang-note{left:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));transform:translateY(calc(100% + 30px));transition:opacity .26s ease-out,transform .4s cubic-bezier(.2,.8,.2,1);min-width:254px;min-height:82px;padding:10px 22px 10px 14px;gap:14px;border-radius:5px;box-shadow:0 6px 26px #0613118a,inset 0 0 0 3px #122a24,inset 0 0 0 4px #a980464c}\n.ang-note.show{transform:translateY(0)}\n.ang-note small{color:#e3c18b}\n.ang-note strong{color:#fcf3df}\n.ang-note .ang-medal{width:55px;flex:none}\n.touch .ang-note{bottom:calc(143px + env(safe-area-inset-bottom));right:max(9px,env(safe-area-inset-right))}\n@media(max-height:480px){.ang-note{min-height:52px;min-width:184px;gap:8px;padding:7px 15px 7px 9px}.ang-note .ang-medal{width:38px}.ang-note strong{font-size:14px}.ang-note small{font-size:10px}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:opacity .2s}}\n#folio .ang-copy strong{font-size:clamp(14px,2.4vw,17px)}\n#folio .ang-state time{display:block;font:11px/1.5 Georgia;margin:0}\n.ang-awards{border-top:1px dashed #86623e85;margin:10px 0 0;padding:9px 0;color:#493424;font:14px/1.5 \"Microsoft JhengHei\",sans-serif;text-align:left}\n.ang-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0}\n.ang-awards>small{display:block;font-size:12px;line-height:1.5;color:#705336}\n#ending .ang-awards button,.ang-awards button,#guest-map .ang-album-export,.ang-export button,.ang-export a{background:#1d4339;color:#fff0cf;letter-spacing:.035em;display:inline-flex;cursor:pointer;min-height:36px;align-items:center;justify-content:center;text-decoration:none;border:1px solid #8a633b;font:600 13px/1.4 \"Microsoft JhengHei\",sans-serif;padding:7px 12px;border-radius:3px}\n#ending .paper .ang-badges button,.ang-badges button{flex-direction:column;color:#55371d;min-width:0;padding:2px 1px;background:none;border:0;gap:4px;font-size:11px;line-height:1.35}\n#ending .paper .ang-badges button:hover,.ang-badges button:hover{background:#9e7d4320;filter:none}\n.ang-badges .ang-medal{width:clamp(34px,6.5vh,60px)}\n#folio #guest-map .ang-album-export{display:flex;margin:2px auto 7px}\n.ang-export[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;width:min(96vw,640px);height:min(94dvh,940px);max-height:98vh;max-width:98vw;margin:auto;box-sizing:border-box;overflow:auto;border:1px solid #bd975b;background:#112b28;color:#f5e5be;box-shadow:0 20px 70px #0008;padding:13px 16px 10px;font:15px/1.4 \"Microsoft JhengHei\",sans-serif;pointer-events:auto}\n.ang-export::backdrop{background:#060e0ed6;backdrop-filter:blur(5px)}\n.ang-ctrl,.ang-sharebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-image{width:100%;height:100%;object-fit:contain;min-height:0}\n.ang-export a{background:#f4d291;color:#1b342a;border-color:#ffe8be}\n.ang-export a:not([href]){opacity:.52;pointer-events:none}\n.ang-export button[hidden],.ang-export label[hidden]{display:none!important}\n.ang-sharebar label{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto}\n.ang-sharebar input{accent-color:#b28242;width:17px;height:17px}\n.ang-sharemsg{color:#f1ce86;font-size:13px}\n@media(max-height:480px){.ang-export[open]{padding:5px 10px;gap:4px;height:98dvh;width:min(96vw,660px);grid-template-rows:auto 1fr auto;grid-template-columns:1fr minmax(160px,34%)}.ang-image{grid-row:1/4;grid-column:1}.ang-ctrl,.ang-sharebar{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}.ang-ctrl b{padding:7px}.ang-sharebar label{margin:0 auto}}\n\r\n\n.ang-badges{grid-template-columns:repeat(6,minmax(0,1fr))}#ending .paper .ang-badges button span{display:none}#ending .ang-awards .ang-medal{width:clamp(30px,5vh,45px)}\n\n.ang-click:not([hidden]){position:fixed;z-index:2147483644;pointer-events:none;top:24%;left:50%;transform:translateX(-50%);display:grid;gap:4px;justify-items:center;white-space:nowrap;font:16px/1.55 \"Microsoft JhengHei\";color:#fff0d0;background:linear-gradient(90deg,transparent,#0f1614dc 14%,#0f1614dc 86%,transparent);padding:9px 42px 13px;animation:angu-click 4.3s ease both}\n.ang-click b{font-size:22px;letter-spacing:.24em}.ang-click span{font-size:14px;letter-spacing:.1em}\n@keyframes angu-click{0%{opacity:0}6%,80%{opacity:1}100%{opacity:0}}\n@media(max-height:450px){.ang-click:not([hidden]){top:15%;padding:4px 28px;font-size:13px}.ang-click b{font-size:17px}.ang-click span{font-size:12px}}\n\n@media(max-width:900px){body:has(.ang-room:not([hidden])) .ang-note{bottom:calc(88px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}}\n@media(max-width:670px){body:has(.ang-room:not([hidden])) .ang-purr{bottom:40%}}\n#folio.ang-reading article>:is(.floor-counts,.certificate){display:none!important}\n.ang-export,.ang-room{font-family:\"Microsoft JhengHei\",sans-serif}\n";
+export {publicRows,hotelRules,installAlbum,createStudio,connectHotel};
+export const styles="\n#folio:not(.quick-map) #guest-map nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:3px;box-sizing:border-box}\n#folio:not(.quick-map) #guest-map nav button{min-width:0;width:auto;padding-inline:2px;letter-spacing:normal;white-space:nowrap}\n#folio.quick-map .ang-tab,#folio .ang-ledger[hidden],#folio.ang-reading article>ol,#folio.ang-reading article>footer,#folio.ang-reading .certificate,#folio.ang-reading .floor-counts,#folio.ang-reading #bonus-tape{display:none!important}\n#folio #guest-map .ang-ledger{color:#412a1b;text-align:left;font:14px/1.6 \"Microsoft JhengHei\",sans-serif;letter-spacing:.035em;padding:7px 0 0}\n.ang-ledger .ang-row,.ang-ledger .ang-title,.ang-ledger .ang-copy,.ang-note,.ang-note div{box-sizing:border-box}\n.ang-title{display:flex;align-items:center;justify-content:space-between;font:700 17px/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.16em;padding:9px 5px;border-bottom:3px double #97754b}\n.ang-title b{font:italic bold 18px Georgia,serif;color:#70452d}\n.ang-ledger .ang-row{display:grid;grid-template-columns:clamp(44px,11vw,70px) 1fr max-content;gap:clamp(7px,1.4vw,16px);align-items:center;border-bottom:1px dashed #96693280;padding:10px 2px;background:transparent}\n.ang-row.done{color:#233f33;background:linear-gradient(90deg,#eac17b24,transparent)}\n.ang-medal{display:block;position:static;max-width:100%;width:100%;height:auto;aspect-ratio:1}\n.ang-copy{font-size:clamp(12px,2vw,14px);color:#684b34;line-height:1.55}\n.ang-copy strong{display:flex;align-items:center;gap:9px;margin:0 0 2px;color:#442b1f;font:700 clamp(15px,2.7vw,18px)/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.07em}\n.ang-copy small{font:600 11px/1.3 \"Microsoft JhengHei\";border:1px solid currentColor;border-radius:3px;padding:1px 4px;color:#805938}\n.ang-state{min-width:55px;text-align:right;color:#755636;display:grid;justify-items:end;font:600 14px/1.4 Georgia,\"Microsoft JhengHei\",serif}\n.ang-state b{color:inherit;font-size:14px}\n.ang-state time{font:11px/1.5 Georgia;letter-spacing:.04em}\n.ang-state progress{width:53px;height:5px;accent-color:#926537;margin-top:4px}\n.done .ang-state{color:#265342}\n.ang-foot{font:12px/1.6 \"Microsoft JhengHei\";color:#785831;text-align:center;padding:12px 0}\n.ang-note{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;width:max-content;max-width:94vw;z-index:2147483646;display:flex;gap:13px;align-items:center;padding:9px 27px 9px 12px;color:#ffe4a0;background:linear-gradient(112deg,#0b302c,#1c423b 54%,#142c26);border:1px solid #c99451;box-shadow:0 7px 22px #160c063b,inset 0 0 0 4px #13261e,inset 0 0 0 5px #cda5649c;pointer-events:none;opacity:0;transform:translate(-50%,-14px);transition:opacity .28s,transform .35s;font:14px/1.5 \"Microsoft JhengHei\",sans-serif}\n.ang-note.show{opacity:1;transform:translate(-50%,0)}\n.ang-note .ang-medal{width:54px}\n.ang-note small{display:block;font-size:11px;letter-spacing:.18em}\n.ang-note strong{color:#fff3d7;font-size:18px;letter-spacing:.1em}\n@media(max-height:520px){.ang-note{top:6px;padding:6px 16px 6px 10px}.ang-note .ang-medal{width:39px}.ang-note strong{font-size:15px}.ang-ledger .ang-row{grid-template-columns:42px 1fr max-content;padding:5px 0}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:none}}\n\r\n\n#folio.quick-map #guest-map nav button:nth-child(5){display:none!important}\n\n.ang-room,.ang-detail{position:fixed;inset:0;z-index:2147483600;color:#fae8bf;background:#311e17;font:16px/1.5 \"Microsoft JhengHei\",sans-serif;isolation:isolate;user-select:none}\n.ang-room [hidden],.ang-room[hidden],#game button.ang-door[hidden]{display:none!important}\n.ang-room *{box-sizing:border-box}\n.ang-stage,.ang-stage canvas{position:absolute!important;display:block;inset:0;width:100%!important;height:100%!important;touch-action:none}\n.ang-stage{cursor:grab}\n.ang-stage canvas:active{cursor:grabbing}\n.ang-stage:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 48%,#ffc5700a 20%,#2a0f1233 80%,#13071588)}\n.ang-stage.demo{background:radial-gradient(ellipse at 35% 40%,#e8b371,#5a3021 60%,#291a14)}\n.ang-room button,#game button.ang-door{all:unset;display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:40px;color:#ffe9bc;background:#211812e6;border:1px solid #d5aa66a6;border-radius:4px;cursor:pointer;padding:7px 17px;font:600 14px/1.4 \"Microsoft JhengHei\";letter-spacing:.1em;touch-action:manipulation;pointer-events:auto}\n#game button.ang-door{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:110}\n.ang-room button:hover,.ang-room button:focus-visible,#game button.ang-door:hover{background:#573b26;border-color:#ffe2a4;outline:1px solid #f4dca2}\n.ang-ledge,.ang-actions{display:flex;position:absolute;align-items:center;justify-content:space-between;gap:12px;z-index:4;top:0;left:0;width:100%;padding:18px max(18px,env(safe-area-inset-left));pointer-events:none}\n.ang-ledge span{font-size:17px;letter-spacing:.16em;font-weight:700;text-shadow:0 1px 7px #260f02}\n.ang-actions{top:auto;bottom:2%;justify-content:center}\n.ang-detail{display:grid;place-items:center;padding:12px;background:#190e09b8;backdrop-filter:blur(5px)}\n.ang-deck{width:min(700px,96vw);background:radial-gradient(circle at top left,#724936,#39251e);border:1px solid #c9965e;border-radius:12px;box-shadow:inset 0 0 0 4px #372014,0 28px 80px #180d0b99;padding:18px 22px 22px;max-height:95dvh;overflow:auto}\n.ang-deck .ang-ledge{position:relative;padding:0 0 15px;border-bottom:1px solid #f0cb873d;margin-bottom:16px}\n.ang-screen{color:#b69767;text-align:center;overflow:auto;padding:12px;background:#141914;border:9px solid #271813;border-radius:9px;box-shadow:inset 0 0 22px #0e0a07}\n.ang-screen img{display:block;max-width:100%;margin:auto}\n.ang-screen strong{font-size:26px;display:block;margin:10vh 0 0}\n.ang-screen p{margin:1em 0 10vh;color:#f0d7af}\n.ang-player{display:grid;grid-template-columns:1.23fr 1fr;gap:20px}\n.ang-tray,.ang-tape-list{display:flex;flex-direction:column;gap:5px;min-width:0}\n.ang-tray{border:1px solid #26150c;background:#281b16;padding:16px;border-radius:5px;text-align:center;justify-content:center}\n.ang-tray p{color:#edd9ae;margin:9px auto;font-size:14px}\n.ang-tray audio{display:block;width:100%;height:36px;min-width:0}\n.ang-tray small{color:#eac286}\n.ang-tape{background:var(--tape,#925239);border:7px solid #161410;box-shadow:inset 0 0 0 2px #efdfb657,0 4px 0 #130c07;aspect-ratio:1.68;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;border-radius:7px;padding:5px 8px 15px}\n.ang-tape strong{display:block;background:repeating-linear-gradient(#f4e5c7 0px,#f4e5c7 14px,#ba926a 15px);color:#372c20;width:90%;font:700 17px/2 \"Microsoft JhengHei\";letter-spacing:.12em;transform:rotate(-1deg)}\n.ang-reels{display:flex;align-items:center;justify-content:space-between;width:75%;background:#161510;padding:4px;border-radius:100px}\n.ang-reels i{display:block;width:22%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#f4e1b6 0 14deg,#625440 14deg 60deg);border:4px solid #f4e1b6;box-shadow:inset 0 0 0 4px #2b231b80}\n.spin .ang-reels i{animation:angu-spin 2.6s linear infinite}\n@keyframes angu-spin{to{transform:rotate(360deg)}}\n.ang-tape-list button{display:grid;grid-template-columns:39px 1fr auto;gap:11px;padding:6px 10px;font-size:14px;border-color:#c989583b;color:#f2dcb8;letter-spacing:.06em}\n.ang-tape-list button[aria-pressed=true]{background:#e8c387;color:#332014}\n.ang-art{display:grid;place-items:center;height:37px;width:37px;border-radius:2px;font:italic 17px Georgia;color:#ffe3b3;background:var(--cover);position:relative;overflow:hidden}\n.ang-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n@media(max-height:490px){.ang-deck{padding:10px 16px 14px}.ang-deck .ang-ledge{padding-bottom:6px;margin-bottom:7px}.ang-tray{padding:5px 10px}.ang-tray p{margin:2px}.ang-tape{width:200px;max-width:100%;margin:auto;gap:6px}.ang-tape-list button{padding:2px 6px;min-height:33px}.ang-art{height:28px;width:28px}.ang-room .ang-ledge{padding-top:4px}.ang-actions{padding-bottom:5px}}\n@media(max-width:510px){.ang-player{grid-template-columns:1fr}.ang-tape{max-width:230px;width:100%;margin:auto}.ang-tape-list button{min-height:34px;padding:4px 8px}.ang-art{height:27px;width:27px}.ang-deck{padding:14px}.ang-room .ang-ledge span{font-size:14px}}\n@media(prefers-reduced-motion:reduce){.spin .ang-reels i{animation:none}}\n\r\n\n.ang-screen canvas{display:block;width:100%;height:auto}\n.ang-deck:has(.ang-screen:not([hidden])){width:min(1150px,96vw)}\n.ang-purr{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:#fff2c4;background:#1c291df2;border:1px solid #c3a273;z-index:24;padding:10px 22px;border-radius:30px;font-size:16px;white-space:nowrap;letter-spacing:.08em;pointer-events:none}\n@media(max-width:530px){.ang-actions{gap:6px}.ang-actions button{font-size:13px;padding:7px 10px}}\n\n.ang-walk{display:none;position:absolute;left:max(14px,env(safe-area-inset-left));bottom:26%;z-index:4;gap:7px;flex-direction:column}\n.ang-walk button{font-size:19px;width:45px;height:45px;touch-action:none;user-select:none}\n@media(pointer:coarse){.ang-walk{display:flex}}\n\n.ang-note{left:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));transform:translateY(calc(100% + 30px));transition:opacity .26s ease-out,transform .4s cubic-bezier(.2,.8,.2,1);min-width:254px;min-height:82px;padding:10px 22px 10px 14px;gap:14px;border-radius:5px;box-shadow:0 6px 26px #0613118a,inset 0 0 0 3px #122a24,inset 0 0 0 4px #a980464c}\n.ang-note.show{transform:translateY(0)}\n.ang-note small{color:#e3c18b}\n.ang-note strong{color:#fcf3df}\n.ang-note .ang-medal{width:55px;flex:none}\n.touch .ang-note{bottom:calc(143px + env(safe-area-inset-bottom));right:max(9px,env(safe-area-inset-right))}\n@media(max-height:480px){.ang-note{min-height:52px;min-width:184px;gap:8px;padding:7px 15px 7px 9px}.ang-note .ang-medal{width:38px}.ang-note strong{font-size:14px}.ang-note small{font-size:10px}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:opacity .2s}}\n#folio .ang-copy strong{font-size:clamp(14px,2.4vw,17px)}\n#folio .ang-state time{display:block;font:11px/1.5 Georgia;margin:0}\n.ang-awards{border-top:1px dashed #86623e85;margin:10px 0 0;padding:9px 0;color:#493424;font:14px/1.5 \"Microsoft JhengHei\",sans-serif;text-align:left}\n.ang-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0}\n.ang-awards>small{display:block;font-size:12px;line-height:1.5;color:#705336}\n#ending .ang-awards button,.ang-awards button,#guest-map .ang-album-export,.ang-export button,.ang-export a{background:#1d4339;color:#fff0cf;letter-spacing:.035em;display:inline-flex;cursor:pointer;min-height:36px;align-items:center;justify-content:center;text-decoration:none;border:1px solid #8a633b;font:600 13px/1.4 \"Microsoft JhengHei\",sans-serif;padding:7px 12px;border-radius:3px}\n#ending .paper .ang-badges button,.ang-badges button{flex-direction:column;color:#55371d;min-width:0;padding:2px 1px;background:none;border:0;gap:4px;font-size:11px;line-height:1.35}\n#ending .paper .ang-badges button:hover,.ang-badges button:hover{background:#9e7d4320;filter:none}\n.ang-badges .ang-medal{width:clamp(34px,6.5vh,60px)}\n#folio #guest-map .ang-album-export{display:flex;margin:2px auto 7px}\n.ang-export[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;width:min(96vw,640px);height:min(94dvh,940px);max-height:98vh;max-width:98vw;margin:auto;box-sizing:border-box;overflow:auto;border:1px solid #bd975b;background:#112b28;color:#f5e5be;box-shadow:0 20px 70px #0008;padding:13px 16px 10px;font:15px/1.4 \"Microsoft JhengHei\",sans-serif;pointer-events:auto}\n.ang-export::backdrop{background:#060e0ed6;backdrop-filter:blur(5px)}\n.ang-ctrl,.ang-sharebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-image{width:100%;height:100%;object-fit:contain;min-height:0}\n.ang-export a{background:#f4d291;color:#1b342a;border-color:#ffe8be}\n.ang-export a:not([href]){opacity:.52;pointer-events:none}\n.ang-export button[hidden],.ang-export label[hidden]{display:none!important}\n.ang-sharebar label{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto}\n.ang-sharebar input{accent-color:#b28242;width:17px;height:17px}\n.ang-sharemsg{color:#f1ce86;font-size:13px}\n@media(max-height:480px){.ang-export[open]{padding:5px 10px;gap:4px;height:98dvh;width:min(96vw,660px);grid-template-rows:auto 1fr auto;grid-template-columns:1fr minmax(160px,34%)}.ang-image{grid-row:1/4;grid-column:1}.ang-ctrl,.ang-sharebar{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}.ang-ctrl b{padding:7px}.ang-sharebar label{margin:0 auto}}\n\r\n\n.ang-badges{grid-template-columns:repeat(6,minmax(0,1fr))}#ending .paper .ang-badges button span{display:none}#ending .ang-awards .ang-medal{width:clamp(30px,5vh,45px)}\n\n.ang-click:not([hidden]){position:fixed;z-index:2147483644;pointer-events:none;top:24%;left:50%;transform:translateX(-50%);display:grid;gap:4px;justify-items:center;white-space:nowrap;font:16px/1.55 \"Microsoft JhengHei\";color:#fff0d0;background:linear-gradient(90deg,transparent,#0f1614dc 14%,#0f1614dc 86%,transparent);padding:9px 42px 13px;animation:angu-click 4.3s ease both}\n.ang-click b{font-size:22px;letter-spacing:.24em}.ang-click span{font-size:14px;letter-spacing:.1em}\n@keyframes angu-click{0%{opacity:0}6%,80%{opacity:1}100%{opacity:0}}\n@media(max-height:450px){.ang-click:not([hidden]){top:15%;padding:4px 28px;font-size:13px}.ang-click b{font-size:17px}.ang-click span{font-size:12px}}\n\n@media(max-width:900px){body:has(.ang-room:not([hidden])) .ang-note{bottom:calc(88px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}}\n@media(max-width:670px){body:has(.ang-room:not([hidden])) .ang-purr{bottom:40%}}\n#folio.ang-reading article>:is(.floor-counts,.certificate){display:none!important}\n.ang-export,.ang-room{font-family:\"Microsoft JhengHei\",sans-serif}\n\n.ang-room>.ang-ledge span{margin-right:auto}\n.ang-room>.ang-ledge button[aria-pressed=true]{background:#65442a;color:#fff3c4;box-shadow:inset 0 0 12px #fcbb4a44}\n.ang-room.ang-portrait .ang-purr{bottom:auto!important;width:max-content;height:fit-content;top:3%;font-size:clamp(12px,2.2vw,16px);max-width:96%;white-space:normal;text-align:center;padding:8px 15px}\n.ang-portrait .ang-stage{cursor:pointer}\n.ang-portrait .ang-actions{padding-top:0}\n.ang-deck:has(.ang-messages:not([hidden])){background:#1d382e;border:1px solid #dfbb79;box-shadow:inset 0 0 0 5px #10281e,0 18px 44px #190b0688}\n.ang-messages{text-align:center}\n.ang-messages>p{margin:20px auto;color:#f7e4b5}\n.ang-messages>p:empty{display:none}\n.ang-pages{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}\n.ang-pages button:disabled{opacity:.45;cursor:default}\n.ang-letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}\n.ang-letters article{background:#fff0cb;color:#443126;text-align:left;padding:26px 21px 16px;position:relative;box-shadow:0 4px 8px #0f17177a}\n.ang-letters article:nth-child(3n+2){background:#f9e2d2}\n.ang-letters article:nth-child(3n+3){background:#e9eed5}\n.ang-letters article:before{content:\"\";position:absolute;top:8px;left:48%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fde9b7,#b46e2f 40%,#6d3527);box-shadow:1px 2px 2px #42312969}\n.ang-letters p{font:16px/1.9 \"Microsoft JhengHei\",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:repeating-linear-gradient(transparent 0 29.4px,#aa775738 29.4px 30.4px)}\n.ang-messages>button{margin:16px auto 0}\n@media(max-width:560px){.ang-room>.ang-ledge,.ang-room>.ang-actions{gap:4px;padding-left:5px;padding-right:5px}.ang-room>.ang-ledge button,.ang-actions button{letter-spacing:.02em;font-size:13px;padding:7px clamp(4px,2vw,9px)}}\n@media(max-width:350px){.ang-actions button{padding-inline:4px;font-size:12px}}\n@media(max-height:455px){.ang-portrait .ang-purr{top:1%;padding:4px 11px}.ang-room>.ang-actions{bottom:0;padding-bottom:3px}}\n.ang-letters footer{text-align:right;color:#765438;font-size:14px;margin-top:12px;overflow-wrap:anywhere}\n\n";
 function hotelRules(storage,announce,localKey='delulu.angu.achievements.1'){
   const tapes=['laundry','brick','sea','night','roof'];
   const cards=[
@@ -256,7 +256,7 @@ function installAlbum(showcase,css){
    }else if(id==='safe'){
      box(-18,-17,36,34,3);box(-14,-13,28,26,1);circle(-2,0,8);circle(-2,0,2);line(-2,-7,-2,-2);line(-8,4,-4,1);line(4,4,0,1);line(10,-3,10,3);
    }else if(id==='cat'){
-     ctx.beginPath();ctx.moveTo(-17,-16);ctx.lineTo(-6,-9);ctx.lineTo(5,-9);ctx.lineTo(17,-16);ctx.lineTo(16,6);ctx.quadraticCurveTo(1,21,-16,6);ctx.closePath();ctx.stroke();circle(-7,0,2,ink);circle(7,0,2,ink);line(-2,5,0,7,2,5);line(-10,5,-21,3);line(10,5,21,3);
+     ctx.beginPath();ctx.moveTo(-17,-16);ctx.lineTo(-6,-9);ctx.lineTo(5,-9);ctx.lineTo(17,-16);ctx.lineTo(16,6);ctx.quadraticCurveTo(1,21,-16,6);ctx.closePath();ctx.stroke();circle(-7,0,3,locked?ink:"#208ade");circle(7,0,3,locked?ink:"#e89118");ctx.lineWidth=1.65;circle(-7,0,6);line(-13,1,-17,10,-20,9,-22,4);line(-7,12,-7,20,7,12,7,20,-7,12);line(-2,5,0,7,2,5);line(-10,5,-21,3);line(10,5,21,3);
    }else if(id==='film'){
      box(-18,-9,24,20,3);line(6,-3,18,-10,18,11,6,4);line(-12,-14,2,-14);circle(-7,1,4);
    }else if(id==='nap'){
@@ -346,6 +346,36 @@ function displayDesk(ctx,pic,w,h,config){
  ctx.restore()
 }
 
+function publicRows(csv){
+   const table=[],row=[];let field='',quoted=false;
+   if(typeof csv!=='string'||csv.length>3000000)throw Error('Invalid guestbook response');
+   csv=csv.replace(/^\uFEFF/,'');
+   for(let i=0;i<csv.length;i++){
+     const ch=csv[i];
+     if(quoted){
+       if(ch!=='"')field+=ch;
+       else if(csv[i+1]==='"'){field+='"';i++}
+       else quoted=false
+     }else if(ch==='"'&&!field)quoted=true;
+     else if(ch===','){row.push(field);field=''}
+     else if(ch==='\r'||ch==='\n'){
+       row.push(field);table.push(row.splice(0));field='';
+       if(ch==='\r'&&csv[i+1]==='\n')i++
+     }else field+=ch
+   }
+   if(quoted)throw Error('Truncated guestbook');
+   if(field||row.length)table.push([...row,field]);
+   const labels=table.shift()?.map(c=>c.trim())||[];
+   const columns=['名字','留言','隱藏'].map(k=>labels.indexOf(k));
+   if(columns.some(i=>i<0||labels.lastIndexOf(labels[i])!==i))throw Error('Unknown columns');
+   const [name,msg,flag]=columns,visible=[];
+   for(const cells of table){
+     if(cells.length!==labels.length||!['','false','否','0','不隱藏'].includes(cells[flag].trim().toLowerCase()))continue;
+     const body=cells[msg].trim();if(!body)continue;
+     visible.push({by:cells[name].trim()||'匿名住客',body})
+   }
+   return visible.reverse()
+ }
 function createStudio(ui,config,engine){
  const {make,text,button,$}=ui;
  const room=make('section','ang-room',document.body);room.hidden=true;room.setAttribute('aria-label','安谷的房間');
@@ -406,14 +436,80 @@ function createStudio(ui,config,engine){
  audio.onplaying=()=>{status.textContent='';tape.classList.add('spin')};
  audio.onpause=audio.onended=()=>tape.classList.remove('spin');
  audio.onerror=()=>{if(audio.hasAttribute('src'))status.textContent='讀不到這卷卡帶，請換一卷試試。'};
+ // Published, read-only CSV. Treat every nonempty, unknown hide flag as private.
+ const published='https://docs.google.com/spreadsheets/d/e/2PACX-1vSIWbF3sJl35s14wk2nPFVPpjza9YzSJuBJ-pXJ2Ml2PTt8FL8yBsxkY1NFpXd35zxc2HXoLfjYUn5_/pub?gid=1566598279&single=true&output=csv';
+ async function publicLetters(signal){
+   const response=await fetch(published,{signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+   if(!response.ok)throw Error('Guestbook unavailable');
+   return publicRows(await response.text())
+ }
+ const notices=make('section','ang-messages',card);notices.hidden=true;
+ const page=make('div','ang-pages',notices);
+ const prevPage=button(page,'上一頁',()=>flip(-1)),counter=text(page,'small','');
+ const nextPage=button(page,'下一頁',()=>flip(1));
+ const entries=make('div','ang-letters',notices);
+ const state=text(notices,'p','');state.setAttribute('role','status');
+ const reread=button(notices,'重新讀取',loadBoard);
+ let boardRequest=null,letters=[],pageNo=0;
+ function flip(step){
+   const count=Math.max(1,Math.ceil(letters.length/4));
+   pageNo=Math.max(0,Math.min(count-1,pageNo+step));counter.textContent=(pageNo+1)+'  /  '+count;
+   page.hidden=count<=1;prevPage.disabled=!pageNo;nextPage.disabled=pageNo>=count-1;entries.replaceChildren();
+   for(const line of letters.slice(4*pageNo,4*pageNo+4)){
+     const note=make('article','',entries);text(note,'p',line.body);text(note,'footer','— '+line.by);
+   }
+   card.scrollTop=0
+ }
+ function cancelRead(){boardRequest?.abort();boardRequest=null}
+ async function loadBoard(){
+   cancelRead();const req=boardRequest=new AbortController();
+   const timeout=setTimeout(()=>req.abort(),8500);
+   pageNo=0;letters=[];flip(0);state.textContent='正在翻閱公開留言……';reread.hidden=true;
+   try{
+     const list=await publicLetters(req.signal);
+     if(boardRequest!==req)return;
+     letters=list;flip(0);state.textContent=letters.length?'':'目前還沒有公開留言。'
+   }catch(e){
+     if(boardRequest===req)state.textContent='暫時讀不到公開留言。請稍後再試。'
+   }finally{
+     clearTimeout(timeout);
+     if(boardRequest===req){reread.hidden=false;boardRequest=null}
+   }
+ }
+ const lampButton=button(ledge,'關燈',()=>show('lamp'));ledge.insertBefore(lampButton,exit);
+ let lit=true;
+ function switchLamp(on){
+   lit=on;view?.illuminate(on);lampButton.textContent=on?'關燈':'開燈';
+   lampButton.setAttribute('aria-pressed',String(on));lampButton.title='切換桌燈和吊燈'
+ }
+ button(actions,'留言板',()=>show('board'));
+ const closeActions=make('div','ang-actions ang-pet',room);closeActions.hidden=true;
+ const stroke=button(closeActions,'摸摸艾倫波',()=>show('cat'));
+ button(closeActions,'請他診斷',()=>show('diagnose'));
+ button(closeActions,'退後',retreat);
+ function retreat(){
+   clearTimeout(purr);bubble.hidden=true;view?.retreat();closeActions.hidden=true;
+   room.classList.remove('ang-portrait');hide();cat.focus({preventScroll:true})
+ }
+ function speak(line){
+   bubble.hidden=false;bubble.textContent=line;purr=setTimeout(()=>bubble.hidden=true,2700)
+ }
  function show(key){
    clearTimeout(purr);bubble.hidden=true;
-   if(key==='cat'){view?.pet();ui.rules.pet();bubble.hidden=false;bubble.textContent='艾倫波　「呼嚕……」';purr=setTimeout(()=>bubble.hidden=true,2450);return}
-   view?.release();modal.hidden=false;pc.hidden=key!=='pc';player.hidden=key==='pc';
-   title.textContent=key==='pc'?'桌上的電腦':'羅赫的卡帶';
+   if(key==='lamp'){switchLamp(!lit);return}
+   if(key==='diagnose'){view?.diagnose();speak('「沒有邏輯的劇本？恕我拒絕診斷，喵。」');return}
+   if(key==='cat'){
+     view?.pet();ui.rules.pet();room.classList.add('ang-portrait');
+     arrows.hidden=actions.hidden=ledge.hidden=true;closeActions.hidden=false;
+     stroke.focus({preventScroll:true});speak('艾倫波　「呼嚕……」');return
+   }
+   view?.release();modal.hidden=false;pc.hidden=key!=='pc';player.hidden=key!=='tape';notices.hidden=key!=='board';
+   title.textContent=key==='pc'?'桌上的電腦':key==='board'?'住客留言':'羅赫的卡帶';
+   if(key==='board')loadBoard();
    arrows.hidden=true;actions.hidden=true;ledge.hidden=true;back.focus({preventScroll:true});
  }
- function hide(){modal.hidden=true;arrows.hidden=false;actions.hidden=false;ledge.hidden=false;exit.focus({preventScroll:true})}
+
+ function hide(){cancelRead();modal.hidden=true;arrows.hidden=false;actions.hidden=false;ledge.hidden=false;exit.focus({preventScroll:true})}
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
  function keys(e){
    if(room.hidden)return;
@@ -422,8 +518,10 @@ function createStudio(ui,config,engine){
    if(e.code==='Tab'||e.code==='Enter'||e.code==='Space'&&e.target.tagName==='BUTTON')return;
    e.preventDefault();if(e.type==='keyup'){view?.move(e.code,false);return}
    if(e.repeat)return;
-   if(e.code==='Escape'){modal.hidden?done():hide();return}
+   if(e.code==='Escape'){if(!closeActions.hidden)retreat();else if(modal.hidden)done();else hide();return}
    if(!modal.hidden)return;
+   if(!closeActions.hidden){if(e.code==='KeyC')show('cat');return}
+   if(e.code==='KeyL'){show('lamp');return}
    if(e.code==='KeyC')show('cat');else if(e.code==='KeyE')show('tape');else if(e.code==='KeyF')show('pc');else view?.move(e.code,true);
  }
  window.addEventListener('keydown',keys,true);window.addEventListener('keyup',keys,true);
@@ -440,13 +538,13 @@ function createStudio(ui,config,engine){
      if(engine){view=studioView(stage,engine,config,show)}
      else{stage.classList.add('demo');stage.onclick=()=>show('tape')}
      $('#game').inert=true;
-     hide();
+     switchLamp(lit);hide();
      if(config.audio.thanks&&!autoTried){autoTried=true;select(5,true);show('tape')}
      else select(index);
    },
    draw(time){view?.render(time)},
    close(){
-     if(!opened)return;opened=false;clearTimeout(purr);bubble.hidden=true;epoch++;audio.pause();audio.removeAttribute('src');audio.load();room.hidden=true;resumeAudio=false;
+     if(!opened)return;opened=false;cancelRead();room.classList.remove('ang-portrait');closeActions.hidden=true;clearTimeout(purr);bubble.hidden=true;epoch++;audio.pause();audio.removeAttribute('src');audio.load();room.hidden=true;resumeAudio=false;
      view?.dispose();view=null;$('#game').inert=false;
    }
  }
@@ -458,10 +556,9 @@ function studioView(stage,T,config,show){
  const scene=new Scene(),cam=new Camera(61,1,.025,22),canvas=renderer.domElement;
  const old=canvas.parentNode,next=canvas.nextSibling,prev=renderer.autoClear;
  let alive=true;
- if(T.Hemi){
-   scene.add(new T.Hemi(0xfff4d9,0xdcc0a0,1.85));
-   const sunshine=new T.Sun(0xffedcb,1.8);sunshine.position.set(-3,4,2);scene.add(sunshine)
- }
+
+ const customLamp=[],skylight=new T.Hemi(0xfff4d9,0xdcc0a0,1.85);
+ const sunshine=new T.Sun(0xffedcb,1.8);sunshine.position.set(-3,4,2);scene.add(sunshine,skylight);
  const geometry=new Box(1,1,1),flat=new Plane(1,1),materials=new Map(),textures=[],interact=[];
  const mat=val=>{
     if(materials.has(val))return materials.get(val);
@@ -531,8 +628,6 @@ function studioView(stage,T,config,show){
  box(0,.854,-1.616,.8,.038,.246,shade);
  for(let i=0;i<13;i++)for(let j=0;j<4;j++)box((i-6)*.059,.881,-1.69+.05*j,.052,.018,.044,j%2?'#e9ca98':'#c2ae86');
  box(.56,.86,-1.612,.105,.051,.15,'#ead8ba');
- box(-1.23,.865,-2.05,.25,.05,.21,walnut);box(-1.23,1.15,-2.05,.032,.62,.032,'#956531');
- for(let i=0;i<9;i++)box(-1.23,1.355+i*.034,-2.05,.45-i*.023,.035,.4-i*.021,light);
  for(let i=0;i<3;i++){const book=box(-.91,.871+i*.058,-1.76,.381,.047,.26,['#456151','#a34a32','#e2bd86'][i]);book.rotation.y=(i-1)*.12}
  const face=paint(500,264,(c,w,h)=>{
    c.fillStyle='#452e27';c.fillRect(0,0,w,h);c.fillStyle='#dbac75';c.fillRect(5,5,490,254);c.fillStyle='#432d26';
@@ -552,6 +647,62 @@ function studioView(stage,T,config,show){
  const globe=new T.Sphere(.5,18,12),cone=new T.Cone(.5,1,14),potGeo=new T.Cylinder(.5,.39,1,20);
  const round=(x,y,z,w,h,d,c)=>object(globe,x,y,z,w,h,d,c);
  const pot=(x,y,z,w,h,c)=>object(potGeo,x,y,z,w,h,w,c);
+ // Pleated brass lamp and a ceiling pendant share a warm circuit.
+ const pools=[];
+ const fixture=m=>{m.userData.action='lamp';interact.push(m);return m};
+ const warmLamp=new T.Sun(0xffcb83,1.22);
+ warmLamp.position.set(-1.23,2.7,-.32);scene.add(warmLamp);
+ const shadeGeo=new T.Cylinder(.58,1,1,48);customLamp.push(shadeGeo);
+ const brass='#b27b3d';
+ const silk=paint(384,128,(c,w,h)=>{
+   const g=c.createLinearGradient(0,0,0,h);
+   g.addColorStop(0,'#eaaf65');g.addColorStop(.49,'#ffffdf');g.addColorStop(1,'#ffd484');
+   c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#8a411826';
+   for(let i=0;i<w;i+=8)c.fillRect(i,0,2,h);
+   c.fillStyle='#935427';c.fillRect(0,0,w,4);c.fillRect(0,h-5,w,5)
+ });
+ const halo=paint(256,256,(c,w,h)=>glow(c,128,128,128,'#ffc55cae','#ff8e2300'));
+ function pool(x,y,z,d,height,ground){
+   const o=sheet(x,y,z,d,height,halo);o.material.transparent=true;o.material.depthWrite=false;
+   if(ground)o.rotation.x=-Math.PI/2;pools.push(o)
+ }
+ function lamp(x,y,z,r){
+   fixture(object(shadeGeo,x,y,z,r,r*1.21,r,silk));
+   fixture(round(x,y-r*.55,z,r*1.8,r*.39,r*1.8,'#ffdeb6'));
+   fixture(pot(x,y+r*.63,z,r*.26,r*.14,brass));
+   pool(x,y,z+r*.75,r*5,r*5,false)
+ }
+ fixture(pot(-1.23,.868,-2.05,.254,.06,brass));fixture(pot(-1.23,1.14,-2.05,.028,.54,brass));
+ fixture(round(-1.23,.93,-2.05,.114,.11,.114,brass));
+ lamp(-1.23,1.466,-2.05,.236);
+ pool(-1.23,.838,-1.964,1.34,.888,true);
+ fixture(pot(-.44,2.925,-.58,.214,.042,brass));fixture(pot(-.44,2.75,-.58,.018,.39,'#52311c'));
+ lamp(-.44,2.432,-.58,.271);
+ pool(-.44,.005,-.24,3.92,3.7,true);
+ function illuminate(on){
+   warmLamp.intensity=on?1.23:0;
+   skylight.intensity=on?1.74:1.24;sunshine.intensity=on?1.4:1.11;
+   pools.forEach(p=>p.visible=on);mat(silk).color.set(on?'#ffffff':'#85715b');
+   mat('#ffdeb6').emissive.set(on?'#ffce82':'#000000');
+   mat(wall).color.set(on?'#ffffff':'#babac9');mat(floor).color.set(on?'#ffffff':'#b4b6ca')
+ }
+ illuminate(true);
+ // Handwritten messages pinned above the cassette deck.
+ const pinboard=paint(650,360,(c,w,h)=>{
+   c.fillStyle='#67402c';c.fillRect(0,0,w,h);c.fillStyle='#ca9257';c.fillRect(12,12,w-24,h-24);
+   c.fillStyle='#354c3d';c.fillRect(17,17,w-34,h-34);
+   c.textAlign='center';c.fillStyle='#ffedc1';c.font='bold 45px serif';c.fillText('住 客 留 言',w/2,79);
+   for(let i=0;i<3;i++){
+     c.save();c.translate(139+i*186,133);c.rotate((i-1)*.115);c.fillStyle=['#ffebbc','#f9d8ce','#ecedcf'][i];c.fillRect(-77,-19,154,185);
+     c.fillStyle='#854439';c.beginPath();c.arc(0,-4,10,0,Math.PI*2);c.fill();c.fillStyle='#936445';c.font='bold 36px serif';c.fillText(['✦','♡','☾'][i],0,46);
+     for(let j=0;j<4;j++)c.fillRect(-55,68+j*19,j===3?56:110,4);
+     c.restore()
+   }
+ });
+ const guestSign=sheet(1.105,1.501,-2.2,.86,.475,pinboard);guestSign.userData.action='board';interact.push(guestSign);
+ box(1.105,1.501,-2.235,.889,.507,.066,walnut);
+
+
  const greens=['#375938','#677f3a','#445f32','#85984f','#6c873d'];
  let seed=2513;
  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -617,56 +768,188 @@ function studioView(stage,T,config,show){
  round(-2.18,.837,-.83,1.09,.235,.625,'#fff0ce');
  round(-2.41,.987,-1.03,.76,.47,.318,gingham).rotation.x=-.231;
  box(-2.159,.755,-1.31,1.473,.77,.066,wood);
- // Black cat, seated at the edge of the bed, facing the guest.
- const cat=[],eyes=[],tail=[];
- const fur='#17181e',coat='#23262b',cx=-1.703,cz=-.57,base=.866;
- function feline(m){m.userData.action='cat';interact.push(m);cat.push(m);return m}
- const bodyCat=feline(round(cx-.09,base+.178,cz-.075,.395,.377,.41,fur));
- feline(round(cx,base+.231,cz,.26,.387,.268,coat));
- const head=feline(round(cx,base+.463,cz+.04,.355,.307,.294,fur));
- for(const sign of [-1,1]){
-    const ear=feline(object(cone,cx+sign*.116,base+.604,cz+.032,.16,.206,.13,fur));ear.rotation.z=-sign*.231;
-    const inner=feline(object(cone,cx+sign*.121,base+.611,cz+.074,.097,.113,.057,'#714948'));inner.rotation.z=ear.rotation.z;
-    const xx=cx+sign*.069;
-    eyes.push(feline(round(xx,base+.471,cz+.174,.068,.061,.039,'#d8b04c')));
-    eyes.push(feline(round(xx+.005,base+.471,cz+.192,.024,.057,.017,'#090b10')));
-    eyes.push(feline(round(xx+.015,base+.484,cz+.204,.011,.012,.007,'#fff4c5')));
-    feline(round(cx+.027*sign,base+.417,cz+.171,.068,.049,.032,'#303039'));
-    feline(round(cx+sign*.072,base+.116,cz+.082,.083,.22,.088,coat));
-    feline(round(cx+sign*.072,base+.036,cz+.118,.105,.079,.14,fur));
+ // 艾倫波. Local -X is his right, towards the viewer's left.
+ const poe=new Scene(),head=new Scene(),portrait=new Camera(39,1,.025,22);
+ scene.add(poe);poe.position.set(-1.864,.866,-.388);poe.rotation.y=.524;
+ poe.add(head);head.position.set(0,.517,.065);
+ const vec=(x,y,z)=>cam.position.clone().set(x,y,z);
+ const fur='#161723',suit='#20212f',satin='#39354a',linen='#fff9ea',gold='#f7bb50',silver='#e4f3ff',coal='#080917';
+ const custom=[],eyes=[],whiskers=[],pi=Math.PI;
+ function part(parent,m){
+   parent.add(m);m.userData.action='cat';interact.push(m);return m
  }
- feline(round(cx,base+.432,cz+.19,.032,.023,.021,'#946160'));
- for(let i=0;i<18;i++){
-   const a=i/17,tx=cx-.18-.265*Math.sin(a*Math.PI*.94),tz=cz-.1+a*.405;
-   const seg=feline(round(tx,base+.042,tz,.085,.083,.08,fur));tail.push([seg,tz,a]);
+ const oval=(parent,...args)=>part(parent,round(...args));
+ function surface(parent,cols,rows,fn,value){
+   const shape=new Plane(1,1,cols,rows),p=shape.attributes.position;
+   for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+     const v=fn(i/cols,j/rows);
+     p.setXYZ(j*(cols+1)+i,v.x,v.y,v.z)
+   }
+   shape.computeVertexNormals();custom.push(shape);
+   return part(parent,object(shape,0,0,0,1,1,1,value))
  }
- const pendant=feline(round(cx,base+.317,cz+.122,.055,.055,.03,'#e5ac59'));
- for(const part of cat){
-   const dx=part.position.x-cx,dz=part.position.z-cz;
-   part.position.x=cx+dx*.866+dz*.5;part.position.z=cz-dx*.5+dz*.866;part.rotation.y=.524;
+ function thread(parent,path,r,color,n=24){
+   return surface(parent,n,7,(t,s)=>{
+     const dir=path(Math.min(1,t+.001)).sub(path(Math.max(0,t-.001))).normalize();
+     const u=dir.clone().cross(Math.abs(dir.z)>.97?vec(0,1,0):vec(0,0,1)).normalize();
+     const v=dir.clone().cross(u),a=s*2*pi,k=typeof r==='function'?r(t):r;
+     return path(t).addScaledVector(u,Math.cos(a)*k).addScaledVector(v,Math.sin(a)*k)
+   },color)
  }
- for(const record of tail)record[1]=record[0].position.z;
- const eyesOpen=eyes.map(o=>o.scale.y);
- let petUntil=0;
- const pet=()=>{petUntil=performance.now()+2450};
+ const ring=(parent,x,y,z,r,width,color)=>thread(parent,t=>vec(x+r*Math.cos(2*pi*t),y+r*Math.sin(2*pi*t),z),width,color,48);
+ const fold=(parent,a,b,c,col)=>surface(parent,1,1,(u,v)=>vec(...a).lerp(vec(...b),u).lerp(vec(...c),v),col);
+ const contact=paint(128,128,(c,w,h)=>glow(c,64,64,64,'#291419bf','#2c180d00'));
+ const shadeUnder=part(poe,sheet(-.05,.001,0,.95,.72,contact));shadeUnder.rotation.x=-pi/2;
+ shadeUnder.material.transparent=true;shadeUnder.material.depthWrite=false;
+ // A kitten's haunches, white glove paws, split coat skirts and wing collar.
+ oval(poe,0,.214,-.05,.379,.454,.4,suit);
+ oval(poe,0,.27,.072,.257,.302,.222,linen);
+ for(const s of [-1,1]){
+   oval(poe,s*.155,.12,-.079,.212,.226,.286,fur);
+   oval(poe,s*.176,.041,.047,.142,.086,.166,fur);
+   oval(poe,s*.182,.164,-.004,.138,.334,.247,suit).rotation.z=s*.33;
+   oval(poe,s*.087,.195,.125,.121,.29,.116,suit).rotation.z=s*.048;
+   oval(poe,s*.084,.085,.141,.117,.064,.119,linen);
+   oval(poe,s*.084,.046,.182,.143,.097,.158,linen);
+   for(const i of [-1,0,1])oval(poe,s*.084+i*.038,.037,.232,.056,.06,.074,linen);
+   oval(poe,s*.134,.09,.181,.016,.016,.015,gold);
+   fold(poe,[s*.172,.341,.162],[s*.034,.395,.189],[s*.029,.145,.199],satin);
+   fold(poe,[s*.109,.402,.194],[s*.154,.351,.163],[s*.016,.252,.202],'#504459');
+   fold(poe,[0,.383,.202],[s*.111,.377,.192],[s*.074,.295,.219],linen);
+   oval(poe,s*.045,.333,.224,.091,.069,.042,coal).rotation.z=s*.18;
+   oval(poe,s*.046,.342,.243,.051,.011,.009,satin).rotation.z=s*.26;
+ }
+ oval(poe,0,.333,.24,.044,.049,.041,suit);
+ for(let i=0;i<3;i++)oval(poe,0,.279-i*.044,.19,.015,.015,.016,gold);
+ thread(poe,t=>vec(.004+.139*t,.225-.061*Math.sin(t*pi),.203-.021*t),t=>.0025+.00095*Math.sin(t*105),gold,105);
+ oval(poe,.144,.214,.184,.058,.059,.01,gold);
+ oval(poe,.144,.214,.19,.047,.047,.005,linen);
+ ring(poe,.144,.214,.193,.024,.002,gold);
+ thread(poe,t=>vec(.144+Math.max(0,t-.5)*.03,.214+Math.abs(t-.5)*.027,.195),.0018,suit,4);
+ // Head, ear tufts, eyes and fine silverwork.
+ oval(head,0,0,0,.43,.33,.329,fur);
+ oval(head,0,-.068,.068,.335,.173,.206,fur);
+ for(const s of [-1,1]){
+   const ear=part(head,object(cone,s*.145,.124,-.007,.19,.234,.152,fur));ear.rotation.z=-s*.35;
+   fold(head,[s*.177,.214,.026],[s*.096,.083,.096],[s*.205,.057,.051],'#8a5364');
+   fold(head,[s*.177,.191,.039],[s*.131,.093,.1],[s*.194,.071,.065],'#bb7780');
+   fold(head,[s*.185,.014,.052],[s*.235,-.053,.027],[s*.113,-.118,.074],fur);
+   const eye=new Scene();head.add(eye);eyes.push(eye);eye.position.set(s*.082,.009,.147);
+   oval(eye,0,.003,-.004,.118,.111,.05,coal);
+   const iris=oval(eye,0,0,0,.095,.097,.051,s===-1?'#148fff':'#ffac25');
+   iris.material.emissive?.set(s===-1?'#006ddd':'#bf5605');
+   oval(eye,0,-.011,.009,.079,.069,.041,s===-1?'#47d3ff':'#ffcc46');
+   oval(eye,0,.006,.025,.035,.084,.02,'#050513');
+   oval(eye,-.014,.026,.036,.022,.022,.01,'#ffffff');
+   oval(eye,.017,-.021,.031,.009,.009,.006,linen);
+   oval(head,s*.031,-.061,.15,.08,.059,.038,'#2d2838');
+   thread(head,t=>vec(s*t*.043,-.061-.014*Math.sin(t*pi),.173),.0023,coal,12);
+   const pad=new Scene();head.add(pad);pad.position.set(s*.059,-.059,.163);whiskers.push([pad,s]);
+   for(let k=-1;k<=1;k++)thread(pad,t=>vec(s*(.015+t*(.23-.028*k*k)),k*(.009+.04*t)+.012*Math.sin(t*pi)-.017*t*t,.017*t),t=>.00185-.00135*t,'#d4c9bd',16);
+ }
+ fold(head,[-.021,-.043,.177],[.021,-.043,.177],[0,-.063,.182],'#c37b87');
+ ring(head,-.082,.009,.19,.069,.0055,silver);
+ ring(head,-.082,.009,.19,.06,.0018,'#8899ad');
+ thread(head,t=>vec(-.082+.063*Math.cos(1.9+t*.75),.009+.063*Math.sin(1.9+t*.75),.194),.0021,'#ffffff');
+ oval(head,-.15,.003,.191,.019,.019,.018,silver);
+ thread(head,t=>vec(-.151-.061*t-.015*Math.sin(t*pi),.003-.181*Math.sin(t*pi)-.025*t,.19-.193*t*t),t=>.0029+.0012*Math.cos(153*t),silver,160);
+ for(const [metal,shine] of [[satin,.3],[gold,.26],[silver,.18]]){mat(metal).roughness=shine;mat(metal).metalness=.21}
+ // A continuous parchment ribbon curls away from the rump, with a rolled tip.
+ const spine=t=>vec(-.1-.376*Math.sin(t*pi*.74),.088-.061*Math.sin(t*pi)+.398*t*t,-.17+.72*t-.453*t*t*t);
+ const edge=t=>vec(-Math.min(1,t*1.7),.09,.51).normalize();
+ const ink=paint(256,896,(c,w,h)=>{
+   const g=c.createLinearGradient(0,0,w,0);
+   for(const [p,v] of [[0,'#311621'],[.05,'#92452c'],[.13,'#deb073'],[.42,'#fff1c4'],[.86,'#edc389'],[.97,'#813923'],[1,'#33161a']])g.addColorStop(p,v);
+   c.fillStyle=g;c.fillRect(0,0,w,h);
+   for(let j=0;j<4800;j++){c.fillStyle=rand()>.5?'#42201422':'#ffe7af72';c.fillRect(rand()*w,rand()*h,rand()*5,2)}
+   c.strokeStyle='#9c5d42';c.lineWidth=3;c.strokeRect(26,18,w-52,h-36);c.strokeRect(31,24,w-62,h-48);
+   c.fillStyle='#442223';c.textAlign='center';c.font='bold 87px Georgia,serif';c.fillText('𝕻',128,116);
+   c.font='bold 39px Georgia,serif';c.fillText('Nº 216',128,164);
+   for(let i=0;i<20;i++){
+     let x=45,y=190+29*i;c.beginPath();c.moveTo(x,y);
+     while(x<190){c.lineTo(x+=rand()*8+4,y-rand()*19);c.lineTo(x-4,y);if(rand()<.17)x+=9}
+     c.strokeStyle='#493027';c.lineWidth=4;c.stroke()
+   }
+   c.fillStyle='#89282c';c.beginPath();c.arc(128,812,44,0,pi*2);c.fill();
+   c.fillStyle='#ffdf94';c.font='50px serif';c.fillText('✦',128,830)
+ });
+ const scroll=paint(256,896,(c,w,h)=>c.drawImage(ink.image,0,0));
+ const ribbon=surface(poe,10,112,(u,v)=>{
+   const t=1-v,rag=.005*Math.sin(137*t)+.002*Math.sin(510*t);
+   return spine(t).addScaledVector(edge(t),(.112+.108*t+rag)*(.5-u))
+ },scroll);
+ ribbon.material.alphaTest=.45;
+ const roll=new Scene();poe.add(roll);roll.position.copy(spine(1));roll.rotation.y=.47;
+ const rollGeo=new T.Cylinder(.036,.036,.233,32);custom.push(rollGeo);
+ part(roll,object(rollGeo,0,0,0,1,1,1,'#ebc78c')).rotation.z=pi/2;
+ for(const s of [-1,1]){
+   thread(roll,t=>vec(s*.117,.034*Math.cos(t*2*pi),.034*Math.sin(t*2*pi)),.005,'#603322',36);
+   thread(roll,t=>vec(s*.118,.032*t*Math.cos(t*15),.032*t*Math.sin(t*15)),.0025,'#7c4128',68)
+ }
+ const sparks=Array.from({length:12},()=>oval(poe,0,0,0,.008,.015,.009,'#ff8a25'));
+ mat('#ff8a25').emissive?.set('#ff6915');sparks.forEach(m=>m.visible=false);
+ const paper=scroll.image.getContext('2d');
+ let focused=false,petUntil=0,burnAt=-Infinity,markAt=-Infinity,lastCut=-1;
+ const motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function pet(){
+   cancel();focused=true;petUntil=performance.now()+1200;
+   if(performance.now()-burnAt>3500)markAt=performance.now()
+ }
+ function diagnose(){if(focused&&performance.now()-burnAt>3500)burnAt=performance.now()}
+ function animatePoe(now,ratio){
+   const happy=now<petUntil,cycle=now-burnAt,burning=cycle<3400;
+   const p=Math.max(0,Math.min(1,cycle<1850?cycle/1850:(3400-cycle)/1250));
+   const cutoff=motionOK?Math.round(p*896):0;
+   const writing=motionOK&&now-markAt<950&&!burning;
+   if(lastCut!==cutoff||writing||lastCut===-2){
+     paper.clearRect(0,0,256,896);paper.drawImage(ink.image,0,0);
+     if(writing){paper.fillStyle='#eed19c';paper.fillRect(40,Math.max(20,now-markAt-50),176,785-Math.min(765,now-markAt-70))}
+     if(cutoff){
+       for(let x=0;x<256;x+=4){
+         const y=cutoff+13*Math.sin(x*.085)+Math.sin(x)*5;
+         paper.clearRect(x,0,4,y);paper.fillStyle='#512420';paper.fillRect(x,y,4,21);
+         paper.fillStyle='#ffad34';paper.fillRect(x,y,4,8)
+       }
+     }
+     lastCut=writing?-2:cutoff;scroll.needsUpdate=true;roll.visible=!cutoff
+   }
+   sparks.forEach((m,i)=>{
+     m.visible=motionOK&&cycle<1850;
+     if(!m.visible)return;
+     const a=(cycle*.002+i/12)%1;
+     m.position.copy(spine(1-p)).addScaledVector(edge(1-p),Math.sin(41*i)*.076);
+     m.position.y+=a*.13;m.position.z+=.021;m.scale.set(.011*(1-a),.029*(1-a),.011*(1-a))
+   });
+   if(motionOK){
+     head.rotation.z=happy?.11*Math.sin((petUntil-now)*.0026):.018*Math.sin(now*.0015);
+     head.position.y=.517+.003*Math.sin(now*.003);
+     for(const o of eyes)o.scale.y=now%5210<100?.07:1;
+     for(const [m,s] of whiskers)m.rotation.z=s*(happy||cycle<1200?.112:.018)*Math.sin(now*(happy||cycle<1200?.034:.003))
+   }
+   if(focused){
+     portrait.aspect=ratio;portrait.fov=360/pi*Math.atan(Math.max(.361,.323/ratio));
+     portrait.updateProjectionMatrix();portrait.position.copy(poe.localToWorld(vec(-.132,.603,1.65)));
+     portrait.lookAt(poe.localToWorld(vec(-.132,.356,.052)))
+   }
+ }
 
  let yaw=0,pitch=-.135,last=0,drag=null;
  const keys=new Set(),ray=new Ray();
  cam.position.set(-.24,1.49,1.94);cam.rotation.order='YXZ';
  const down=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY}};
- const motion=e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.005;pitch=Math.max(-1.24,Math.min(1.13,pitch-(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY};
+ const motion=e=>{if(!drag||focused)return;yaw-=(e.clientX-drag.x)*.005;pitch=Math.max(-1.24,Math.min(1.13,pitch-(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY};
  const up=e=>{
    if(!drag)return;const d=drag;drag=null;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>8)return;
    const r=canvas.getBoundingClientRect();
-   ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},cam);
-   const hit=ray.intersectObjects(interact,false)[0];if(hit)show(hit.object.userData.action)
+   ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},focused?portrait:cam);
+   const hit=ray.intersectObjects(interact,false)[0];if(hit&&(!focused||hit.object.userData.action==='cat'))show(hit.object.userData.action)
  };
  const cancel=()=>{drag=null;keys.clear()};
  const handlers={pointerdown:down,pointermove:motion,pointerup:up,pointercancel:cancel};
  for(const [event,fn] of Object.entries(handlers))canvas.addEventListener(event,fn);
  stage.append(canvas);renderer.autoClear=true;
  return {
-   release:cancel,pet,move(key,active){if(active)keys.add(key);else keys.delete(key)},
+   release:cancel,pet,diagnose,illuminate,retreat(){focused=false;cancel()},move(key,active){if(focused)return;if(active)keys.add(key);else keys.delete(key)},
    render(now){
      const dt=Math.min(.07,(now-last)/1000);last=now;
      const ratio=stage.clientWidth/Math.max(1,stage.clientHeight);
@@ -680,16 +963,12 @@ function studioView(stage,T,config,show){
      if(cam.position.z<-.255&&cam.position.x> -1.105&&cam.position.x<-.12){
        if(cam.position.z>-.4)cam.position.z=-.255;else cam.position.x=cam.position.x<-.61?-1.105:-.12
      }
-     const happy=now<petUntil,blink=happy||now%5300<130;
-     eyes.forEach((o,i)=>{o.scale.y=eyesOpen[i]*(blink?.075:1)});
-     tail.forEach(([m,z,f])=>{m.position.z=z+Math.sin(now*(happy?.008:.0027)+f*2)*.06*f});
-     bodyCat.scale.y=.378+.006*Math.sin(now*.003);
-     cam.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,cam)
+     animatePoe(now,ratio);cam.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,focused?portrait:cam)
    },
    dispose(){
      alive=false;renderer.autoClear=prev;
      for(const [event,fn] of Object.entries(handlers))canvas.removeEventListener(event,fn);
-     old.insertBefore(canvas,next);for(const m of materials.values())m.dispose();textures.forEach(t=>t.dispose());geometry.dispose();flat.dispose();globe.dispose();cone.dispose();potGeo.dispose()
+     old.insertBefore(canvas,next);for(const m of materials.values())m.dispose();textures.forEach(t=>t.dispose());geometry.dispose();flat.dispose();globe.dispose();cone.dispose();potGeo.dispose();for(const g of [...custom,...customLamp])g.dispose()
    }
  }
 }
