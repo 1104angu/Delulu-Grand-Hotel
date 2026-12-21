@@ -380,3 +380,65 @@ test('the forest bird is quieter at the door and changes sides with the camera',
  assert(angu.windowMix(-.15,2.038,0,true).pan<enter.pan)
 });
 
+// Exercise the shipped collection and the real hotel hook, including laundry's separate save.
+const first=bundle.indexOf('var wh=`delulu.rohe.1`'),end=bundle.indexOf(',Eh=new Aa',first);
+assert(first>=0&&end>first);
+const tapeIds=Object.keys(angu.tracks);
+const Collection=new Function('ef',bundle.slice(first,end)+';return Th')(tapeIds.slice(1).map(id=>({id})));
+function hotelFixture(tapes){
+ let arrivals=0,chimes=0,arrived,leave,enter,paused=0;
+ const area={id:'screening'},r=rules(mkStore(),()=>{});
+ const game={book:{recorded:new Set()},watch:{},fall:{},dream:{},anguPause(){paused++},anguResume(){paused--}};
+ const album={rules:r,share:{bind(){}},$:()=>({}),button(el,label,click){enter=click;return{}},unlock(fn){fn()}};
+ const doc={hidden:false,hasFocus:()=>true};
+ const connect=new Function('document','window','return '+angu.connectHotel.toString())(doc,{addEventListener(){}});
+ const hotel=connect({album,game,tapes,world:{level:3,roomAt:()=>area},player:{locked:true,position:{x:0,z:27},canvas:{addEventListener(){}}},
+   ray:()=>({}),photos:()=>0,video:()=>null,latch:()=>chimes++,mute(){},projector(){},clock(){},
+   room:{open(exit,ready){leave=exit;arrived=ready;arrivals++},close(){}}});
+ return {r,frame:()=>hotel.frame(0,area),enter,arrive:()=>arrived(),exit:()=>leave(),
+   state:()=>[chimes,arrivals,paused,hotel.inside,!!r.earned.room]}
+}
+function collect(last){
+ const entry={storage:mkStore(),taken:false,take(){return this.taken=true}};
+ const tapes=new Collection(entry);tapes.wake();
+ const hotel=hotelFixture(tapes);
+ for(const id of tapeIds)if(id!==last)assert(tapes.take(id));
+ hotel.enter();assert.deepEqual(hotel.state(),[0,0,0,false,false]);
+ assert(tapes.take(last));assert.deepEqual(hotel.state(),[1,0,0,false,false]);
+ assert(!tapes.take(last));hotel.frame();hotel.frame();
+ assert.deepEqual(hotel.state(),[1,0,0,false,false]);
+ const saved=hotelFixture(new Collection(entry));saved.frame();assert.deepEqual(saved.state(),[0,0,0,false,false]);
+ return hotel
+}
+test('each of the five possible last pickups clicks immediately, never again on reload',()=>{
+ for(const id of tapeIds)collect(id)
+});
+test('enter pauses the hotel until exit, credits the visit on arrival and ignores repeated use',()=>{
+ const h=collect('roof');h.enter();h.enter();assert.deepEqual(h.state(),[1,1,1,true,false]);
+ h.exit();assert.deepEqual(h.state(),[1,1,0,false,false]);
+ h.enter();h.arrive();assert.deepEqual(h.state(),[1,2,1,true,true]);
+ h.exit();assert.deepEqual(h.state(),[1,2,0,false,true])
+});
+test('the fifth pickup text is visible before audio, even when Web Audio fails',()=>{
+ const code=angu.installAlbum.toString();
+ const sound={replaceChildren(){this.words=[]},hidden:true};
+ const unlock=new Function('sound','text','setTimeout','clearTimeout',
+   code.slice(code.indexOf('let fade;'),code.indexOf('const stack=[];'))+';return unlock')(
+     sound,(node,tag,msg)=>node.words.push(msg),()=>1,()=>{});
+ let visible=false;
+ unlock(()=>{visible=!sound.hidden;throw new Error('No audio available')});
+ assert(visible&&!sound.hidden);
+ assert.deepEqual(sound.words,['喀擦。','（某處傳來開鎖的聲音）'])
+});
+test('unlock and handle use separate clips and the supplied audio bus',()=>{
+ const out={},played=[];
+ const ctx={state:'running',createBuffer(ch,n,hz){
+    assert.equal(ch,1);assert.equal(hz,32000);const pcm=new Float32Array(n);
+    return {getChannelData:()=>pcm}
+   },createBufferSource(){return {connect(dest){assert.equal(dest,out)},start(){played.push(this.buffer.getChannelData(0))},disconnect(){}}}};
+ angu.playGateSound(ctx,out);angu.playGateSound(ctx,out,true);
+ assert.equal(played.length,2);assert.notDeepEqual(played[0],played[1]);
+ for(const pcm of played)assert(pcm.every(Number.isFinite)&&pcm.some(x=>Math.abs(x)>.25));
+ assert(bundle.includes('latch:()=>__angu.playGateSound(c5.context,c5.output)'))
+});
+
