@@ -7,8 +7,8 @@ export const tracks={
   night:'',   // 晚安
   roof:''     // 謝幕
 };
-export {publicRows,hotelRules,installAlbum,createStudio,connectHotel};
-export const styles="\n#folio:not(.quick-map) #guest-map nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:3px;box-sizing:border-box}\n#folio:not(.quick-map) #guest-map nav button{min-width:0;width:auto;padding-inline:2px;letter-spacing:normal;white-space:nowrap}\n#folio.quick-map .ang-tab,#folio .ang-ledger[hidden],#folio.ang-reading article>ol,#folio.ang-reading article>footer,#folio.ang-reading .certificate,#folio.ang-reading .floor-counts,#folio.ang-reading #bonus-tape{display:none!important}\n#folio #guest-map .ang-ledger{color:#412a1b;text-align:left;font:14px/1.6 \"Microsoft JhengHei\",sans-serif;letter-spacing:.035em;padding:7px 0 0}\n.ang-ledger .ang-row,.ang-ledger .ang-title,.ang-ledger .ang-copy,.ang-note,.ang-note div{box-sizing:border-box}\n.ang-title{display:flex;align-items:center;justify-content:space-between;font:700 17px/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.16em;padding:9px 5px;border-bottom:3px double #97754b}\n.ang-title b{font:italic bold 18px Georgia,serif;color:#70452d}\n.ang-ledger .ang-row{display:grid;grid-template-columns:clamp(44px,11vw,70px) 1fr max-content;gap:clamp(7px,1.4vw,16px);align-items:center;border-bottom:1px dashed #96693280;padding:10px 2px;background:transparent}\n.ang-row.done{color:#233f33;background:linear-gradient(90deg,#eac17b24,transparent)}\n.ang-medal{display:block;position:static;max-width:100%;width:100%;height:auto;aspect-ratio:1}\n.ang-copy{font-size:clamp(12px,2vw,14px);color:#684b34;line-height:1.55}\n.ang-copy strong{display:flex;align-items:center;gap:9px;margin:0 0 2px;color:#442b1f;font:700 clamp(15px,2.7vw,18px)/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.07em}\n.ang-copy small{font:600 11px/1.3 \"Microsoft JhengHei\";border:1px solid currentColor;border-radius:3px;padding:1px 4px;color:#805938}\n.ang-state{min-width:55px;text-align:right;color:#755636;display:grid;justify-items:end;font:600 14px/1.4 Georgia,\"Microsoft JhengHei\",serif}\n.ang-state b{color:inherit;font-size:14px}\n.ang-state time{font:11px/1.5 Georgia;letter-spacing:.04em}\n.ang-state progress{width:53px;height:5px;accent-color:#926537;margin-top:4px}\n.done .ang-state{color:#265342}\n.ang-foot{font:12px/1.6 \"Microsoft JhengHei\";color:#785831;text-align:center;padding:12px 0}\n.ang-note{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;width:max-content;max-width:94vw;z-index:2147483646;display:flex;gap:13px;align-items:center;padding:9px 27px 9px 12px;color:#ffe4a0;background:linear-gradient(112deg,#0b302c,#1c423b 54%,#142c26);border:1px solid #c99451;box-shadow:0 7px 22px #160c063b,inset 0 0 0 4px #13261e,inset 0 0 0 5px #cda5649c;pointer-events:none;opacity:0;transform:translate(-50%,-14px);transition:opacity .28s,transform .35s;font:14px/1.5 \"Microsoft JhengHei\",sans-serif}\n.ang-note.show{opacity:1;transform:translate(-50%,0)}\n.ang-note .ang-medal{width:54px}\n.ang-note small{display:block;font-size:11px;letter-spacing:.18em}\n.ang-note strong{color:#fff3d7;font-size:18px;letter-spacing:.1em}\n@media(max-height:520px){.ang-note{top:6px;padding:6px 16px 6px 10px}.ang-note .ang-medal{width:39px}.ang-note strong{font-size:15px}.ang-ledger .ang-row{grid-template-columns:42px 1fr max-content;padding:5px 0}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:none}}\n\r\n\n#folio.quick-map #guest-map nav button:nth-child(5){display:none!important}\n\n.ang-room,.ang-detail{position:fixed;inset:0;z-index:2147483600;color:#fae8bf;background:#311e17;font:16px/1.5 \"Microsoft JhengHei\",sans-serif;isolation:isolate;user-select:none}\n.ang-room [hidden],.ang-room[hidden],#game button.ang-door[hidden]{display:none!important}\n.ang-room *{box-sizing:border-box}\n.ang-stage,.ang-stage canvas{position:absolute!important;display:block;inset:0;width:100%!important;height:100%!important;touch-action:none}\n.ang-stage{cursor:grab}\n.ang-stage canvas:active{cursor:grabbing}\n.ang-stage:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 48%,#ffc5700a 20%,#2a0f1233 80%,#13071588)}\n.ang-stage.demo{background:radial-gradient(ellipse at 35% 40%,#e8b371,#5a3021 60%,#291a14)}\n.ang-room button,#game button.ang-door{all:unset;display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:40px;color:#ffe9bc;background:#211812e6;border:1px solid #d5aa66a6;border-radius:4px;cursor:pointer;padding:7px 17px;font:600 14px/1.4 \"Microsoft JhengHei\";letter-spacing:.1em;touch-action:manipulation;pointer-events:auto}\n#game button.ang-door{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:110}\n.ang-room button:hover,.ang-room button:focus-visible,#game button.ang-door:hover{background:#573b26;border-color:#ffe2a4;outline:1px solid #f4dca2}\n.ang-ledge,.ang-actions{display:flex;position:absolute;align-items:center;justify-content:space-between;gap:12px;z-index:4;top:0;left:0;width:100%;padding:18px max(18px,env(safe-area-inset-left));pointer-events:none}\n.ang-ledge span{font-size:17px;letter-spacing:.16em;font-weight:700;text-shadow:0 1px 7px #260f02}\n.ang-actions{top:auto;bottom:2%;justify-content:center}\n.ang-detail{display:grid;place-items:center;padding:12px;background:#190e09b8;backdrop-filter:blur(5px)}\n.ang-deck{width:min(700px,96vw);background:radial-gradient(circle at top left,#724936,#39251e);border:1px solid #c9965e;border-radius:12px;box-shadow:inset 0 0 0 4px #372014,0 28px 80px #180d0b99;padding:18px 22px 22px;max-height:95dvh;overflow:auto}\n.ang-deck .ang-ledge{position:relative;padding:0 0 15px;border-bottom:1px solid #f0cb873d;margin-bottom:16px}\n.ang-screen{color:#b69767;text-align:center;overflow:auto;padding:12px;background:#141914;border:9px solid #271813;border-radius:9px;box-shadow:inset 0 0 22px #0e0a07}\n.ang-screen img{display:block;max-width:100%;margin:auto}\n.ang-screen strong{font-size:26px;display:block;margin:10vh 0 0}\n.ang-screen p{margin:1em 0 10vh;color:#f0d7af}\n.ang-player{display:grid;grid-template-columns:1.23fr 1fr;gap:20px}\n.ang-tray,.ang-tape-list{display:flex;flex-direction:column;gap:5px;min-width:0}\n.ang-tray{border:1px solid #26150c;background:#281b16;padding:16px;border-radius:5px;text-align:center;justify-content:center}\n.ang-tray p{color:#edd9ae;margin:9px auto;font-size:14px}\n.ang-tray audio{display:block;width:100%;height:36px;min-width:0}\n.ang-tray small{color:#eac286}\n.ang-tape{background:var(--tape,#925239);border:7px solid #161410;box-shadow:inset 0 0 0 2px #efdfb657,0 4px 0 #130c07;aspect-ratio:1.68;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;border-radius:7px;padding:5px 8px 15px}\n.ang-tape strong{display:block;background:repeating-linear-gradient(#f4e5c7 0px,#f4e5c7 14px,#ba926a 15px);color:#372c20;width:90%;font:700 17px/2 \"Microsoft JhengHei\";letter-spacing:.12em;transform:rotate(-1deg)}\n.ang-reels{display:flex;align-items:center;justify-content:space-between;width:75%;background:#161510;padding:4px;border-radius:100px}\n.ang-reels i{display:block;width:22%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#f4e1b6 0 14deg,#625440 14deg 60deg);border:4px solid #f4e1b6;box-shadow:inset 0 0 0 4px #2b231b80}\n.spin .ang-reels i{animation:angu-spin 2.6s linear infinite}\n@keyframes angu-spin{to{transform:rotate(360deg)}}\n.ang-tape-list button{display:grid;grid-template-columns:39px 1fr auto;gap:11px;padding:6px 10px;font-size:14px;border-color:#c989583b;color:#f2dcb8;letter-spacing:.06em}\n.ang-tape-list button[aria-pressed=true]{background:#e8c387;color:#332014}\n.ang-art{display:grid;place-items:center;height:37px;width:37px;border-radius:2px;font:italic 17px Georgia;color:#ffe3b3;background:var(--cover);position:relative;overflow:hidden}\n.ang-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n@media(max-height:490px){.ang-deck{padding:10px 16px 14px}.ang-deck .ang-ledge{padding-bottom:6px;margin-bottom:7px}.ang-tray{padding:5px 10px}.ang-tray p{margin:2px}.ang-tape{width:200px;max-width:100%;margin:auto;gap:6px}.ang-tape-list button{padding:2px 6px;min-height:33px}.ang-art{height:28px;width:28px}.ang-room .ang-ledge{padding-top:4px}.ang-actions{padding-bottom:5px}}\n@media(max-width:510px){.ang-player{grid-template-columns:1fr}.ang-tape{max-width:230px;width:100%;margin:auto}.ang-tape-list button{min-height:34px;padding:4px 8px}.ang-art{height:27px;width:27px}.ang-deck{padding:14px}.ang-room .ang-ledge span{font-size:14px}}\n@media(prefers-reduced-motion:reduce){.spin .ang-reels i{animation:none}}\n\r\n\n.ang-screen canvas{display:block;width:100%;height:auto}\n.ang-deck:has(.ang-screen:not([hidden])){width:min(1150px,96vw)}\n.ang-purr{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:#fff2c4;background:#1c291df2;border:1px solid #c3a273;z-index:24;padding:10px 22px;border-radius:30px;font-size:16px;white-space:nowrap;letter-spacing:.08em;pointer-events:none}\n@media(max-width:530px){.ang-actions{gap:6px}.ang-actions button{font-size:13px;padding:7px 10px}}\n\n.ang-walk{display:none;position:absolute;left:max(14px,env(safe-area-inset-left));bottom:26%;z-index:4;gap:7px;flex-direction:column}\n.ang-walk button{font-size:19px;width:45px;height:45px;touch-action:none;user-select:none}\n@media(pointer:coarse){.ang-walk{display:flex}}\n\n.ang-note{left:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));transform:translateY(calc(100% + 30px));transition:opacity .26s ease-out,transform .4s cubic-bezier(.2,.8,.2,1);min-width:254px;min-height:82px;padding:10px 22px 10px 14px;gap:14px;border-radius:5px;box-shadow:0 6px 26px #0613118a,inset 0 0 0 3px #122a24,inset 0 0 0 4px #a980464c}\n.ang-note.show{transform:translateY(0)}\n.ang-note small{color:#e3c18b}\n.ang-note strong{color:#fcf3df}\n.ang-note .ang-medal{width:55px;flex:none}\n.touch .ang-note{bottom:calc(143px + env(safe-area-inset-bottom));right:max(9px,env(safe-area-inset-right))}\n@media(max-height:480px){.ang-note{min-height:52px;min-width:184px;gap:8px;padding:7px 15px 7px 9px}.ang-note .ang-medal{width:38px}.ang-note strong{font-size:14px}.ang-note small{font-size:10px}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:opacity .2s}}\n#folio .ang-copy strong{font-size:clamp(14px,2.4vw,17px)}\n#folio .ang-state time{display:block;font:11px/1.5 Georgia;margin:0}\n.ang-awards{border-top:1px dashed #86623e85;margin:10px 0 0;padding:9px 0;color:#493424;font:14px/1.5 \"Microsoft JhengHei\",sans-serif;text-align:left}\n.ang-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0}\n.ang-awards>small{display:block;font-size:12px;line-height:1.5;color:#705336}\n#ending .ang-awards button,.ang-awards button,#guest-map .ang-album-export,.ang-export button,.ang-export a{background:#1d4339;color:#fff0cf;letter-spacing:.035em;display:inline-flex;cursor:pointer;min-height:36px;align-items:center;justify-content:center;text-decoration:none;border:1px solid #8a633b;font:600 13px/1.4 \"Microsoft JhengHei\",sans-serif;padding:7px 12px;border-radius:3px}\n#ending .paper .ang-badges button,.ang-badges button{flex-direction:column;color:#55371d;min-width:0;padding:2px 1px;background:none;border:0;gap:4px;font-size:11px;line-height:1.35}\n#ending .paper .ang-badges button:hover,.ang-badges button:hover{background:#9e7d4320;filter:none}\n.ang-badges .ang-medal{width:clamp(34px,6.5vh,60px)}\n#folio #guest-map .ang-album-export{display:flex;margin:2px auto 7px}\n.ang-export[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;width:min(96vw,640px);height:min(94dvh,940px);max-height:98vh;max-width:98vw;margin:auto;box-sizing:border-box;overflow:auto;border:1px solid #bd975b;background:#112b28;color:#f5e5be;box-shadow:0 20px 70px #0008;padding:13px 16px 10px;font:15px/1.4 \"Microsoft JhengHei\",sans-serif;pointer-events:auto}\n.ang-export::backdrop{background:#060e0ed6;backdrop-filter:blur(5px)}\n.ang-ctrl,.ang-sharebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-image{width:100%;height:100%;object-fit:contain;min-height:0}\n.ang-export a{background:#f4d291;color:#1b342a;border-color:#ffe8be}\n.ang-export a:not([href]){opacity:.52;pointer-events:none}\n.ang-export button[hidden],.ang-export label[hidden]{display:none!important}\n.ang-sharebar label{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto}\n.ang-sharebar input{accent-color:#b28242;width:17px;height:17px}\n.ang-sharemsg{color:#f1ce86;font-size:13px}\n@media(max-height:480px){.ang-export[open]{padding:5px 10px;gap:4px;height:98dvh;width:min(96vw,660px);grid-template-rows:auto 1fr auto;grid-template-columns:1fr minmax(160px,34%)}.ang-image{grid-row:1/4;grid-column:1}.ang-ctrl,.ang-sharebar{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}.ang-ctrl b{padding:7px}.ang-sharebar label{margin:0 auto}}\n\r\n\n.ang-badges{grid-template-columns:repeat(6,minmax(0,1fr))}#ending .paper .ang-badges button span{display:none}#ending .ang-awards .ang-medal{width:clamp(30px,5vh,45px)}\n\n.ang-click:not([hidden]){position:fixed;z-index:2147483644;pointer-events:none;top:24%;left:50%;transform:translateX(-50%);display:grid;gap:4px;justify-items:center;white-space:nowrap;font:16px/1.55 \"Microsoft JhengHei\";color:#fff0d0;background:linear-gradient(90deg,transparent,#0f1614dc 14%,#0f1614dc 86%,transparent);padding:9px 42px 13px;animation:angu-click 4.3s ease both}\n.ang-click b{font-size:22px;letter-spacing:.24em}.ang-click span{font-size:14px;letter-spacing:.1em}\n@keyframes angu-click{0%{opacity:0}6%,80%{opacity:1}100%{opacity:0}}\n@media(max-height:450px){.ang-click:not([hidden]){top:15%;padding:4px 28px;font-size:13px}.ang-click b{font-size:17px}.ang-click span{font-size:12px}}\n\n@media(max-width:900px){body:has(.ang-room:not([hidden])) .ang-note{bottom:calc(88px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}}\n@media(max-width:670px){body:has(.ang-room:not([hidden])) .ang-purr{bottom:40%}}\n#folio.ang-reading article>:is(.floor-counts,.certificate){display:none!important}\n.ang-export,.ang-room{font-family:\"Microsoft JhengHei\",sans-serif}\n\n.ang-room>.ang-ledge span{margin-right:auto}\n.ang-room>.ang-ledge button[aria-pressed=true]{background:#65442a;color:#fff3c4;box-shadow:inset 0 0 12px #fcbb4a44}\n.ang-room.ang-portrait .ang-purr{bottom:auto!important;width:max-content;height:fit-content;top:3%;font-size:clamp(12px,2.2vw,16px);max-width:96%;white-space:normal;text-align:center;padding:8px 15px}\n.ang-portrait .ang-stage{cursor:pointer}\n.ang-portrait .ang-actions{padding-top:0}\n.ang-deck:has(.ang-messages:not([hidden])){background:#1d382e;border:1px solid #dfbb79;box-shadow:inset 0 0 0 5px #10281e,0 18px 44px #190b0688}\n.ang-messages{text-align:center}\n.ang-messages>p{margin:20px auto;color:#f7e4b5}\n.ang-messages>p:empty{display:none}\n.ang-pages{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}\n.ang-pages button:disabled{opacity:.45;cursor:default}\n.ang-letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}\n.ang-letters article{background:#fff0cb;color:#443126;text-align:left;padding:26px 21px 16px;position:relative;box-shadow:0 4px 8px #0f17177a}\n.ang-letters article:nth-child(3n+2){background:#f9e2d2}\n.ang-letters article:nth-child(3n+3){background:#e9eed5}\n.ang-letters article:before{content:\"\";position:absolute;top:8px;left:48%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fde9b7,#b46e2f 40%,#6d3527);box-shadow:1px 2px 2px #42312969}\n.ang-letters p{font:16px/1.9 \"Microsoft JhengHei\",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:repeating-linear-gradient(transparent 0 29.4px,#aa775738 29.4px 30.4px)}\n.ang-messages>button{margin:16px auto 0}\n@media(max-width:560px){.ang-room>.ang-ledge,.ang-room>.ang-actions{gap:4px;padding-left:5px;padding-right:5px}.ang-room>.ang-ledge button,.ang-actions button{letter-spacing:.02em;font-size:13px;padding:7px clamp(4px,2vw,9px)}}\n@media(max-width:350px){.ang-actions button{padding-inline:4px;font-size:12px}}\n@media(max-height:455px){.ang-portrait .ang-purr{top:1%;padding:4px 11px}.ang-room>.ang-actions{bottom:0;padding-bottom:3px}}\n.ang-letters footer{text-align:right;color:#765438;font-size:14px;margin-top:12px;overflow-wrap:anywhere}\n\n\n.ang-listening{position:absolute;inset:0;z-index:6;background:linear-gradient(transparent 70%,#1c130aa8);display:flex;align-items:center;justify-content:end;flex-direction:column;gap:6px;padding:0 6px max(12px,env(safe-area-inset-bottom))}\n.ang-listening>button{position:absolute;right:15px;top:14px}\n.ang-transport{display:flex;gap:6px;align-items:center}\n.ang-listening button{border-radius:30px;padding:7px clamp(8px,2vw,18px);letter-spacing:0;font-size:clamp(12px,3.4vw,15px)}\n.ang-listening button:disabled{opacity:.68;cursor:default}\n.ang-listening small{text-shadow:0 1px 4px #150700;color:#fff1cd}\n.ang-portrait .ang-stage{cursor:pointer}\n@media(max-height:430px){.ang-listening{padding-bottom:4px;gap:2px}.ang-listening button{min-height:32px;padding-block:4px}}\n";
+export {publicRows,encodeNote,decodeNote,submitNote,hotelRules,installAlbum,createStudio,connectHotel};
+export const styles="\n#folio:not(.quick-map) #guest-map nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:3px;box-sizing:border-box}\n#folio:not(.quick-map) #guest-map nav button{min-width:0;width:auto;padding-inline:2px;letter-spacing:normal;white-space:nowrap}\n#folio.quick-map .ang-tab,#folio .ang-ledger[hidden],#folio.ang-reading article>ol,#folio.ang-reading article>footer,#folio.ang-reading .certificate,#folio.ang-reading .floor-counts,#folio.ang-reading #bonus-tape{display:none!important}\n#folio #guest-map .ang-ledger{color:#412a1b;text-align:left;font:14px/1.6 \"Microsoft JhengHei\",sans-serif;letter-spacing:.035em;padding:7px 0 0}\n.ang-ledger .ang-row,.ang-ledger .ang-title,.ang-ledger .ang-copy,.ang-note,.ang-note div{box-sizing:border-box}\n.ang-title{display:flex;align-items:center;justify-content:space-between;font:700 17px/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.16em;padding:9px 5px;border-bottom:3px double #97754b}\n.ang-title b{font:italic bold 18px Georgia,serif;color:#70452d}\n.ang-ledger .ang-row{display:grid;grid-template-columns:clamp(44px,11vw,70px) 1fr max-content;gap:clamp(7px,1.4vw,16px);align-items:center;border-bottom:1px dashed #96693280;padding:10px 2px;background:transparent}\n.ang-row.done{color:#233f33;background:linear-gradient(90deg,#eac17b24,transparent)}\n.ang-medal{display:block;position:static;max-width:100%;width:100%;height:auto;aspect-ratio:1}\n.ang-copy{font-size:clamp(12px,2vw,14px);color:#684b34;line-height:1.55}\n.ang-copy strong{display:flex;align-items:center;gap:9px;margin:0 0 2px;color:#442b1f;font:700 clamp(15px,2.7vw,18px)/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.07em}\n.ang-copy small{font:600 11px/1.3 \"Microsoft JhengHei\";border:1px solid currentColor;border-radius:3px;padding:1px 4px;color:#805938}\n.ang-state{min-width:55px;text-align:right;color:#755636;display:grid;justify-items:end;font:600 14px/1.4 Georgia,\"Microsoft JhengHei\",serif}\n.ang-state b{color:inherit;font-size:14px}\n.ang-state time{font:11px/1.5 Georgia;letter-spacing:.04em}\n.ang-state progress{width:53px;height:5px;accent-color:#926537;margin-top:4px}\n.done .ang-state{color:#265342}\n.ang-foot{font:12px/1.6 \"Microsoft JhengHei\";color:#785831;text-align:center;padding:12px 0}\n.ang-note{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;width:max-content;max-width:94vw;z-index:2147483646;display:flex;gap:13px;align-items:center;padding:9px 27px 9px 12px;color:#ffe4a0;background:linear-gradient(112deg,#0b302c,#1c423b 54%,#142c26);border:1px solid #c99451;box-shadow:0 7px 22px #160c063b,inset 0 0 0 4px #13261e,inset 0 0 0 5px #cda5649c;pointer-events:none;opacity:0;transform:translate(-50%,-14px);transition:opacity .28s,transform .35s;font:14px/1.5 \"Microsoft JhengHei\",sans-serif}\n.ang-note.show{opacity:1;transform:translate(-50%,0)}\n.ang-note .ang-medal{width:54px}\n.ang-note small{display:block;font-size:11px;letter-spacing:.18em}\n.ang-note strong{color:#fff3d7;font-size:18px;letter-spacing:.1em}\n@media(max-height:520px){.ang-note{top:6px;padding:6px 16px 6px 10px}.ang-note .ang-medal{width:39px}.ang-note strong{font-size:15px}.ang-ledger .ang-row{grid-template-columns:42px 1fr max-content;padding:5px 0}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:none}}\n\r\n\n#folio.quick-map #guest-map nav button:nth-child(5){display:none!important}\n\n.ang-room,.ang-detail{position:fixed;inset:0;z-index:2147483600;color:#fae8bf;background:#311e17;font:16px/1.5 \"Microsoft JhengHei\",sans-serif;isolation:isolate;user-select:none}\n.ang-room [hidden],.ang-room[hidden],#game button.ang-door[hidden]{display:none!important}\n.ang-room *{box-sizing:border-box}\n.ang-stage,.ang-stage canvas{position:absolute!important;display:block;inset:0;width:100%!important;height:100%!important;touch-action:none}\n.ang-stage{cursor:grab}\n.ang-stage canvas:active{cursor:grabbing}\n.ang-stage:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 48%,#ffc5700a 20%,#2a0f1233 80%,#13071588)}\n.ang-stage.demo{background:radial-gradient(ellipse at 35% 40%,#e8b371,#5a3021 60%,#291a14)}\n.ang-room button,#game button.ang-door{all:unset;display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:40px;color:#ffe9bc;background:#211812e6;border:1px solid #d5aa66a6;border-radius:4px;cursor:pointer;padding:7px 17px;font:600 14px/1.4 \"Microsoft JhengHei\";letter-spacing:.1em;touch-action:manipulation;pointer-events:auto}\n#game button.ang-door{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:110}\n.ang-room button:hover,.ang-room button:focus-visible,#game button.ang-door:hover{background:#573b26;border-color:#ffe2a4;outline:1px solid #f4dca2}\n.ang-ledge,.ang-actions{display:flex;position:absolute;align-items:center;justify-content:space-between;gap:12px;z-index:4;top:0;left:0;width:100%;padding:18px max(18px,env(safe-area-inset-left));pointer-events:none}\n.ang-ledge span{font-size:17px;letter-spacing:.16em;font-weight:700;text-shadow:0 1px 7px #260f02}\n.ang-actions{top:auto;bottom:2%;justify-content:center}\n.ang-detail{display:grid;place-items:center;padding:12px;background:#190e09b8;backdrop-filter:blur(5px)}\n.ang-deck{width:min(700px,96vw);background:radial-gradient(circle at top left,#724936,#39251e);border:1px solid #c9965e;border-radius:12px;box-shadow:inset 0 0 0 4px #372014,0 28px 80px #180d0b99;padding:18px 22px 22px;max-height:95dvh;overflow:auto}\n.ang-deck .ang-ledge{position:relative;padding:0 0 15px;border-bottom:1px solid #f0cb873d;margin-bottom:16px}\n.ang-screen{color:#b69767;text-align:center;overflow:auto;padding:12px;background:#141914;border:9px solid #271813;border-radius:9px;box-shadow:inset 0 0 22px #0e0a07}\n.ang-screen img{display:block;max-width:100%;margin:auto}\n.ang-screen strong{font-size:26px;display:block;margin:10vh 0 0}\n.ang-screen p{margin:1em 0 10vh;color:#f0d7af}\n.ang-player{display:grid;grid-template-columns:1.23fr 1fr;gap:20px}\n.ang-tray,.ang-tape-list{display:flex;flex-direction:column;gap:5px;min-width:0}\n.ang-tray{border:1px solid #26150c;background:#281b16;padding:16px;border-radius:5px;text-align:center;justify-content:center}\n.ang-tray p{color:#edd9ae;margin:9px auto;font-size:14px}\n.ang-tray audio{display:block;width:100%;height:36px;min-width:0}\n.ang-tray small{color:#eac286}\n.ang-tape{background:var(--tape,#925239);border:7px solid #161410;box-shadow:inset 0 0 0 2px #efdfb657,0 4px 0 #130c07;aspect-ratio:1.68;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;border-radius:7px;padding:5px 8px 15px}\n.ang-tape strong{display:block;background:repeating-linear-gradient(#f4e5c7 0px,#f4e5c7 14px,#ba926a 15px);color:#372c20;width:90%;font:700 17px/2 \"Microsoft JhengHei\";letter-spacing:.12em;transform:rotate(-1deg)}\n.ang-reels{display:flex;align-items:center;justify-content:space-between;width:75%;background:#161510;padding:4px;border-radius:100px}\n.ang-reels i{display:block;width:22%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#f4e1b6 0 14deg,#625440 14deg 60deg);border:4px solid #f4e1b6;box-shadow:inset 0 0 0 4px #2b231b80}\n.spin .ang-reels i{animation:angu-spin 2.6s linear infinite}\n@keyframes angu-spin{to{transform:rotate(360deg)}}\n.ang-tape-list button{display:grid;grid-template-columns:39px 1fr auto;gap:11px;padding:6px 10px;font-size:14px;border-color:#c989583b;color:#f2dcb8;letter-spacing:.06em}\n.ang-tape-list button[aria-pressed=true]{background:#e8c387;color:#332014}\n.ang-art{display:grid;place-items:center;height:37px;width:37px;border-radius:2px;font:italic 17px Georgia;color:#ffe3b3;background:var(--cover);position:relative;overflow:hidden}\n.ang-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n@media(max-height:490px){.ang-deck{padding:10px 16px 14px}.ang-deck .ang-ledge{padding-bottom:6px;margin-bottom:7px}.ang-tray{padding:5px 10px}.ang-tray p{margin:2px}.ang-tape{width:200px;max-width:100%;margin:auto;gap:6px}.ang-tape-list button{padding:2px 6px;min-height:33px}.ang-art{height:28px;width:28px}.ang-room .ang-ledge{padding-top:4px}.ang-actions{padding-bottom:5px}}\n@media(max-width:510px){.ang-player{grid-template-columns:1fr}.ang-tape{max-width:230px;width:100%;margin:auto}.ang-tape-list button{min-height:34px;padding:4px 8px}.ang-art{height:27px;width:27px}.ang-deck{padding:14px}.ang-room .ang-ledge span{font-size:14px}}\n@media(prefers-reduced-motion:reduce){.spin .ang-reels i{animation:none}}\n\r\n\n.ang-screen canvas{display:block;width:100%;height:auto}\n.ang-deck:has(.ang-screen:not([hidden])){width:min(1150px,96vw)}\n.ang-purr{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:#fff2c4;background:#1c291df2;border:1px solid #c3a273;z-index:24;padding:10px 22px;border-radius:30px;font-size:16px;white-space:nowrap;letter-spacing:.08em;pointer-events:none}\n@media(max-width:530px){.ang-actions{gap:6px}.ang-actions button{font-size:13px;padding:7px 10px}}\n\n.ang-walk{display:none;position:absolute;left:max(14px,env(safe-area-inset-left));bottom:26%;z-index:4;gap:7px;flex-direction:column}\n.ang-walk button{font-size:19px;width:45px;height:45px;touch-action:none;user-select:none}\n@media(pointer:coarse){.ang-walk{display:flex}}\n\n.ang-note{left:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));transform:translateY(calc(100% + 30px));transition:opacity .26s ease-out,transform .4s cubic-bezier(.2,.8,.2,1);min-width:254px;min-height:82px;padding:10px 22px 10px 14px;gap:14px;border-radius:5px;box-shadow:0 6px 26px #0613118a,inset 0 0 0 3px #122a24,inset 0 0 0 4px #a980464c}\n.ang-note.show{transform:translateY(0)}\n.ang-note small{color:#e3c18b}\n.ang-note strong{color:#fcf3df}\n.ang-note .ang-medal{width:55px;flex:none}\n.touch .ang-note{bottom:calc(143px + env(safe-area-inset-bottom));right:max(9px,env(safe-area-inset-right))}\n@media(max-height:480px){.ang-note{min-height:52px;min-width:184px;gap:8px;padding:7px 15px 7px 9px}.ang-note .ang-medal{width:38px}.ang-note strong{font-size:14px}.ang-note small{font-size:10px}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:opacity .2s}}\n#folio .ang-copy strong{font-size:clamp(14px,2.4vw,17px)}\n#folio .ang-state time{display:block;font:11px/1.5 Georgia;margin:0}\n.ang-awards{border-top:1px dashed #86623e85;margin:10px 0 0;padding:9px 0;color:#493424;font:14px/1.5 \"Microsoft JhengHei\",sans-serif;text-align:left}\n.ang-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0}\n.ang-awards>small{display:block;font-size:12px;line-height:1.5;color:#705336}\n#ending .ang-awards button,.ang-awards button,#guest-map .ang-album-export,.ang-export button,.ang-export a{background:#1d4339;color:#fff0cf;letter-spacing:.035em;display:inline-flex;cursor:pointer;min-height:36px;align-items:center;justify-content:center;text-decoration:none;border:1px solid #8a633b;font:600 13px/1.4 \"Microsoft JhengHei\",sans-serif;padding:7px 12px;border-radius:3px}\n#ending .paper .ang-badges button,.ang-badges button{flex-direction:column;color:#55371d;min-width:0;padding:2px 1px;background:none;border:0;gap:4px;font-size:11px;line-height:1.35}\n#ending .paper .ang-badges button:hover,.ang-badges button:hover{background:#9e7d4320;filter:none}\n.ang-badges .ang-medal{width:clamp(34px,6.5vh,60px)}\n#folio #guest-map .ang-album-export{display:flex;margin:2px auto 7px}\n.ang-export[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;width:min(96vw,640px);height:min(94dvh,940px);max-height:98vh;max-width:98vw;margin:auto;box-sizing:border-box;overflow:auto;border:1px solid #bd975b;background:#112b28;color:#f5e5be;box-shadow:0 20px 70px #0008;padding:13px 16px 10px;font:15px/1.4 \"Microsoft JhengHei\",sans-serif;pointer-events:auto}\n.ang-export::backdrop{background:#060e0ed6;backdrop-filter:blur(5px)}\n.ang-ctrl,.ang-sharebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-image{width:100%;height:100%;object-fit:contain;min-height:0}\n.ang-export a{background:#f4d291;color:#1b342a;border-color:#ffe8be}\n.ang-export a:not([href]){opacity:.52;pointer-events:none}\n.ang-export button[hidden],.ang-export label[hidden]{display:none!important}\n.ang-sharebar label{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto}\n.ang-sharebar input{accent-color:#b28242;width:17px;height:17px}\n.ang-sharemsg{color:#f1ce86;font-size:13px}\n@media(max-height:480px){.ang-export[open]{padding:5px 10px;gap:4px;height:98dvh;width:min(96vw,660px);grid-template-rows:auto 1fr auto;grid-template-columns:1fr minmax(160px,34%)}.ang-image{grid-row:1/4;grid-column:1}.ang-ctrl,.ang-sharebar{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}.ang-ctrl b{padding:7px}.ang-sharebar label{margin:0 auto}}\n\r\n\n.ang-badges{grid-template-columns:repeat(6,minmax(0,1fr))}#ending .paper .ang-badges button span{display:none}#ending .ang-awards .ang-medal{width:clamp(30px,5vh,45px)}\n\n.ang-click:not([hidden]){position:fixed;z-index:2147483644;pointer-events:none;top:24%;left:50%;transform:translateX(-50%);display:grid;gap:4px;justify-items:center;white-space:nowrap;font:16px/1.55 \"Microsoft JhengHei\";color:#fff0d0;background:linear-gradient(90deg,transparent,#0f1614dc 14%,#0f1614dc 86%,transparent);padding:9px 42px 13px;animation:angu-click 4.3s ease both}\n.ang-click b{font-size:22px;letter-spacing:.24em}.ang-click span{font-size:14px;letter-spacing:.1em}\n@keyframes angu-click{0%{opacity:0}6%,80%{opacity:1}100%{opacity:0}}\n@media(max-height:450px){.ang-click:not([hidden]){top:15%;padding:4px 28px;font-size:13px}.ang-click b{font-size:17px}.ang-click span{font-size:12px}}\n\n@media(max-width:900px){body:has(.ang-room:not([hidden])) .ang-note{bottom:calc(88px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}}\n@media(max-width:670px){body:has(.ang-room:not([hidden])) .ang-purr{bottom:40%}}\n#folio.ang-reading article>:is(.floor-counts,.certificate){display:none!important}\n.ang-export,.ang-room{font-family:\"Microsoft JhengHei\",sans-serif}\n\n.ang-room>.ang-ledge span{margin-right:auto}\n.ang-room>.ang-ledge button[aria-pressed=true]{background:#65442a;color:#fff3c4;box-shadow:inset 0 0 12px #fcbb4a44}\n.ang-room.ang-portrait .ang-purr{bottom:auto!important;width:max-content;height:fit-content;top:3%;font-size:clamp(12px,2.2vw,16px);max-width:96%;white-space:normal;text-align:center;padding:8px 15px}\n.ang-portrait .ang-stage{cursor:pointer}\n.ang-portrait .ang-actions{padding-top:0}\n.ang-deck:has(.ang-messages:not([hidden])){background:#1d382e;border:1px solid #dfbb79;box-shadow:inset 0 0 0 5px #10281e,0 18px 44px #190b0688}\n.ang-messages{text-align:center}\n.ang-messages>p{margin:20px auto;color:#f7e4b5}\n.ang-messages>p:empty{display:none}\n.ang-pages{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}\n.ang-pages button:disabled{opacity:.45;cursor:default}\n.ang-letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}\n.ang-letters article{background:#fff0cb;color:#443126;text-align:left;padding:26px 21px 16px;position:relative;box-shadow:0 4px 8px #0f17177a}\n.ang-letters article:nth-child(3n+2){background:#f9e2d2}\n.ang-letters article:nth-child(3n+3){background:#e9eed5}\n.ang-letters article:before{content:\"\";position:absolute;top:8px;left:48%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fde9b7,#b46e2f 40%,#6d3527);box-shadow:1px 2px 2px #42312969}\n.ang-letters p{font:16px/1.9 \"Microsoft JhengHei\",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:repeating-linear-gradient(transparent 0 29.4px,#aa775738 29.4px 30.4px)}\n.ang-messages>button{margin:16px auto 0}\n@media(max-width:560px){.ang-room>.ang-ledge,.ang-room>.ang-actions{gap:4px;padding-left:5px;padding-right:5px}.ang-room>.ang-ledge button,.ang-actions button{letter-spacing:.02em;font-size:13px;padding:7px clamp(4px,2vw,9px)}}\n@media(max-width:350px){.ang-actions button{padding-inline:4px;font-size:12px}}\n@media(max-height:455px){.ang-portrait .ang-purr{top:1%;padding:4px 11px}.ang-room>.ang-actions{bottom:0;padding-bottom:3px}}\n.ang-letters footer{text-align:right;color:#765438;font-size:14px;margin-top:12px;overflow-wrap:anywhere}\n\n\n.ang-listening{position:absolute;inset:0;z-index:6;background:linear-gradient(transparent 70%,#1c130aa8);display:flex;align-items:center;justify-content:end;flex-direction:column;gap:6px;padding:0 6px max(12px,env(safe-area-inset-bottom))}\n.ang-listening>button{position:absolute;right:15px;top:14px}\n.ang-transport{display:flex;gap:6px;align-items:center}\n.ang-listening button{border-radius:30px;padding:7px clamp(8px,2vw,18px);letter-spacing:0;font-size:clamp(12px,3.4vw,15px)}\n.ang-listening button:disabled{opacity:.68;cursor:default}\n.ang-listening small{text-shadow:0 1px 4px #150700;color:#fff1cd}\n.ang-portrait .ang-stage{cursor:pointer}\n@media(max-height:430px){.ang-listening{padding-bottom:4px;gap:2px}.ang-listening button{min-height:32px;padding-block:4px}}\n\n.ang-deck:has(.ang-messages:not([hidden])){width:min(1020px,96vw);background:radial-gradient(ellipse at 48% 0,#38594b,#18352f 85%);border:10px ridge #9c6c42;border-radius:2px;box-shadow:inset 0 0 30px #10251e,0 10px 50px #170b09}\n.ang-messages .ang-letters{grid-template-columns:repeat(auto-fit,minmax(min(202px,100%),1fr));padding:18px 6px;gap:27px 17px}\n.ang-letters article{transform:rotate(-1.4deg);min-height:146px;user-select:text}\n.ang-letters article:nth-child(even){transform:rotate(1.3deg)}\n.ang-letters article:before{width:68px;height:21px;left:calc(50% - 34px);border-radius:0;top:-10px;background:#f9e9baad;transform:rotate(3deg);box-shadow:none}\n.ang-letters article:nth-child(2n):before{transform:rotate(-6deg)}\n.ang-letters p,.ang-letters footer{overflow-wrap:anywhere}\n.ang-listening small{padding:3px 14px;border-radius:20px;background:#1e170f99}\n.ang-listening .ang-transport button:disabled{opacity:.58}\n@media(max-width:575px){.ang-messages .ang-letters{grid-template-columns:1fr}}\n\n.ang-messages .ang-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}\n.ang-messages button:disabled{opacity:.55;cursor:default}\n.ang-messages .ang-primary{color:#342415;background:#f6d790;border-color:#f9e0aa}\n.ang-messages .ang-primary:hover{background:#ffe7af}\n.ang-messages .ang-pages,.ang-messages .ang-letters{margin-top:14px}\n.ang-gallery>p:empty,.ang-letters:empty{display:none}\n.ang-gallery>small{display:block;margin-top:16px}\n.ang-messages .ang-remove{font-weight:400;font-size:12px;min-height:26px;border:none;letter-spacing:0;color:#77543b;background:none;text-decoration:underline;padding:4px}\n.ang-messages .ang-remove:focus-visible,.ang-messages .ang-remove:hover{color:#652211;outline:1px solid}\n.ang-messages .ang-ink,.ang-messages .ang-pad{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:5/3;max-width:100%;margin:0 auto}\n.ang-messages .ang-pad{outline:1.5px dashed #84562c77;outline-offset:1px;cursor:crosshair;touch-action:none;pointer-events:auto}\n.ang-notepad{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,1fr);gap:26px;align-items:center;max-width:850px;padding:12px 8px 5px;margin:auto}\n.ang-sheet{padding:14px 22px 16px;position:relative;color:#533421;box-shadow:2px 7px 13px #081f1c8f}\n.ang-sheet:before{content:\"\";position:absolute;top:-13px;left:calc(50% - 52px);height:27px;width:104px;transform:rotate(3deg);background:#fff3cea8}\n.ang-sheet>.ang-row{justify-content:flex-end;gap:6px;margin:3px auto 14px}\n.ang-sheet>.ang-row span{margin-right:auto;font-size:13px}\n.ang-messages .ang-dot{padding:0;min-width:32px;min-height:32px;width:32px;height:32px;border-radius:50%;border:2px solid #ffffffb8;background:var(--pigment);box-shadow:0 1px 2px #2018066b}\n.ang-messages .ang-dot:hover{background:var(--pigment);transform:translateY(-2px)}\n.ang-messages .ang-dot[aria-pressed=true],.ang-messages .ang-dot:focus-visible{outline:2px solid #fff5c6;outline-offset:2px}\n.ang-sheet .ang-dot[aria-pressed=true],.ang-sheet .ang-dot:focus-visible{outline-color:#614332}\n.ang-palette button[aria-pressed=true]:not(.ang-dot){background:#e3d7b4;color:#321}\n.ang-palette{display:flex;flex-direction:column;gap:16px}\n.ang-palette .ang-row button:not(.ang-dot){padding:7px 12px;letter-spacing:.01em}\n.ang-palette p,.ang-palette small{font-size:14px;line-height:1.8;margin:0}\n.ang-palette p:empty{display:none}\n.ang-palette .ang-privacy{color:#d9e7d2}\n.ang-sheet textarea,.ang-sheet input{display:block;box-sizing:border-box;margin:12px 0 0;padding:3px;width:100%;border:0;border-radius:0;resize:vertical;background:repeating-linear-gradient(transparent 0 29px,#95532e45 29px 30px);color:#402c1d;font:16px/30px \"Microsoft JhengHei\",sans-serif;user-select:text;touch-action:auto}\n.ang-sheet input{text-align:right;line-height:26px}\n.ang-sheet :is(input,textarea)::placeholder{color:#614334b3}\n.ang-sheet :is(input,textarea):focus{outline:1px dashed #714a2e}\n@media(max-width:740px){\n.ang-messages .ang-notepad{grid-template-columns:1fr;max-width:490px;padding:8px 0 0;gap:16px}\n.ang-deck:has(.ang-messages:not([hidden])){width:calc(100vw - 24px);border-width:6px;padding:12px}\n.ang-palette .ang-row{gap:6px}\n.ang-palette{gap:10px}\n.ang-sheet{padding:14px}\n.ang-sheet>.ang-row{gap:7px}\n.ang-messages .ang-dot{min-height:28px;min-width:28px;width:28px;height:28px}\n.ang-gallery .ang-row button{padding:7px 9px;letter-spacing:.02em}\n}\n";
 function hotelRules(storage,announce,localKey='delulu.angu.achievements.1'){
   const tapes=['laundry','brick','sea','night','roof'];
   const cards=[
@@ -375,6 +375,160 @@ function publicRows(csv){
    }
    return visible.reverse()
  }
+// A note uses the existing 留言 field. Only byte-sized, bounded pen data, never HTML or URLs.
+const guestbookEndpoint=''; // Deployed Google Apps Script /exec URL. Blank keeps new notes on this device.
+const notePaper=['#ffebaa','#ffcfc2','#d2e6bf','#cfe4f2'];
+const noteInk=['#342e32','#ad3032','#215b90','#22694e','#8b4788','#d07b23','#fffaf1'];
+const inkLimit=6000;
+function encodeNote(message,paper,paths){
+ const body=message.trim();
+ const bytes=[paper];
+ for(const {ink,points} of paths)bytes.push(ink,...points,255);
+ if(bytes.length>inkLimit)throw Error('Note too long');
+ return (body?body+'\n':'')+'[DGH1:'+btoa(String.fromCharCode(...bytes))+']'
+}
+function decodeNote(row){
+ const mark=row.body.lastIndexOf('[DGH1:');
+ if(mark<0)return {...row,paths:[]};
+ const body=row.body.slice(0,mark).trim();
+ try{
+   const encoded=row.body.slice(mark+6,-1);
+   if(!row.body.endsWith(']')||!encoded||encoded.length>inkLimit*4/3||!/^[a-zA-Z0-9+/]+={0,2}$/.test(encoded))throw Error();
+   const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   const paper=bytes[0],paths=[];
+   if(paper>=notePaper.length)throw Error();
+   for(let k=1;k<bytes.length;){
+     const ink=bytes[k++],points=[];
+     if(ink>noteInk.length)throw Error();
+     while(k<bytes.length&&bytes[k]!==255){
+       if(bytes[k]>250||k+1>=bytes.length||bytes[k+1]>150)throw Error();
+       points.push(bytes[k++],bytes[k++])
+     }
+     if(!points.length||bytes[k++]!==255)throw Error();
+     paths.push({ink,points})
+   }
+   return {...row,body,paper,paths}
+ }catch{return {...row,body:body||'（這張畫暫時讀不到）',paths:[]}}
+}
+function drawNote(c,paths,paper,x,y,w){
+ c.save();c.translate(x,y);c.scale(w/250,w/250);
+ c.beginPath();c.rect(0,0,250,150);c.clip();c.fillStyle=notePaper[paper];c.fillRect(0,0,250,150);
+ c.lineJoin=c.lineCap='round';
+ for(const {ink,points:p} of paths){
+   c.strokeStyle=noteInk[ink]||notePaper[paper];c.lineWidth=ink===noteInk.length?11:2.2;
+   c.beginPath();c.moveTo(p[0],p[1]);
+   if(p.length===2)c.lineTo(p[0]+.01,p[1]);
+   for(let i=2;i<p.length-2;i+=2)c.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);
+   c.lineTo(p.at(-2),p.at(-1));c.stroke()
+ }
+ c.restore()
+}
+async function submitNote(url,note,token){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
+ try{
+   const response=await fetch(url,{method:'POST',body:new URLSearchParams({name:note.by,message:note.body,token}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error();
+   const ack=await response.json();
+   if(ack.ok!==true||ack.token!==token)throw Error()
+ }finally{clearTimeout(timeout)}
+}
+function makeNotepad(ui,parent,onPost,online){
+ const {make,text,button}=ui;
+ const editor=make('section','ang-notepad',parent);editor.hidden=true;
+ const paperBox=make('div','ang-sheet',editor);
+ const paperTools=make('div','ang-row',paperBox);text(paperTools,'span','便條紙');
+ const canvas=make('canvas','ang-pad',paperBox);canvas.width=750;canvas.height=450;
+ canvas.setAttribute('aria-label','塗鴉區，使用滑鼠或手指畫圖');
+ const message=make('textarea','',paperBox);message.rows=2;message.maxLength=240;message.placeholder='寫幾句話，或只留一張畫……';message.setAttribute('aria-label','留言');
+ const name=make('input','',paperBox);name.maxLength=24;name.placeholder='署名（可匿名）';name.autocomplete='off';name.setAttribute('aria-label','署名');
+ const palette=make('div','ang-palette',editor);
+ const inkTools=make('div','ang-row',palette);
+ const tools=make('div','ang-row',palette);
+ let paper=0,ink=0,paths=[],active=null,used=1,busy=false,previous='',token='';
+ const colors=(row,hex,names,fn)=>hex.map((color,i)=>{
+   const b=button(row,'',()=>{if(!busy)fn(i)});b.className='ang-dot';b.style.setProperty('--pigment',color);
+   b.title=names[i];b.setAttribute('aria-label',names[i]);return b
+ });
+ const papers=colors(paperTools,notePaper,['奶油黃','櫻花粉','嫩葉綠','晴空藍'],i=>{paper=i;redraw()});
+ const pens=colors(inkTools,noteInk,['墨黑','羅赫紅','靛藍','松綠','藤紫','夕橙','牛奶白'],i=>{ink=i;redraw()});
+ const erase=button(tools,'橡皮擦',()=>{ink=noteInk.length;redraw()});
+ const undo=button(tools,'復原',()=>{
+   if(busy||active!==null||!paths.length)return;
+   used-=paths.pop().points.length+2;redraw()
+ });
+ const wipe=button(tools,'清空畫布',()=>{if(!busy&&active===null){paths=[];used=1;redraw()}});
+ const meter=text(palette,'small',''),notice=text(palette,'p',online?'貼上後，署名、文字和畫作會送到 Google 表單，並可能公開展示。請勿填入個資。':'目前為本機預覽。便條只會留在這個瀏覽器，不會送到 Google 表單。');
+ notice.className='ang-privacy';
+ const commands=make('div','ang-row',palette);
+ const post=button(commands,online?'貼上並送出':'貼在本機預覽',publish);post.className='ang-primary';
+ const cancel=button(commands,'先收起來',()=>toggle(false));
+ const hint=text(palette,'p','');hint.setAttribute('role','status');
+ function toggle(open){editor.hidden=!open;onPost.toggle(open);if(open)redraw()}
+ function redraw(){
+   paperBox.style.backgroundColor=notePaper[paper];
+   papers.forEach((b,i)=>b.setAttribute('aria-pressed',String(paper===i)));
+   [...pens,erase].forEach((b,i)=>b.setAttribute('aria-pressed',String(ink===i)));
+   drawNote(canvas.getContext('2d'),paths,paper,0,0,canvas.width);
+   undo.disabled=wipe.disabled=busy||!paths.length;
+   meter.textContent=used>inkLimit-4?'紙上筆跡已滿，可復原幾筆再畫。':used>inkLimit*.75?'剩餘筆量 '+Math.floor(100*(inkLimit-used)/inkLimit)+'%':'用滑鼠或手指，在紙上畫一畫。'
+ }
+ function point(e){
+   const r=canvas.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const x=Math.max(0,Math.min(250,Math.round(250*(e.clientX-r.left)/r.width)));
+   const y=Math.max(0,Math.min(150,Math.round(150*(e.clientY-r.top)/r.height)));
+   const p=paths.at(-1).points;
+   if(used+2>inkLimit||p.length&&Math.hypot(x-p.at(-2),y-p.at(-1))<1.4)return;
+   p.push(x,y);used+=2
+ }
+ canvas.onpointerdown=e=>{
+   if(busy||active!==null||e.button!==0||used+4>inkLimit||ink===noteInk.length&&!paths.length)return;
+   e.preventDefault();canvas.setPointerCapture(e.pointerId);active=e.pointerId;
+   paths.push({ink,points:[]});used+=2;point(e);redraw()
+ };
+ canvas.onpointermove=e=>{
+   if(e.pointerId!==active)return;
+   const samples=e.getCoalescedEvents?.();
+   if(samples?.length)for(const sample of samples)point(sample);else point(e);
+   redraw()
+ };
+ canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>{
+   if(e.pointerId!==active)return;
+   if(e.type==='pointerup')point(e);
+   active=null;redraw()
+ };
+ function hasDrawing(){
+   if(!paths.length)return false;
+   if(!paths.some(p=>p.ink===noteInk.length))return true;
+   const data=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+   const background=parseInt(notePaper[paper].slice(1),16);
+   for(let i=0;i<data.length;i+=4){
+     if((data[i]<<16|data[i+1]<<8|data[i+2])!==background)return true
+   }
+   return false
+ }
+ async function publish(){
+   if(busy||active!==null)return;
+   const body=message.value.trim(),by=name.value.trim()||'匿名住客';
+   if(!body&&!hasDrawing()){hint.textContent='先寫點什麼，或畫一張圖吧。';return}
+   if(/^[=+\-@]/.test(by)||/^[=+\-@]/.test(body)){hint.textContent='請避免以 =、+、- 或 @ 開頭。';return}
+   if(body.includes('[DGH1:')){hint.textContent='請移除留言中的 [DGH1: 標記。';return}
+   const row={by,body:encodeNote(body,paper,paths)};
+   const now=JSON.stringify(row);
+   if(online&&previous!==now){
+     previous=now;token=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+   }
+   busy=true;post.disabled=message.disabled=name.disabled=cancel.disabled=erase.disabled=true;redraw();
+   hint.textContent=online?'正在送往 Google 表單……':'';
+   try{
+     if(online)await submitNote(guestbookEndpoint,row,token);
+     onPost.pin(row);
+     previous='';paths=[];used=1;message.value=name.value=hint.textContent='';ink=0;toggle(false)
+   }catch{hint.textContent=online?'無法確認送達，草稿還在。請先查看黑板，或稍後重新送出。':'無法貼上，草稿還在，請再試一次。'}
+   finally{busy=false;post.disabled=message.disabled=name.disabled=cancel.disabled=erase.disabled=false;redraw()}
+ }
+ return {toggle,editor}
+}
 function createStudio(ui,config,engine){
  const {make,text,button,$}=ui;
  const room=make('section','ang-room',document.body);room.hidden=true;room.setAttribute('aria-label','安谷的房間');
@@ -415,28 +569,48 @@ function createStudio(ui,config,engine){
  const keyName='delulu.angu.tapes.heard.1';
  if(!config.demo)try{const n=Number(localStorage.getItem(keyName));if(Number.isInteger(n)&&n>0&&n<=5)heard=n}catch{}
  index=Math.min(4,heard);
+ let changing=false;
  function buttons(){
-   prev.disabled=index===0;next.disabled=index===4||index>=heard;
-   play.textContent=(audio.paused?'▶ 播放':'Ⅱ 暫停')+' · '+names[index]
+   prev.disabled=changing||index===0;next.disabled=changing||index===4||index>=heard;
+   play.disabled=changing;
+   play.textContent=changing?'換帶中…':!config.audio[ids[index]]?'再放一次':(audio.paused?'▶ 播放':'Ⅱ 暫停')+' · '+names[index]
  }
  function toggle(){
+   if(changing||player.hidden)return;
+   if(!config.audio[ids[index]]){select(index);return}
    if(!audio.paused){audio.pause();return}
    const token=epoch;
-   audio.play().catch(()=>{if(token===epoch&&!player.hidden)status.textContent='暫時無法播放，請再試一次。'})
+   audio.play().catch(()=>{if(token===epoch&&!player.hidden)status.textContent='請按播放，聽聽這卷卡帶。'})
+ }
+ function clickLatch(closed){
+   if(!ctx||ctx.state!=='running')return;
+   const t=ctx.currentTime;
+   for(const [hz,delay] of [[closed?460:720,0],[closed?148:255,.023]]){
+     const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';
+     o.frequency.setValueAtTime(hz,t+delay);o.frequency.exponentialRampToValueAtTime(hz*.35,t+delay+.058);
+     v.gain.setValueAtTime(.085,t+delay);v.gain.exponentialRampToValueAtTime(.0001,t+delay+.074);
+     o.connect(v).connect(ctx.destination);o.start(t+delay);o.stop(t+delay+.08)
+   }
  }
  function select(i){
-   if(i<0||i>4||i>heard)return;
-   index=i;epoch++;audio.pause();audio.removeAttribute('src');
+   if(changing||i<0||i>4||i>heard||player.hidden)return;
+   try{ctx??=new AudioContext();ctx.resume().catch(()=>{})}catch{}
+   index=i;const token=++epoch;resumeAudio=false;audio.pause();audio.removeAttribute('src');
    const src=config.audio[ids[i]];
    if(src)audio.src=src;
-   audio.load();view?.listen(i,names[i]);buttons();play.disabled=!src;
-   status.textContent=src?'第 '+(i+1)+' 卷　／　共 5 卷':'第 '+(i+1)+' 卷　·　尚未錄音';
-   if(src)toggle()
+   audio.load();changing=true;buttons();status.textContent='ROJO   ·   0'+(i+1)+'　'+names[i];
+   function ready(){
+     if(token!==epoch||player.hidden)return;
+     changing=false;buttons();
+     status.textContent=src?'第 '+(i+1)+' 卷　／　共 5 卷':names[i]+'　·　尚未錄音';
+     if(src)toggle()
+   }
+   if(view)view.listen(i,names[i],ready,clickLatch);else ready()
  }
  audio.onplaying=()=>{buttons();status.textContent='第 '+(index+1)+' 卷　／　共 5 卷'};
  audio.onpause=buttons;
  audio.onended=()=>{
-   if(player.hidden||!audio.ended)return;
+   if(changing||player.hidden||!audio.ended)return;
    heard=Math.max(heard,index+1);
    if(!config.demo)try{localStorage.setItem(keyName,String(heard))}catch{}
    if(index<4)select(index+1);
@@ -444,7 +618,7 @@ function createStudio(ui,config,engine){
  };
  audio.onerror=()=>{if(audio.hasAttribute('src'))status.textContent='讀不到這卷卡帶，請再試一次。'};
  function leaveSeat(){
-   epoch++;resumeAudio=false;audio.pause();player.hidden=true;view?.listen(-1);hide();deck.focus({preventScroll:true})
+   epoch++;changing=false;resumeAudio=false;audio.pause();player.hidden=true;view?.listen(-1);hide();deck.focus({preventScroll:true})
  }
  function meow(){
    try{
@@ -465,33 +639,76 @@ function createStudio(ui,config,engine){
    return publicRows(await response.text())
  }
  const notices=make('section','ang-messages',card);notices.hidden=true;
- const page=make('div','ang-pages',notices);
+ const live=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(guestbookEndpoint);
+ const gallery=make('div','ang-gallery',notices);
+ const tools=make('div','ang-row',gallery);
+ const compose=button(tools,'＋ 畫一張便條',()=>pad.toggle(true));compose.className='ang-primary';
+ const reread=button(tools,'重新讀取',loadBoard);
+ const page=make('div','ang-pages',gallery);
  const prevPage=button(page,'上一頁',()=>flip(-1)),counter=text(page,'small','');
  const nextPage=button(page,'下一頁',()=>flip(1));
- const entries=make('div','ang-letters',notices);
- const state=text(notices,'p','');state.setAttribute('role','status');
- const reread=button(notices,'重新讀取',loadBoard);
- let boardRequest=null,letters=[],pageNo=0;
+ const posted=text(gallery,'p','');posted.setAttribute('role','status');
+ const entries=make('div','ang-letters',gallery);
+ const state=text(gallery,'small','');state.setAttribute('role','status');
+ const localKey='delulu.angu.notes.local.1';
+ let boardRequest=null,letters=[],local=[],pageNo=0;
+ if(!live)try{
+   const rows=JSON.parse(localStorage.getItem(localKey)||'[]');
+   if(Array.isArray(rows))local=rows.filter(r=>typeof r?.by==='string'&&typeof r.body==='string').slice(0,24)
+ }catch{}
+ const pad=makeNotepad(ui,notices,{
+   toggle(writing){
+     gallery.hidden=writing;title.textContent=writing?'留張便條':'住客留言';
+     card.scrollTop=0;if(!writing)compose.focus({preventScroll:true})
+   },
+   pin(row){
+     if(live){
+       posted.textContent='已送到 Google 表單。公開留言同步後就會出現在黑板上。';
+       loadBoard()
+     }else{
+       local=[row,...local].slice(0,24);pageNo=0;
+       try{localStorage.setItem(localKey,JSON.stringify(local));posted.textContent='已貼上，只有這個瀏覽器看得到。'}
+       catch{posted.textContent='已貼上，只會保留到離開這個房間。'}
+       flip(0)
+     }
+   }
+ },live);
  function flip(step){
-   const count=Math.max(1,Math.ceil(letters.length/4));
+   const total=local.length+letters.length;
+   const count=Math.max(1,Math.ceil(total/8));
    pageNo=Math.max(0,Math.min(count-1,pageNo+step));counter.textContent=(pageNo+1)+'  /  '+count;
    page.hidden=count<=1;prevPage.disabled=!pageNo;nextPage.disabled=pageNo>=count-1;entries.replaceChildren();
-   for(const line of letters.slice(4*pageNo,4*pageNo+4)){
-     const note=make('article','',entries);text(note,'p',line.body);text(note,'footer','— '+line.by);
+   const notes=[...local,...letters].slice(8*pageNo,8*pageNo+8).map(decodeNote);view?.postNotes?.(notes);
+   for(const [i,line] of notes.entries()){
+     const note=make('article','',entries);
+     if(line.paper!=null)note.style.backgroundColor=notePaper[line.paper];
+     if(line.paths.length){
+       const picture=make('canvas','ang-ink',note);picture.width=750;picture.height=450;
+       picture.setAttribute('aria-label',line.by+' 的畫');
+       drawNote(picture.getContext('2d'),line.paths,line.paper,0,0,picture.width)
+     }
+     if(line.body)text(note,'p',line.body);
+     text(note,'footer','— '+line.by);
+     if(pageNo*8+i<local.length){
+       const remove=button(note,'移除本機便條',()=>{
+         local.splice(pageNo*8+i,1);try{localStorage.setItem(localKey,JSON.stringify(local))}catch{}
+         posted.textContent='';flip(0)
+       });remove.className='ang-remove'
+     }
    }
-   card.scrollTop=0
+   if(!gallery.hidden)card.scrollTop=0
  }
  function cancelRead(){boardRequest?.abort();boardRequest=null}
  async function loadBoard(){
    cancelRead();const req=boardRequest=new AbortController();
    const timeout=setTimeout(()=>req.abort(),8500);
-   pageNo=0;letters=[];flip(0);state.textContent='正在翻閱公開留言……';reread.hidden=true;
+   pageNo=0;flip(0);state.textContent='正在翻閱公開留言……';reread.hidden=true;
    try{
      const list=await publicLetters(req.signal);
      if(boardRequest!==req)return;
      letters=list;flip(0);state.textContent=letters.length?'':'目前還沒有公開留言。'
    }catch(e){
-     if(boardRequest===req)state.textContent='暫時讀不到公開留言。請稍後再試。'
+     if(boardRequest===req)state.textContent='暫時讀不到公開留言，請稍後再試。'
    }finally{
      clearTimeout(timeout);
      if(boardRequest===req){reread.hidden=false;boardRequest=null}
@@ -519,22 +736,23 @@ function createStudio(ui,config,engine){
    view?.release();
    if(key==='tape'){player.hidden=false;select(index);stand.focus({preventScroll:true});return}
    modal.hidden=false;pc.hidden=key!=='pc';notices.hidden=key!=='board';
-   title.textContent=key==='pc'?'桌上的電腦':'住客留言';
-   if(key==='board')loadBoard();
+   title.textContent=key==='pc'?'桌上的電腦':gallery.hidden?'留張便條':'住客留言';
+   if(key==='board'&&!boardRequest&&!letters.length)loadBoard();
    arrows.hidden=true;actions.hidden=true;ledge.hidden=true;back.focus({preventScroll:true});
  }
 
- function hide(){cancelRead();modal.hidden=true;arrows.hidden=false;actions.hidden=false;ledge.hidden=false;exit.focus({preventScroll:true})}
+ function hide(){if(config.boardOnly&&!modal.hidden){modal.hidden=true;done();return}modal.hidden=true;arrows.hidden=false;actions.hidden=false;ledge.hidden=false;exit.focus({preventScroll:true})}
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
  function keys(e){
    if(room.hidden)return;
+   if((e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')&&(e.code!=='Escape'||e.isComposing)){e.stopImmediatePropagation();return}
    if(e.target===audio&&e.code!=='Escape'&&!['KeyE','KeyJ','KeyM','KeyP','KeyR','KeyV'].includes(e.code))return;
    e.stopImmediatePropagation();
    if(e.code==='Tab'||e.code==='Enter'||e.code==='Space'&&e.target.tagName==='BUTTON')return;
    e.preventDefault();if(e.type==='keyup'){view?.move(e.code,false);return}
    if(e.repeat)return;
    if(!player.hidden){if(e.code==='Escape')leaveSeat();return}
-   if(e.code==='Escape'){if(petting)retreat();else if(modal.hidden)done();else hide();return}
+   if(e.code==='Escape'){if(!modal.hidden&&!notices.hidden&&!pad.editor.hidden){pad.toggle(false);return}if(petting)retreat();else if(modal.hidden)done();else hide();return}
    if(!modal.hidden)return;
    if(petting){if(e.code==='KeyC')show('cat');return}
    if(e.code==='KeyL'){show('lamp');return}
@@ -554,12 +772,13 @@ function createStudio(ui,config,engine){
      if(engine){view=studioView(stage,engine,config,show)}
      else{stage.classList.add('demo');stage.onclick=()=>show('tape')}
      $('#game').inert=true;
-     switchLamp(lit);hide();
+     switchLamp(lit);hide();loadBoard();
      player.hidden=true;
+     if(config.boardOnly){show('board');pad.toggle(true)}
    },
-   draw(time){view?.render(time,!audio.paused&&!audio.ended)},
+   draw(time){view?.render(time,!audio.paused&&!audio.ended&&!changing)},
    close(){
-     if(!opened)return;opened=false;cancelRead();room.classList.remove('ang-portrait');petting=false;player.hidden=true;clearTimeout(purr);ctx?.close().catch(()=>{});ctx=null;epoch++;audio.pause();audio.removeAttribute('src');audio.load();room.hidden=true;resumeAudio=false;
+     if(!opened)return;opened=false;cancelRead();room.classList.remove('ang-portrait');petting=false;player.hidden=true;changing=false;clearTimeout(purr);ctx?.close().catch(()=>{});ctx=null;epoch++;audio.pause();audio.removeAttribute('src');audio.load();room.hidden=true;resumeAudio=false;
      view?.dispose();view=null;$('#game').inert=false;
    }
  }
@@ -644,21 +863,8 @@ function studioView(stage,T,config,show){
  for(let i=0;i<13;i++)for(let j=0;j<4;j++)box((i-6)*.059,.881,-1.69+.05*j,.052,.018,.044,j%2?'#e9ca98':'#c2ae86');
  box(.56,.86,-1.612,.105,.051,.15,'#ead8ba');
  for(let i=0;i<3;i++){const book=box(-.91,.871+i*.058,-1.76,.381,.047,.26,['#456151','#a34a32','#e2bd86'][i]);book.rotation.y=(i-1)*.12}
- const face=paint(500,264,(c,w,h)=>{
-   c.fillStyle='#452e27';c.fillRect(0,0,w,h);c.fillStyle='#dbac75';c.fillRect(5,5,490,254);c.fillStyle='#432d26';
-   for(let x=319;x<477;x+=10)c.fillRect(x,39,4,156);c.fillRect(20,34,271,171);c.fillStyle='#ad5139';c.fillRect(39,51,234,135);
-   c.fillStyle='#ffe6ab';c.fillRect(51,62,210,60);c.fillStyle='#462e23';c.font='bold 24px Georgia';c.fillText('R O H E',103,100);
-   for(let x of [92,218]){c.beginPath();c.arc(x,142,26,0,Math.PI*2);c.fill()}
-   for(let i=0;i<5;i++)c.fillRect(24+53*i,222,43,21);c.fillStyle='#bd471e';c.fillRect(326,220,42,21)
- });
- const body=box(1.044,1.025,-1.83,.696,.37,.337,walnut);body.userData.action='tape';
- const fascia=sheet(1.044,1.025,-1.656,.69,.36,face);fascia.userData.action='tape';interact.push(body,fascia);
  for(let i=0;i<2;i++){box(1.64,1.81+i*.48,-2.32,1.83,.049,.3,walnut);
    for(let j=0;j<9;j++){const h=.18+((j*13+i*7)%6)*.022;box(.83+j*.075+i*.73,1.835+i*.48+h/2,-2.3,.068,h,.194,['#4b6256','#b67950','#73392e','#af9159','#d7b780'][j%5])}}
- box(2.52,1.03,.12,.68,2.06,1.97,walnut);for(let j=0;j<5;j++){
-   lacquer(2.18,.15+j*.42,.12,.12,.045,1.92);
-   for(let k=0;k<13;k++)box(2.15,.32+j*.42,-.702+k*.134,.28,.27+(k%4)*.026,.116,['#43574f','#af7550','#885742','#825138','#d7b780'][(k+j)%5])
- }
  const globe=new T.Sphere(.5,18,12),cone=new T.Cone(.5,1,14),potGeo=new T.Cylinder(.5,.39,1,20);
  const round=(x,y,z,w,h,d,c)=>object(globe,x,y,z,w,h,d,c);
  const pot=(x,y,z,w,h,c)=>object(potGeo,x,y,z,w,h,w,c);
@@ -702,22 +908,74 @@ function studioView(stage,T,config,show){
    mat(wall).color.set(on?'#ffffff':'#babac9');mat(floor).color.set(on?'#ffffff':'#b4b6ca')
  }
  illuminate(true);
- // Handwritten messages pinned above the cassette deck.
- const pinboard=paint(650,360,(c,w,h)=>{
-   c.fillStyle='#67402c';c.fillRect(0,0,w,h);c.fillStyle='#ca9257';c.fillRect(12,12,w-24,h-24);
-   c.fillStyle='#354c3d';c.fillRect(17,17,w-34,h-34);
-   c.textAlign='center';c.fillStyle='#ffedc1';c.font='bold 45px serif';c.fillText('住 客 留 言',w/2,79);
-   for(let i=0;i<3;i++){
-     c.save();c.translate(139+i*186,133);c.rotate((i-1)*.115);c.fillStyle=['#ffebbc','#f9d8ce','#ecedcf'][i];c.fillRect(-77,-19,154,185);
-     c.fillStyle='#854439';c.beginPath();c.arc(0,-4,10,0,Math.PI*2);c.fill();c.fillStyle='#936445';c.font='bold 36px serif';c.fillText(['✦','♡','☾'][i],0,46);
-     for(let j=0;j<4;j++)c.fillRect(-55,68+j*19,j===3?56:110,4);
-     c.restore()
+ // The right wall holds the same public notes as the accessible reading view.
+ const slate=paint(1800,1080,(c,w,h)=>{
+   c.fillStyle='#193730';c.fillRect(0,0,w,h);glow(c,750,380,1050,'#91b7a135','#08211b44');
+   for(let i=0;i<6800;i++){
+     c.fillStyle=i%3?'#edecd508':'#0c211913';c.fillRect(Math.random()*w,Math.random()*h,Math.random()*95,Math.random()*5)
    }
+   c.strokeStyle='#ece4ba7a';c.lineWidth=3;c.strokeRect(24,24,w-48,h-48);
+   c.textAlign='center';c.fillStyle='#f6e9be';c.font='bold 62px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText('住 客 留 言',900,112);
+   c.font='italic 35px Georgia,serif';c.fillText('Delulu Grand Hotel   ·   Guest Book',900,163);
+   c.strokeStyle='#d6d8b9';c.lineWidth=4;
+   for(const side of [-1,1]){
+     c.save();c.translate(900,0);c.scale(side,1);c.beginPath();c.moveTo(328,100);c.quadraticCurveTo(545,253,875,57);c.stroke();
+     for(let i=0;i<10;i++){
+       let x=358+i*50,y=99+.62*(x-328)-.00126*(x-328)**2;
+       c.fillStyle=['#ebcd7c','#d28169','#bed3a7'][i%3];c.beginPath();c.moveTo(x-14,y-8);c.lineTo(x+14,y+3);c.lineTo(x+4,y+41);c.fill()
+     }c.restore()
+   }
+   c.save();c.translate(900,1003);c.fillStyle='#e8d7ab';
+   c.beginPath();c.arc(0,0,24,.36,1.68*Math.PI);c.arc(12,-10,21,1.52*Math.PI,.35*Math.PI,true);c.fill();
+   for(const x of [-136,-72,72,136]){
+     const d=Math.abs(x)>80?17:11;
+     c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?d*.32:d;c.lineTo(x+Math.cos(a)*r,Math.sin(a)*r*1.35)}c.fill()
+   }
+   c.restore();
+   // Little chalk portrait in the corner.
+   c.save();c.translate(156,951);c.strokeStyle='#dedeca';c.lineWidth=5;c.beginPath();c.moveTo(-62,-15);c.lineTo(-62,-78);c.lineTo(-29,-47);c.lineTo(30,-47);c.lineTo(62,-78);c.lineTo(62,2);c.bezierCurveTo(60,70,-62,70,-62,-15);c.stroke();
+   for(const s of [-1,1]){c.fillStyle=s<0?'#73cceb':'#f1bd59';c.beginPath();c.arc(s*27,-7,9,0,7);c.fill();for(let j=0;j<3;j++){c.beginPath();c.moveTo(s*40,9+j*5);c.lineTo(s*90,5+15*j);c.stroke()}}
+   c.beginPath();c.arc(-27,-7,21,0,7);c.stroke();c.restore()
  });
- const guestSign=sheet(1.105,1.501,-2.2,.86,.475,pinboard);guestSign.userData.action='board';interact.push(guestSign);
- box(1.105,1.501,-2.235,.889,.507,.066,walnut);
-
-
+ const bulletin=paint(1800,1080,()=>{});
+ const papers=['#ffebaa','#f2bda8','#c7dbbc','#d0dee6','#f0d7aa','#f0c8c0','#cbdcca','#fae9bf'];
+ function postNotes(lines){
+   const c=bulletin.image.getContext('2d');c.drawImage(slate.image,0,0);
+   for(let i=0;i<8;i++){
+     const entry=lines[i];if(!entry)continue;
+     c.save();c.translate(282+409*(i%4),375+366*Math.floor(i/4));c.rotate([-.05,.04,-.032,.061,.04,-.05,.052,-.025][i]);
+     c.fillStyle='#09141077';c.fillRect(-168,-138,350,294);c.fillStyle=notePaper[entry.paper]||papers[i];c.fillRect(-175,-147,350,294);
+     c.fillStyle='#fff7cd90';c.fillRect(-54,-163,108,38);
+     c.fillStyle='#513b2b';c.font='32px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.textAlign='left';
+     if(entry.paths?.length){
+       drawNote(c,entry.paths,entry.paper,-146,-115,292);
+       if(entry.body)c.fillText(entry.body.slice(0,9)+(entry.body.length>9?'…':''),-147,79,296)
+     }else{
+     const rows=[''];for(const ch of entry.body.slice(0,130)){
+       if(ch==='\n'||c.measureText(rows.at(-1)+ch).width>296)rows.push('');
+       if(ch!=='\n'&&ch!=='\r')rows[rows.length-1]+=ch
+     }
+     for(let j=0;j<Math.min(4,rows.length);j++)c.fillText(j===3&&rows.length>4?rows[j].slice(0,7)+'…':rows[j],-147,-68+43*j,296);
+     }
+     c.font='bold 27px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.textAlign='right';c.fillText('— '+entry.by.slice(0,25),147,115,291);c.restore()
+   }
+   if(!lines.length){
+     c.save();c.translate(900,529);c.rotate(-.035);c.fillStyle='#102721';c.fillRect(-281,-114,590,278);c.fillStyle='#f8e4b5';c.fillRect(-295,-131,590,278);
+     c.fillStyle='#f5c58fbb';c.fillRect(-90,-150,180,56);c.textAlign='center';c.font='italic 40px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillStyle='#674432';c.fillText('歡迎來到安谷的房間',0,-3);c.font='32px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText('—  安谷  ♡',102,90);c.restore()
+   }
+   bulletin.needsUpdate=true
+ }
+ postNotes([]);
+ const guestSign=sheet(2.906,1.507,.049,3.46,2.076,bulletin);guestSign.rotation.y=-Math.PI/2;guestSign.userData.action='board';interact.push(guestSign);
+ box(2.951,1.507,.049,.079,2.206,3.59,walnut);
+ for(const s of [-1,1]){
+   box(2.888,1.507+s*1.066,.049,.089,.065,3.598,wood);
+   box(2.888,1.507,.049+s*1.759,.088,2.12,.065,wood);
+   box(2.839,1.507+s*1.044,.049,.009,.009,3.504,'#d4b375')
+ }
+ box(2.818,.427,.049,.235,.049,3.59,wood);
+ box(2.774,.475,-.81,.093,.045,.223,'#403829');box(2.774,.51,-.81,.096,.025,.229,wood);
+ for(let i=0;i<3;i++)box(2.739+i*.035,.464,.52+i*.027,.019,.02,.168,['#e9ead2','#efb4a3','#9bc4ca'][i]);
  const greens=['#375938','#677f3a','#445f32','#85984f','#6c873d'];
  let seed=2513;
  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -769,13 +1027,15 @@ function studioView(stage,T,config,show){
  for(let x of [1.59,1.881])box(x,1.511,-1.552,.056,.011,.014,'#131c1b');
  const cup=pot(-.628,.94,-1.643,.154,.205,'#f9eacc');
  pot(-.628,1.043,-1.643,.131,.004,'#5d381e');round(-.717,.946,-1.644,.089,.104,.035,'#ebd2a0');
- // A small oak chair tucked in at an angle to the desk.
+ // The oak chair is pulled up to the deck while listening.
+ const chairStart=scene.children.length;
  for(let x of [-.884,-.341])for(let z of [-1.1,-.58])box(x,.238,z,.045,.495,.042,wood);
  box(-.61,.475,-.83,.628,.071,.62,wood);
  round(-.61,.53,-.83,.652,.114,.622,'#77814f');
  for(let x of [-.884,-.341])box(x,.791,-.546,.048,.663,.047,wood);
  for(let n=0;n<6;n++)box(-.817+n*.083,.86,-.551,.027,.45,.039,wood);
  box(-.611,1.094,-.546,.669,.131,.056,wood);
+ const chairParts=scene.children.slice(chairStart);
  // Linen, pillows and a checkered duvet.
  box(-2.16,.364,.043,1.36,.31,2.652,wood);
  box(-2.16,.623,.043,1.4,.255,2.682,'#f5e5bd');
@@ -919,70 +1179,281 @@ function studioView(stage,T,config,show){
    }
  }
 
- // First person, seated at the oak chair. The clear cassette door faces the listener.
- const seat=new Camera(55,1,.012,22),hands=new Scene(),spools=[];
- seat.position.set(-.61,1.235,-.82);seat.rotation.set(-.205,-.52,0,'YXZ');
- scene.add(seat);seat.add(hands);
- const hold=m=>{hands.add(m);return m};
- const shape=(...args)=>hold(round(...args));
- const block=(...args)=>hold(box(...args));
- const casing='#2b3837',trim='#bd9864',skin='#dfa381',tip='#f2bb97';
- block(0,0,0,.171,.113,.036,casing);
- block(0,.003,.018,.162,.1,.005,trim);
- block(0,.003,.021,.158,.096,.004,'#162423');
- const sticker=paint(800,460,()=>{}),faceplate=hold(sheet(0,.003,.0235,.153,.089,sticker));
- const colors=['#a94031','#945132','#26636a','#383f67','#425333'];
- function printTape(i,name){
-   const c=sticker.image.getContext('2d');
-   c.fillStyle='#241f1c';c.fillRect(0,0,800,460);
-   c.fillStyle=colors[i];c.fillRect(13,12,774,436);
-   c.fillStyle='#f9eaca';c.fillRect(35,30,730,155);
-   c.fillStyle=colors[i];c.font='bold 50px Georgia';c.fillText('0'+(i+1),68,122);
-   c.textAlign='center';c.font='bold 76px serif';c.fillText(name,400,131);
-   c.font='bold 48px Georgia';c.fillText('A',700,124);
-   c.fillStyle='#171c1c';c.fillRect(70,205,660,150);
-   c.fillStyle='#e4bd82';c.fillRect(293,246,214,62);
-   c.fillStyle='#493329';for(let j=0;j<15;j++)c.fillRect(300+j*14,246,4,j%7===0?36:18);
-   c.fillStyle='#ffeac9';c.font='bold 30px Georgia';c.fillText('D E L U L U    •    A N G U',400,418);c.textAlign='start';
-   sticker.needsUpdate=true
+ // Seated scene. All transport positions use the deck's front lower edge as origin.
+ const seat=new Camera(51,1,.01,22),unit=new Scene(),door=new Scene(),palm=new Scene();
+ scene.add(unit);unit.position.set(.937,.837,-1.812);unit.name='rojo';
+ function attach(group,m){group.add(m);return m}
+ const slab=(g,...p)=>attach(g,box(...p)),decal=(g,...p)=>attach(g,sheet(...p));
+ function bevel(g,x,y,z,w,h,d,r,color){
+   const geo=new Box(w,h,d,6,6,6),pos=geo.attributes.position;
+   custom.push(geo);
+   for(let i=0;i<pos.count;i++){
+     const v=vec(pos.getX(i),pos.getY(i),pos.getZ(i)),inner=v.clone();
+     for(const [axis,size] of [['x',w],['y',h],['z',d]]){
+       const a=v[axis]*2/size,b=size/2-r;
+       inner[axis]=Math.min(1,Math.max(-1,a*2))*b;
+       v[axis]=inner[axis]+Math.sign(a)*r*Math.max(0,Math.abs(a)*3-1)/2
+     }
+     v.sub(inner).normalize().multiplyScalar(r).add(inner);pos.setXYZ(i,v.x,v.y,v.z)
+   }
+   geo.computeVertexNormals();
+   return attach(g,object(geo,x,y,z,1,1,1,color))
  }
+ const discGeo=new T.Cylinder(.5,.5,1,36);custom.push(discGeo);
+ function disc(g,x,y,z,w,d,color){
+   const m=attach(g,object(discGeo,x,y,z,w,d,w,color));m.rotation.x=pi/2;return m
+ }
+ const honey='#d4ab6d',ebony='#201c1a',metal='#363431',bronze='#875632';
+ const grain=paint(768,220,(c,w,h)=>{
+   c.fillStyle='#7b4329';c.fillRect(0,0,w,h);
+   for(let i=0;i<1150;i++){
+     c.fillStyle=i%2?'#37191036':'#ffb65521';c.fillRect(rand()*w,rand()*h,rand()*275,rand()*2.4)
+   }
+ });
+ const deckBody=bevel(unit,.107,.185,-.18,.716,.356,.268,.016,grain);
+ deckBody.userData.action='tape';interact.push(deckBody);
+ const shadeMap=paint(256,128,(c,w,h)=>{c.scale(1,.5);glow(c,128,128,128,'#220f05cf','#1d090000')});
+ function cast(g,x,y,z,w,h){
+   const m=decal(g,x,y,z,w,h,shadeMap);m.rotation.x=-pi/2;
+   m.material.transparent=true;m.material.depthWrite=false;return m
+ }
+ cast(unit,.11,.001,-.109,1.04,.658);
+ cast(unit,.335,.0015,.237,.47,.281);
+ const rail=(x,y,w,h)=>slab(unit,x,y,-.023,w,h,.056,metal);
+ rail(.107,.049,.716,.084);rail(.107,.34,.716,.046);
+ rail(-.205,.204,.092,.226);rail(.312,.204,.306,.226);
+ for(const [x,y,w,h] of [[.107,.353,.712,.017],[.107,.017,.712,.017],[-.242,.185,.017,.337],[.456,.185,.017,.337]]){
+   slab(unit,x,y,.008,w,h,.014,grain)
+ }
+ for(const y of [.028,.342])slab(unit,.107,y,.009,.685,.003,.004,honey);
+ // The interior is recessed, leaving an unobstructed slot for the cassette.
+ slab(unit,0,.204,-.044,.32,.226,.008,'#100f11');
+ for(const x of [-.058,.058]){
+   disc(unit,x,.189,-.032,.046,.012,metal);disc(unit,x,.189,-.024,.023,.012,honey)
+ }
+ for(const x of [-.155,.155])slab(unit,x,.205,.007,.008,.225,.01,honey);
+ for(const y of [.091,.318])slab(unit,0,y,.007,.317,.007,.01,honey);
+ const speaker=paint(480,525,(c,w,h)=>{
+   c.fillStyle='#2d2219';c.fillRect(0,0,w,h);
+   for(let i=0;i<w;i+=8){c.fillStyle=i%16?'#94744f':'#ae9063';c.fillRect(i,0,3,h)}
+   for(let i=0;i<h;i+=7){c.fillStyle='#261f18a6';c.fillRect(0,i,w,3)}
+   c.fillStyle='#271e19';c.fillRect(120,44,240,92);c.strokeStyle='#cfa368';c.strokeRect(126,50,228,80);
+   c.fillStyle='#efd19b';c.font='bold 53px Georgia,serif';c.textAlign='center';c.fillText('ROJO',240,111)
+ });
+ slab(unit,.305,.212,.009,.264,.247,.009,bronze);
+ decal(unit,.305,.212,.015,.254,.237,speaker);
+ const meter=paint(360,180,(c,w,h)=>{
+   c.fillStyle='#fbe0a2';c.fillRect(0,0,w,h);c.lineWidth=4;
+   for(let j=-10;j<=10;j++){const a=j*.066;c.strokeStyle=j>5?'#b52b1a':'#413022';c.beginPath();for(const r of [183,183-(j%5?14:34)])c.lineTo(180+Math.sin(a)*r,217-Math.cos(a)*r);c.stroke()}
+   c.fillStyle='#513625';c.font='bold 37px serif';c.textAlign='center';c.fillText('VU',180,128)
+ });
+ decal(unit,.255,.058,.009,.129,.052,meter);
+ const needle=attach(unit,new Scene());needle.position.set(.255,.033,.011);
+ slab(needle,0,.019,0,.0017,.038,.002,'#a43820');
+ for(const x of [.355,.411,-.2]){
+   disc(unit,x,.061+(x<0?.173:0),.015,.048,.024,ebony);
+   disc(unit,x,.061+(x<0?.173:0),.029,.039,.008,honey);
+   slab(unit,x-.005,.07+(x<0?.173:0),.034,.003,.012,.002,ebony).rotation.z=.4
+ }
+ const pilot=disc(unit,-.2,.155,.011,.016,.009,'#ca521a');
+ const keys3D=[];
+ for(let i=0;i<6;i++){
+   const key=bevel(unit,-.127+.051*i,.057,.021,.045,.042,.052,.004,i===0?'#a33b28':'#e1cc9f');
+   const icon=paint(96,80,c=>{c.fillStyle=i===0?'#fff2d7':'#31291d';c.textAlign='center';c.font='bold 39px sans-serif';c.fillText(['●','◀◀','▶','▶▶','■','Ⅱ'][i],48,55)});
+   decal(key,0,0,.0263,.041,.033,icon);keys3D.push(key)
+ }
+ // Glass pocket. The tape and the door share the same hinge transform after seating.
+ unit.add(door);door.name='cassette-door';door.position.set(0,.099,-.008);
  for(const s of [-1,1]){
-   const reel=new Scene();hands.add(reel);reel.position.set(.042*s,-.0065,.024);
-   for(const [r,z,color] of [[.024,0,'#ede1bd'],[.015,.001,'#171918']]){
-     const m=round(0,0,z,r,r,.002,color);reel.add(m)
-   }
-   for(let i=0;i<6;i++){
-     const a=i*pi/3,m=box(.0065*Math.cos(a),.0065*Math.sin(a),.002,.004,.0026,.001,'#ede1bd');
-     m.rotation.z=a;reel.add(m)
-   }
-   spools.push(reel);
-   // Fingers curl behind the case, thumbs rest on its brass bezel.
-   shape(s*.092,-.042,-.007,.067,.102,.06,skin).rotation.z=s*.35;
-   for(let j=0;j<4;j++){
-     const y=.03-j*.022,x=s*(.092-j*.001);
-     shape(x,y,-.012,.03,.024,.057,skin).rotation.x=-.34;
-     shape(s*.078,y+.005,-.035,.049,.022,.026,tip)
-   }
-   shape(s*.088,-.019,.023,.033,.075,.03,skin).rotation.z=s*.39;
-   shape(s*.074,.005,.032,.028,.044,.024,tip).rotation.z=s*.51;
-   shape(s*.071,.011,.043,.016,.021,.003,'#f4c9b3').rotation.z=s*.51;
-   shape(s*.109,-.089,.005,.068,.107,.065,skin).rotation.z=s*.42;
-   shape(s*.148,-.165,.025,.102,.21,.107,'#485b47').rotation.z=s*.43;
-   shape(s*.12,-.108,.014,.091,.056,.094,'#768065').rotation.z=s*.43
+   slab(door,s*.134,.091,.008,.014,.18,.05,bronze);
+   slab(door,s*.135,.091,.035,.017,.18,.006,honey)
  }
- for(let j=0;j<5;j++)block(-.052+j*.026,.058,0,.021,.01,.022,j===0?'#b44e37':'#c7bda6');
- let seated=false,lift=0;
- function listen(i,name){
-   cancel();seated=i>=0;seat.visible=seated;
-   if(seated){lift=performance.now();printTape(i,name)}
+ slab(door,0,.009,.008,.262,.018,.052,ebony);
+ slab(door,0,.024,.035,.274,.046,.009,'#654128');
+ slab(door,0,.045,.041,.267,.003,.004,honey);
+ const glass=decal(door,0,.084,.034,.253,.075,paint(512,170,(c,w,h)=>{
+   c.fillStyle='#b4d5d51c';c.fillRect(0,0,w,h);c.fillStyle='#fffff32b';
+   for(const x of [87,157,470]){c.beginPath();c.moveTo(x,0);c.lineTo(x+42,0);c.lineTo(x-48,h);c.lineTo(x-90,h);c.fill()}
+ }));
+ glass.material.transparent=true;glass.material.depthWrite=false;
+ slab(door,0,.122,.035,.269,.003,.007,honey);
+ 
+ const rackX=.326;
+ bevel(unit,rackX,.017,.244,.269,.031,.217,.006,grain);
+ const dock=i=>[rackX,.105+i*.008,.326-.041*i,0,0,0];
+ for(let i=0;i<5;i++){
+   const [x,y,z]=dock(i);
+   slab(unit,x,.025+i*.004,z,.25,.01+i*.008,.037,ebony);
+   slab(unit,x,.037+i*.008,z+.019,.263,.032,.006,grain);
+   slab(unit,x,.053+i*.008,z+.019,.264,.002,.007,honey)
  }
- seat.visible=false;
+ for(const side of [-1,1])bevel(unit,rackX+side*.13,.049,.244,.012,.075,.214,.004,grain);
+ const albums=['紅太陽','空桌','潮汐','晚安','謝幕'];
+ const tapes=albums.map((name,i)=>{
+   const cassette=attach(unit,new Scene());cassette.name='cassette-'+i;
+   const tint=['#b4432f','#9d602f','#327379','#353855','#496044'][i];
+   bevel(cassette,0,0,0,.234,.148,.023,.005,'#282527');
+   const art=paint(936,592,(c,w,h)=>{
+     c.fillStyle='#232024';c.fillRect(0,0,w,h);
+     c.fillStyle=tint;c.beginPath();c.roundRect(25,21,886,480,27);c.fill();
+     c.fillStyle='#f7ebce';c.fillRect(46,42,844,160);
+     c.fillStyle=tint;c.fillRect(64,60,114,124);
+     c.fillStyle='#fff7dc';c.font='bold 82px Georgia,serif';c.textAlign='center';c.fillText('A',121,152);
+     c.fillStyle='#3a2822';c.font='bold 81px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText(name,460,146);
+     c.font='bold 35px Georgia,serif';c.fillText('0'+(i+1)+' / 05',785,162);
+     c.fillStyle='#201d1d';c.beginPath();c.roundRect(132,228,672,188,94);c.fill();
+     c.fillStyle='#dec294';c.fillRect(360,289,216,64);
+     c.fillStyle='#594838';for(let k=0;k<=10;k++)c.fillRect(368+20*k,289,4,k%5===0?33:14);
+     c.fillStyle='#fff1c6';c.font='bold 27px Georgia,serif';c.fillText('D E L U L U    •    G R A N D    H O T E L',468,473);
+     for(const x of [40,896])for(const y of [34,552]){
+       c.fillStyle='#afa394';c.beginPath();c.arc(x,y,12,0,2*pi);c.fill();c.fillStyle='#302523';c.fillRect(x-8,y-2,16,4);c.fillRect(x-2,y-8,4,16)
+     }
+     c.fillStyle='#423c38';c.fillRect(151,516,634,70);c.fillStyle='#100f11';
+     for(const x of [209,333,603,727]){c.beginPath();c.arc(x,551,18,0,pi*2);c.fill()}
+   });
+   const label=decal(cassette,0,0,.0116,.23,.144,art);label.userData.action='tape';interact.push(label);
+   const reelArt=paint(192,192,c=>{
+     c.translate(96,96);
+     for(const [r,col] of [[92,'#100e0d'],[77,'#eee4c7'],[51,'#231f20']]){
+       c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,pi*2);c.fill()
+     }
+     for(let j=0;j<6;j++){c.rotate(pi/3);c.fillStyle='#f7edda';c.fillRect(-7,36,14,20);c.fillStyle='#876e58';c.fillRect(-6,58,12,13)}
+   });
+   const hubs=[-1,1].map(s=>{const m=decal(cassette,s*.058,-.006,.012,.043,.043,reelArt);m.material.alphaTest=.45;return m});
+   return {cassette,hubs}
+ });
+ // A single tailored glove. Loft each section along the joint line instead of using spheres.
+ unit.add(palm);palm.name='right-glove';
+ const glove='#34313a',welt='#635861',cloth='#28463e';
+ function loft(g,points,color){
+   const n=points.length-1,steps=n*5,around=20,geo=new Plane(1,1,steps,around),p=geo.attributes.position;
+   custom.push(geo);
+   const at=t=>{
+     const k=Math.min(n-1,Math.floor(t)),q=t-k,A=points[Math.max(0,k-1)],B=points[k],C=points[k+1],D=points[Math.min(n,k+2)];
+     return B.map((b,i)=>b+.5*q*((C[i]-A[i])+q*((2*A[i]-5*b+4*C[i]-D[i])+q*(-A[i]+3*b-3*C[i]+D[i]))))
+   };
+   let side=vec(0,0,1);
+   for(let j=0;j<=steps;j++){
+     const t=j/5,[x,y,z,r,w]=at(t);
+     const tangent=vec(...at(Math.min(n,t+.015))).sub(vec(...at(Math.max(0,t-.015)))).normalize();
+     const up=side.clone().cross(tangent).normalize();side=tangent.clone().cross(up).normalize();
+     for(let k=0;k<=around;k++){
+       const a=2*pi*k/around,u=vec(x,y,z).addScaledVector(up,Math.cos(a)*r).addScaledVector(side,Math.sin(a)*w);
+       p.setXYZ(k*(steps+1)+j,u.x,u.y,u.z)
+     }
+   }
+   geo.computeVertexNormals();return attach(g,object(geo,0,0,0,1,1,1,color))
+ }
+ const joint=(x,y,z)=>{const g=attach(palm,new Scene());g.position.set(x,y,z);return g};
+ const thumb=joint(.156,.111,.023),finger=joint(.14,.127,-.017);
+ loft(palm,[[.111,.128,-.004,.001,.001],[.133,.129,-.004,.026,.039],[.161,.119,.006,.041,.054],[.197,.107,.023,.043,.055],[.235,.093,.046,.033,.045],[.278,.08,.064,.032,.043]],glove);
+ loft(thumb,[[-.101,-.055,.003,.0002,.0002],[-.096,-.054,.003,.009,.011],[-.08,-.046,.005,.014,.015],[-.059,-.037,.011,.015,.016],[-.041,-.032,.017,.017,.016],[-.016,-.015,.017,.023,.019],[.007,-.005,.01,.029,.023],[.039,.001,.002,.022,.022],[.058,.004,0,.002,.002]],glove);
+ loft(finger,[[-.082,-.074,-.007,.0003,.0003],[-.079,-.067,-.007,.009,.011],[-.069,-.049,-.009,.013,.012],[-.061,-.025,-.006,.013,.014],[-.044,-.006,.001,.014,.014],[-.011,.008,.006,.016,.017],[.02,.005,.01,.015,.017]],glove);
+ for(let i=0;i<3;i++){
+   const x=.105+i*.026,y=.119-i*.006,z=-.036+i*.003;
+   loft(palm,[[x+.008,y-.041,z+.005,.001,.001],[x-.002,y-.046,z,.011,.01],[x-.011,y-.027,z-.005,.013,.013],[x-.013,y-.007,z,.014,.014],[x+.002,y+.011,z+.004,.016,.016],[x+.035,y+.016,z+.009,.016,.016],[x+.055,y,z+.021,.012,.012]],glove)
+ }
+ // Raised piping on the glove and fine gold braiding on the cuff.
+ function braid(g,path,r,color){
+   const m=thread(g,path,r,color,30);interact.pop();delete m.userData.action
+ }
+ braid(thumb,t=>vec(-.098+.09*t,-.05+.031*t,.012+.026*t-.009*t*t),.00075,welt);
+ for(let i=-1;i<=1;i++)braid(palm,t=>vec(.155+t*.074,.13-.028*t+i*.011,.057+.034*t-.007*i*i),.00085,welt);
+ const sleeve=joint(.241,.091,.048);
+ const tailor=(start,end,r,color)=>{
+   const cuff=attach(sleeve,object(discGeo,0,0,0,r*2,(end-start),r*2,color));
+   const axis=vec(1,-.24,.48).normalize();
+   cuff.position.copy(axis).multiplyScalar((start+end)/2);
+   cuff.quaternion.setFromUnitVectors(vec(0,1,0),axis)
+ };
+ tailor(-.016,.066,.051,'#e5d3b0');
+ tailor(.024,.104,.067,cloth);
+ tailor(.029,.032,.0678,honey);tailor(.039,.045,.0678,honey);
+ loft(sleeve,[[.067,-.016,.032,.064,.064],[.096,-.023,.046,.065,.065],[.113,-.026,.055,.068,.07],[.138,-.03,.074,.065,.069],[.204,-.048,.138,.077,.08],[.44,-.12,.329,.091,.104],[.82,-.4,.59,.105,.126]],cloth);
+ // All poses are relative to the deck, so the hand follows the same physical cassette through the slot.
+ const clamp01=x=>Math.min(1,Math.max(0,x)),smooth=x=>{x=clamp01(x);return x*x*(3-2*x)};
+ const blend=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
+ function pose(m,p){m.position.set(p[0],p[1],p[2]);m.rotation.set(p[3],p[4],p[5],'YXZ')}
+ const tilt=.66;
+ function pocket(angle,offset=0){
+   const v=.096+offset,z=.006;
+   return [0,.099+v*Math.cos(angle)-z*Math.sin(angle),-.008+v*Math.sin(angle)+z*Math.cos(angle),angle,0,0]
+ }
+ let seated=false,loaded=-1,loading=-1,startTime=0,onLatch=null,onSound=null,cue=0;
+ const returnMS=2150,insertMS=3720;
+ function setDown(){
+   for(const [i,tape] of tapes.entries())pose(tape.cassette,dock(i));
+   palm.visible=false;door.rotation.x=0;pilot.material.emissive.setHex(0);keys3D[2].position.z=.021;needle.rotation.z=.49
+ }
+ setDown();
+ function listen(i,name,ready,sound){
+   cancel();if(seated!==(i>=0))for(const part of chairParts){part.position.x+=i>=0?1.6:-1.6;part.position.z+=i>=0?-.17:.17}seated=i>=0;onLatch=ready;onSound=sound;cue=0;
+   if(!seated){loaded=loading=-1;setDown();return}
+   loading=i;startTime=performance.now();
+   if(!motionOK){setDown();pose(tapes[i].cassette,pocket(0));loaded=i;loading=-1;onLatch=null;ready?.()}
+ }
+ // Run this path in reverse to put the previous recording back into its own rack slot.
+ function loadPose(i,u){
+   const tape=tapes[i].cassette,home=dock(i),read=[.079,.246,.407,-.31,-.095,-.055];
+   const high=[.211,.282,.356,-.16,-.12,-.088],align=pocket(tilt,.184);
+   const between=(a,b)=>smooth((u-a)/(b-a));
+   let p=home;
+   if(u<.29)p=blend(home,[home[0],.268,home[2],0,0,0],between(.19,.29));
+   else if(u<.39)p=blend([home[0],.268,home[2],0,0,0],high,between(.29,.39));
+   else if(u<.50)p=blend(high,read,between(.39,.50));
+   else if(u<.60)p=read;
+   else if(u<.77)p=blend(read,align,between(.60,.77));
+   else p=pocket(tilt,.184*(1-between(.77,.886)));
+   const open=tilt*between(0,.106)*(1-between(.948,1));
+   door.rotation.x=open;
+   if(u>=.886)p=pocket(open);
+   pose(tape,p);
+   const grasp=between(.136,.189)*(1-between(.887,.916));
+   const approach=1-between(.008,.15),away=between(.907,.995);
+   palm.visible=u>.005&&u<.995;
+   const handPose=u<.887?p:pocket(tilt);
+   pose(palm,handPose);
+   palm.position.x+=.48*approach+.61*away;
+   palm.position.y+=.149*approach+.187*smooth(away*4);
+   palm.position.z+=.18*approach+.23*away;
+   thumb.rotation.y=(1-grasp)*.28;finger.rotation.y=-(1-grasp)*.22;
+   sleeve.rotation.x=-handPose[3]*.76;sleeve.rotation.z=-.27*smooth((handPose[1]-.19)/.17)+.14*between(.75,.86);
+   return p
+ }
  function listeningView(now,ratio,playing,dtReel){
-   seat.aspect=ratio;seat.fov=360/pi*Math.atan(Math.max(.51,.43/ratio));seat.updateProjectionMatrix();
-   const a=motionOK?Math.max(0,1-(now-lift)/510):0;
-   hands.position.set(0,-.027-.27*a*a,-.38);
-   hands.rotation.set(-.15-.38*a,.045,motionOK?.016*Math.sin(now*.0018):0);
-   if(playing)for(const spool of spools)spool.rotation.z-=dtReel;
+   let aim=[.114+.071*clamp01((1.49-ratio)*3),.142,.01],zoom=0;
+   if(loading>=0){
+     const elapsed=Math.max(0,now-startTime),swap=loaded>=0;
+     const takingOut=swap&&elapsed<returnMS;
+     const u=clamp01((elapsed-(swap?returnMS:0))/insertMS);
+     if(takingOut){
+       loadPose(loaded,1-elapsed/returnMS)
+     }else{
+       if(swap)pose(tapes[loaded].cassette,dock(loaded));
+       loadPose(loading,u);
+       zoom=smooth((u-.26)/.19)*(1-smooth((u-.598)/.18))
+     }
+     const marks=swap?[92,330,returnMS+188,returnMS+3296,returnMS+3680]:[188,3296,3680];
+     while(cue<marks.length&&elapsed>=marks[cue]){
+       if(elapsed-marks[cue]<180)onSound?.(cue===marks.length-1);
+       cue++
+     }
+     if(u>=1){
+       loaded=loading;loading=-1;palm.visible=false;
+       const ready=onLatch;onLatch=null;ready?.()
+     }
+   }
+   const active=playing&&loading<0&&loaded>=0;
+   if(active)for(const reel of tapes[loaded].hubs)reel.rotation.z-=dtReel;
+   pilot.material.emissive.setHex(active?0xff5624:0);
+   keys3D[2].position.z=active?.009:.021;
+   needle.rotation.z=active?.12+.3*Math.sin(now*.009)+.13*Math.sin(now*.021):.5;
+   seat.position.set(.99,1.25,-1.00);
+   seat.aspect=ratio;
+   const half=Math.max(.433,.595/ratio);
+   seat.fov=360/pi*Math.atan(half*(1-.07*zoom));seat.updateProjectionMatrix();
+   aim=blend(aim,[.08,.243,.401],zoom);
+   seat.lookAt(unit.position.clone().add(vec(...aim)));
    return seat
  }
  let yaw=0,pitch=-.135,last=0,drag=null;
@@ -1001,7 +1472,7 @@ function studioView(stage,T,config,show){
  for(const [event,fn] of Object.entries(handlers))canvas.addEventListener(event,fn);
  stage.append(canvas);renderer.autoClear=true;
  return {
-   release:cancel,pet,listen,illuminate,retreat(){focused=false;cancel()},move(key,active){if(focused)return;if(active)keys.add(key);else keys.delete(key)},
+   release:cancel,pet,listen,postNotes,illuminate,retreat(){focused=false;cancel()},move(key,active){if(focused)return;if(active)keys.add(key);else keys.delete(key)},
    render(now,playing=false){
      const dt=Math.min(.07,(now-last)/1000);last=now;
      const ratio=stage.clientWidth/Math.max(1,stage.clientHeight);

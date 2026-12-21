@@ -78,3 +78,82 @@ test('read by exact labels even after reordering, never project other fields',()
  assert.deepEqual(publicRows('留言,其他,隱藏,名字\n文字,私人內容,0,某某'),[{by:'某某',body:'文字'}])
 });
 
+import {encodeNote,decodeNote,submitNote} from '../assets/angu/room.js';
+import {readFileSync} from 'node:fs';
+const paths=[{ink:1,points:[0,0,100,80,250,150]},{ink:7,points:[40,20]},{ink:6,points:[1,1]}];
+test('pen, eraser, dot and paper round trip from published CSV',()=>{
+  const packed=encodeNote('嘿，"哈瓦那"\n你好！',2,paths);
+  const row=publicRows(headers+'t,安谷,"'+packed.replaceAll('"','""')+'",FALSE')[0];
+  assert.deepEqual(decodeNote(row),{by:'安谷',body:'嘿，"哈瓦那"\n你好！',paper:2,paths})
+});
+test('sketch alone is visible, moderation still wins',()=>{
+  const msg=encodeNote('',0,paths);
+  const rows=publicRows(headers+'t,一,'+msg+',FALSE\nt,二,'+msg+',TRUE\nt,三,'+msg+',?');
+  assert.equal(rows.length,1);assert.deepEqual(decodeNote(rows[0]),{by:'一',paper:0,body:'',paths})
+});
+test('legacy text, including markup, is still plain text',()=>{
+  const row={by:'小黑',body:'<img src=x>。'};
+  assert.deepEqual(decodeNote(row),{...row,paths:[]})
+});
+test('invalid, oversized and truncated drawings do not become images or raw payloads',()=>{
+  for(const bytes of [[0,0,0],[0,0,255],[4],[0,8,2,2,255],[0,1,251,1,255],[1,0,0,151,255],new Array(6100).fill(0)]){
+    const body='hello\n[DGH1:'+btoa(String.fromCharCode(...bytes))+']';
+    assert.deepEqual(decodeNote({body}),{body:'hello',paths:[]})
+  }
+  assert.throws(()=>encodeNote('',0,[{ink:0,points:Array(6000).fill(9)}]))
+});
+// Run both sides in memory. No real guestbook submission or credentials.
+const appSource=readFileSync(new URL('../assets/angu/guestbook.gs',import.meta.url),'utf8');
+const cache=new Map(),answers=[],settings=new Map();
+let accepts=true,tabId=1566598279,moderation=false;
+const tab={getSheetId:()=>tabId,getFormUrl:()=> 'form-url'};
+const sheet={getSheets:()=>[tab],getId:()=> 'sheet'};
+const form={
+  getId:()=> 'form',getDestinationId:()=> 'sheet',isAcceptingResponses:()=>accepts,
+  hasLimitOneResponsePerUser:()=>false,collectsEmail:()=>false,
+  getItems:()=>['名字','留言'].concat(moderation?['抽獎']:[]).map((name,k)=>({
+    getTitle:()=>name,getType:()=> 'p',getId:()=>k,
+    asParagraphTextItem:()=>({getId:()=>k,createResponse:value=>[name,value]})
+  })),
+  createResponse(){const row=[];return {withItemResponse(v){row.push(v);return this},submit(){answers.push(row);return {getId:()=> 'ok'}}}}
+};
+const services={
+  SpreadsheetApp:{getActiveSpreadsheet:()=>sheet},
+  FormApp:{openByUrl:url=>{assert.equal(url,'form-url');return form},openById:id=>{assert.equal(id,'form');return form},ItemType:{PARAGRAPH_TEXT:'p'}},
+  PropertiesService:{getScriptProperties:()=>({setProperties:o=>Object.entries(o).forEach(([k,v])=>settings.set(k,v)),getProperty:k=>settings.get(k)})},
+  LockService:{getScriptLock:()=>({tryLock:()=>true,hasLock:()=>true,releaseLock(){}})},
+  CacheService:{getScriptCache:()=>({get:k=>cache.get(k),put:(k,v)=>cache.set(k,v)})},
+  Utilities:{base64Decode:v=>Array.from(Buffer.from(v,'base64'))},
+  ContentService:{MimeType:{JSON:1},createTextOutput:s=>({setMimeType:()=>JSON.parse(s)})}
+};
+const gas=new Function(...Object.keys(services),appSource+'\nreturn {setupGuestbook,doPost}')( ...Object.values(services));
+test('connect only the linked guestbook and fail closed for other forms',()=>{
+  tabId=0;assert.throws(()=>gas.setupGuestbook());tabId=1566598279;
+  moderation=true;assert.throws(()=>gas.setupGuestbook());moderation=false;gas.setupGuestbook()
+});
+const realFetch=globalThis.fetch;
+try{
+  const row={by:'安谷',body:encodeNote('哈囉',3,paths)},token='a'.repeat(32);
+  globalThis.fetch=async(_,{method,body,credentials})=>{
+    assert.equal(method,'POST');assert.equal(credentials,'omit');
+    const data=gas.doPost({parameter:Object.fromEntries(body)});
+    return {ok:true,json:async()=>data}
+  };
+  await submitNote('mock',row,token);await submitNote('mock',row,token);
+  test('retry with same token submits only one response, no extra fields',()=>{
+    assert.deepEqual(answers,[[['名字',row.by],['留言',row.body]]])
+  });
+  accepts=false;
+  await assert.rejects(()=>submitNote('mock',row,'b'.repeat(32)));
+  accepts=true;
+  for(const invalid of [{by:'=unsafe'}, {body:'=formula\n'+row.body}, {body:'[DGH1:!!!]'}, {body:'[DGH1:AA==]'}]){
+    await assert.rejects(()=>submitNote('mock',{...row,...invalid},'b'.repeat(32)))
+  }
+  test('no write when closed, invalid, blank or a formula',()=>assert.equal(answers.length,1));
+  globalThis.fetch=async()=>({ok:true,json:async()=>({ok:true,token:'other'})});
+  await assert.rejects(()=>submitNote('mock',row,token));
+  globalThis.fetch=async()=>{throw Error('Network offline')};
+  await assert.rejects(()=>submitNote('mock',row,token));
+  test('lost or mismatched acknowledgement never counts as success',()=>assert.equal(answers.length,1));
+}finally{globalThis.fetch=realFetch}
+
