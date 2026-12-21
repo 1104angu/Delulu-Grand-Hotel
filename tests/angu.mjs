@@ -442,3 +442,25 @@ test('unlock and handle use separate clips and the supplied audio bus',()=>{
  assert(bundle.includes('latch:()=>__angu.playGateSound(c5.context,c5.output)'))
 });
 
+// Coordinates in assets/floor1/ground.glb before the hotel's Y rotation.
+test('the PROJECTION plate and both panels turn with the door, while the jamb stays still',()=>{
+ function part(finish,pts){
+   const attr={count:pts.length,getX:i=>pts[i][0],getY:i=>pts[i][1],getZ:i=>pts[i][2]};
+   const groups=angu.splitProjection({attributes:{position:attr}},finish);
+   return Object.keys(groups).filter(k=>groups[k].length).join(',')
+ }
+ assert.equal(part('signs',[[27.57736,8.98246,-31.782915],[27.57736,8.75782,-31.782915],[28.42264,8.98246,-31.782915]]),'door');
+ assert.equal(part('signs',[[27.5,8.1,-20],[28,8.1,-20],[27.5,8.6,-20]]),'');
+ for(const h of [7.49,8.282])assert.equal(part('solid',[[27.598,h,-31.799],[28.402,h,-31.799],[28.402,h+.46,-31.799]]),'door');
+ assert.equal(part('solid',[[27.60,8.24,-31.74],[27.56,8.31,-31.72],[27.61,8.33,-31.68]]),'knob');
+ assert.equal(part('solid',[[28.597,7.2,-31.76],[28.74,7.2,-31.76],[28.597,9.635,-31.76]]),'frame');
+ assert.equal(part('solid',[[27.411,7.2,-31.831],[27.423,7.2,-31.831],[27.411,9.6,-31.831]]),'seam')
+});
+test('seen from the cinema, the left knob moves inward and finishes on the right',()=>{
+ const {hinge:[x,,z],handle:[kx,,kz],swing}=angu.projectionDoor;
+ assert(x>0&&kx<0&&swing<0);
+ const position=t=>[x+(kx-x)*Math.cos(t*swing)+(kz-z)*Math.sin(t*swing),
+   z-(kx-x)*Math.sin(t*swing)+(kz-z)*Math.cos(t*swing)];
+ assert(position(.35)[1]<kz);assert(position(1)[0]>.55);assert(position(1)[1]<-.8)
+});
+
