@@ -301,3 +301,39 @@ test('the PC uses a WebP asset rather than a placeholder',()=>{
  assert.equal(data.readUInt32LE(4),data.length-8)
 });
 
+test('ROJO reuses all five collectible illustrations and their vertical crops',()=>{
+ const catalog=angu.rojoCatalog;
+ assert.deepEqual(catalog.map(t=>t.id),recordings);
+ assert.deepEqual(catalog.map(t=>t.name),['紅太陽','空桌','潮汐','晚安','謝幕']);
+ const crops=[.31,.54,.37,.47,.27];
+ for(const [i,id] of recordings.entries()){
+   const {art}=angu.tapeSources({},id);
+   assert.equal(art,'./assets/tapes/'+id+'.jpg');
+   const jpeg=readFileSync(new URL('../'+art,import.meta.url));
+   assert.equal(jpeg.readUInt16BE(0),0xffd8);
+   const calls=[],labels=[];
+   const ctx=new Proxy({drawImage(...args){calls.push(args)},fillText(str){labels.push(str)}},
+    {get:(obj,key)=>obj[key]??(()=>{})});
+   const photo={naturalWidth:504,naturalHeight:504};
+   angu.paintRojoFace(ctx,i,photo);
+   const h=504*204/448;
+   assert.deepEqual(calls,[[photo,0,(504-h)*crops[i],504,h,32,29,448,204]]);
+   assert.deepEqual(labels,['ROJO  0'+(i+1)])
+ }
+});
+test('each original has a distinct playable cassette mix',()=>{
+ for(const id of recordings){
+   const {voice,mix}=angu.tapeSources({audio:angu.tracks},id);
+   assert.equal(voice,angu.tracks[id]);assert.equal(mix,voice.slice(0,-4)+'-rojo.mp3');
+   const data=readFileSync(new URL('../'+mix,import.meta.url));
+   assert(data.length>100000&&(data.toString('ascii',0,3)==='ID3'||(data[0]===255&&(data[1]&224)===224)));
+   assert(!data.equals(readFileSync(new URL('../'+voice,import.meta.url))))
+ }
+});
+test('embedded preview can switch mixes, local replacements never play a stock track',()=>{
+ const preview={audio:{sea:'dry'},tapeMix:{sea:'wet'},tapeArt:{sea:'art'}};
+ assert.deepEqual(angu.tapeSources(preview,'sea'),{voice:'dry',mix:'wet',art:'art'});
+ assert.equal(angu.tapeSources({audio:{sea:'blob:own'}},'sea').mix,'');
+ assert.equal(angu.tapeSources({audio:{sea:'blob:own'},tapeMix:{sea:''}},'sea').mix,'')
+});
+
