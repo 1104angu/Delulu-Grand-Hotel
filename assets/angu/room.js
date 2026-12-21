@@ -758,11 +758,17 @@ function createStudio(ui,config,engine){
  const pc=make('div','ang-screen',card);
  const zoom=button(bar,'放大',zoomScreen);zoom.className='ang-zoom';zoom.hidden=true;bar.insertBefore(zoom,back);
  let fullSize=false;
- function zoomScreen(){
+ function zoomScreen(event){
+   // Measure the tapped point before switching from fitted to native size.
+   const art=event?.currentTarget;
+   const bounds=!fullSize&&art?.tagName==='CANVAS'?art.getBoundingClientRect():null;
+   const x=bounds?(event.clientX-bounds.left)/bounds.width:0;
+   const y=bounds?(event.clientY-bounds.top)/bounds.height:0;
    fullSize=!fullSize;
    if(fullSize)pc.classList.add('ang-native');else pc.classList.remove('ang-native');
    zoom.textContent=fullSize?'縮小':'放大';zoom.setAttribute('aria-pressed',String(fullSize));
-   pc.scrollLeft=fullSize?Math.max(0,946-pc.clientWidth/2):0;pc.scrollTop=0
+   pc.scrollLeft=bounds?Math.max(0,x*art.clientWidth-pc.clientWidth/2):0;
+   pc.scrollTop=bounds?Math.max(0,y*art.clientHeight-pc.clientHeight/2):0
  }
  if(config.pc){
    const art=make('canvas','',pc);art.width=1714;art.height=964;art.onclick=zoomScreen;art.setAttribute('aria-label','安谷的鴨答作品頁');
