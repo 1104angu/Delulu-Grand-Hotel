@@ -157,3 +157,101 @@ try{
   test('lost or mismatched acknowledgement never counts as success',()=>assert.equal(answers.length,1));
 }finally{globalThis.fetch=realFetch}
 
+import {guestbookEndpoint} from '../assets/angu/room.js';
+const publicFormId='1FAIpQLSdko7TLhheXSXn7ls2yyMIiGhikjKWFN0rigiTHwbconxQSPw';
+const sent=[];
+try {
+  globalThis.fetch=async(url,options)=>{
+    sent.push({url,options});
+    return {type:'opaque',status:0,ok:false}
+  };
+  const caption='Good night! 🍀\n雨過天青\\n 你好, "安谷"';
+  const row={by:'房客甲',body:encodeNote(caption,3,paths)};
+  const queued=await submitNote(guestbookEndpoint,row,'7'.repeat(32));
+  test('direct delivery uses only the two verified guestbook fields',()=>{
+    assert.equal(sent.length,1);
+    const {url,options}=sent[0];
+    assert.equal(url,'https://docs.google.com/forms/d/e/'+publicFormId+'/formResponse');
+    assert.equal(options.method,'POST');assert.equal(options.mode,'no-cors');
+    assert.equal(options.credentials,'omit');assert.equal(options.referrerPolicy,'no-referrer');
+    assert(options.body instanceof URLSearchParams);
+    assert.deepEqual([...options.body.keys()],['entry.1198508299','entry.1752631561']);
+    const received=new URLSearchParams(String(options.body));
+    assert.equal(received.get('entry.1198508299'),row.by);
+    assert.equal(received.get('entry.1752631561'),queued.body);
+    assert(!/[\r\n]/.test(queued.body));assert(!queued.ok)
+  });
+  test('public CSV restores the note and multiline caption with no visible reference code',()=>{
+    const csv='1,'+row.by+',"'+queued.body.replaceAll('"','""')+'",';
+    assert.deepEqual(publicRows(headers+csv+'TRUE'),[]);
+    const restored=publicRows(headers+csv+'FALSE');
+    assert.deepEqual(restored,[queued]);
+    assert.deepEqual(decodeNote(restored[0]),{by:row.by,body:caption,paper:3,paths})
+  });
+  const other=await submitNote(guestbookEndpoint,row,'8'.repeat(32));
+  test('identical public notes with different references remain distinguishable',()=>{
+    assert.notEqual(queued.body,other.body);
+    assert.deepEqual(decodeNote(queued),decodeNote(other))
+  });
+  const anonymous={by:'匿名住客',body:encodeNote('',1,paths)};
+  const imageOnly=await submitNote(guestbookEndpoint,anonymous,'b'.repeat(32));
+  test('drawing without a caption decodes with the original paper and strokes',()=>{
+    assert.deepEqual(decodeNote(imageOnly),{by:'匿名住客',body:'',paper:1,paths})
+  });
+  await assert.rejects(()=>submitNote(guestbookEndpoint,row,'invalid'));
+  await assert.rejects(()=>submitNote(guestbookEndpoint,{by:'A',body:'missing drawing'},'c'.repeat(32)));
+  test('bad note identifiers or broken payloads never make a request',()=>assert.equal(sent.length,3));
+  globalThis.fetch=async()=>{throw Error('Disconnected')};
+  await assert.rejects(()=>submitNote(guestbookEndpoint,row,'a'.repeat(32)));
+  globalThis.fetch=async()=>({ok:false,status:403,type:'basic'});
+  await assert.rejects(()=>submitNote(guestbookEndpoint,row,'a'.repeat(32)));
+  test('connection failures and readable errors do not produce a pending receipt',()=>assert.equal(sent.length,3));
+}finally{globalThis.fetch=realFetch}
+
+import * as angu from '../assets/angu/room.js';
+const bundle=readFileSync(new URL('../assets/index-Cu0rZrRB.js',import.meta.url),'utf8');
+// Run the shipped register against a fake clock and in-memory storage.
+const aStart=bundle.indexOf('var Op=new Set(Ep'),aEnd=bundle.indexOf('}},Pp=[{min:30')+2;
+assert(aStart>0&&aEnd>aStart);
+const Register=new Function('__angu','Ep',bundle.slice(aStart,aEnd)+';return Np')(angu,Array.from({length:32},(_,id)=>({id})));
+const savedStay=mkStore();let tick=0;
+const guest=()=>new Register(savedStay,()=>tick);
+const joe=guest();joe.sign('房客乙');joe.ticking(true);
+tick=84758;joe.sting();joe.gold=true;joe.smokeDream=3;
+for(let i=0;i<30;i++)joe.note(i);
+test('30 stamps alone, ticket view and skipped credits do not unlock the restart',()=>{
+ assert(joe.eligible);assert.equal(joe.restart(),false);assert.equal(joe.duration,84758);
+ for(const [mode,finished] of [['ticket',true],['choice',true],['roll',undefined],['roll',{}],['roll',false]]){
+   angu.finishCredits(joe,mode,finished);assert(!joe.creditsSeen)
+ }
+ assert(!guest().creditsSeen);assert.equal(guest().recorded.size,30)
+});
+test('audio and silent end unlock the button, skip never reports completion',()=>{
+ assert(bundle.includes('m>=201.2?T(!0)')&&bundle.includes('o.onended=()=>{u==='+'\x60roll\x60'+'&&T(!0)}'));
+ assert(bundle.includes('i(\x60.skip\x60).onclick=()=>T()'));
+ angu.finishCredits(joe,'roll',true);assert(guest().creditsSeen)
+});
+test('cancel leaves all run data intact',()=>{
+ const before=savedStay.state;globalThis.confirm=()=>false;
+ try{angu.askRestart(joe);assert.equal(savedStay.state,before);assert.equal(joe.recorded.size,30)}
+ finally{delete globalThis.confirm}
+});
+test('failed save leaves the old register intact',()=>{
+ const run=guest();run.store={setItem(){throw Error('quota')}};
+ assert.equal(run.restart(),false);assert.equal(run.duration,84758);assert.equal(run.recorded.size,30)
+});
+test('restart persists zero time and stamps and keeps previous best and unlocks',()=>{
+ const run=guest(),bestProof=run.bestProof;assert(run.restart());
+ const fresh=guest();assert.equal(fresh.duration,0);assert.equal(fresh.baseline,0);assert.equal(fresh.recorded.size,0);
+ assert.equal(fresh.guest,'房客乙');assert.equal(fresh.best,84758);assert.equal(fresh.bestProof,bestProof);
+ assert(fresh.gold&&fresh.creditsSeen&&fresh.timed);assert.equal(fresh.smokeDream,3);
+ assert.equal(fresh.since,null);assert.equal(fresh.completed,null);assert.equal(fresh.finishStings,null);
+ assert.equal(fresh.stings,1);assert.equal(fresh.stingBase,1)
+});
+test('a second run starts timing afresh and can earn no-sting completion',()=>{
+ const run=guest();tick+=50000;assert.equal(run.duration,0);
+ run.ticking(true);tick+=73000;for(let i=0;i<30;i++)run.note(i);
+ assert.equal(run.duration,73000);assert.equal(run.best,73000);assert.equal(run.finishStings,0);
+ assert(run.restart());const again=guest();again.note(3);assert(again.restart());assert.equal(guest().recorded.size,0)
+});
+
