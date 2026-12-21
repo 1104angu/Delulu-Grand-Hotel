@@ -255,3 +255,49 @@ test('a second run starts timing afresh and can earn no-sting completion',()=>{
  assert(run.restart());const again=guest();again.note(3);assert(again.restart());assert.equal(guest().recorded.size,0)
 });
 
+const recordings=['laundry','brick','sea','night','roof'];
+const seconds=[31.798,84.116,127.841,105.841,38.140];
+test('all five voice tracks and caption keys follow the ROJO deck order',()=>{
+ assert.deepEqual(Object.keys(angu.tracks),recordings);
+ assert.deepEqual(Object.keys(angu.tapeCaptions),recordings);
+ for(const id of recordings){
+   const path=angu.tracks[id];
+   assert.equal(path,'./assets/angu/tapes/'+id+'.mp3');
+   const audio=readFileSync(new URL('../'+path,import.meta.url));
+   assert(audio.length>100000&&(audio.toString('ascii',0,3)==='ID3'||(audio[0]===255&&(audio[1]&224)===224)))
+ }
+});
+test('captions are ordered, align to the audio clock and clear in each gap',()=>{
+ let count=0;
+ for(const [i,id] of recordings.entries()){
+   let last=0;
+   for(const [start,end,phrase] of angu.tapeCaptions[id]){
+     assert(start>=last&&start<end&&end<=seconds[i]&&phrase.trim(),id);
+     if(start>last)assert.equal(angu.captionAt(id,last),'');
+     assert.equal(angu.captionAt(id,start),phrase);
+     assert.equal(angu.captionAt(id,(start+end)/2),phrase);
+     last=end;count++
+   }
+   assert.equal(angu.captionAt(id,last),'');
+   assert.equal(angu.captionAt(id,seconds[i]),'')
+ }
+ assert.equal(count,139)
+});
+test('replay, pause, seek and track changes use the requested position only',()=>{
+ const at=angu.captionAt;
+ assert.equal(at('laundry',2.8),'你好啊，玩家。');
+ assert.equal(at('laundry',13.4),'（咳嗽兩聲）');
+ assert.equal(at('laundry',13.4),'（咳嗽兩聲）');
+ assert.equal(at('laundry',2.8),'你好啊，玩家。');
+ assert.equal(at('brick',2.8),'其實我在錄這段話的時候啊，');
+ assert.equal(at('roof',34),'我們明年見！');
+ for(const t of [-1,0,NaN,Infinity,999])assert.equal(at('roof',t),'');
+ assert.equal(at('missing',3),'')
+});
+test('the PC uses a WebP asset rather than a placeholder',()=>{
+ const data=readFileSync(new URL('../assets/angu/desk.webp',import.meta.url));
+ assert.equal(data.toString('ascii',0,4),'RIFF');
+ assert.equal(data.toString('ascii',8,12),'WEBP');
+ assert.equal(data.readUInt32LE(4),data.length-8)
+});
+
