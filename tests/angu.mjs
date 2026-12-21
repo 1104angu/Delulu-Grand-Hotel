@@ -337,3 +337,46 @@ test('embedded preview can switch mixes, local replacements never play a stock t
  assert.equal(angu.tapeSources({audio:{sea:'blob:own'},tapeMix:{sea:''}},'sea').mix,'')
 });
 
+test('one continuous exchange from ejection to the new latch, even in reduced motion',()=>{
+ const keys=plan=>plan.map(([,k])=>k);
+ assert.deepEqual(keys(angu.deckCues(false)),['open','lift','slide','seat','lock']);
+ const swap=angu.deckCues(true);
+ assert.deepEqual(keys(swap),['eject','pull','rack','lift','slide','seat','lock']);
+ assert.equal(swap.at(-2)[0],2150+3720*.886);
+ assert.equal(swap.at(-1)[0],2150+3720*.948);
+ assert.deepEqual(keys(angu.deckCues(true,true)),['eject','seat','lock']);
+ assert.deepEqual(keys(angu.deckCues(false,true)),['seat','lock'])
+});
+test('Web Audio queues distinct contacts on the deck clock and cancels them on exit',()=>{
+ const sources=[];
+ const ctx={currentTime:7,destination:{},
+   createBuffer(ch,n,hz){assert.equal(ch,1);assert.equal(hz,32000);const data=new Float32Array(n);return {data,getChannelData:()=>data}},
+   createBufferSource(){
+     const src={connect(){},disconnect(){this.off=true},start(t){this.t=t},stop(){this.stopped=true}};
+     sources.push(src);return src
+   }};
+ const fx=angu.deckTransport(ctx);fx.play(true,false);
+ const cues=angu.deckCues(true);
+ assert.equal(sources.length,cues.length);
+ for(const [i,source] of sources.entries()){
+   assert(Math.abs(source.t-7.006-cues[i][0]/1000)<1e-6);
+   const pcm=source.buffer.data;
+   assert(pcm.every(x=>Number.isFinite(x)&&Math.abs(x)<.9));
+   assert(pcm.some(x=>Math.abs(x)>.1))
+ }
+ const [eject,lock]=[sources[0].buffer.data,sources.at(-1).buffer.data];
+ for(const sound of [eject,lock])assert(sound.some(x=>Math.abs(x)>.5));
+ assert.notDeepEqual(eject,lock);
+ sources[0].onended();fx.cancel();
+ assert(sources[0].off&&!sources[0].stopped);
+ assert(sources.slice(1).every(src=>src.stopped&&src.off))
+});
+test('the forest bird is quieter at the door and changes sides with the camera',()=>{
+ const song=readFileSync(new URL('../'+angu.birdFile,import.meta.url));
+ assert(song.length>1000&&song.toString('ascii',0,3)==='ID3');
+ const enter=angu.windowMix(-.15,2.038,0,false);
+ assert(enter.level<angu.windowMix(-1.15,-1.14,0,false).level);
+ assert(enter.pan<0&&angu.windowMix(-.15,2.038,Math.PI,false).pan>0);
+ assert(angu.windowMix(-.15,2.038,0,true).pan<enter.pan)
+});
+

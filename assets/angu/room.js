@@ -7,7 +7,7 @@ export const tracks={
   night:'./assets/angu/tapes/night.mp3',   // 晚安
   roof:'./assets/angu/tapes/roof.mp3'     // 謝幕
 };
-export {rojoCatalog,tapeSources,paintRojoFace,captionAt,tapeCaptions,finishCredits,restartStay,askRestart,publicRows,encodeNote,decodeNote,submitNote,guestbookEndpoint,hotelRules,installAlbum,createStudio,connectHotel};
+export {birdFile,windowMix,windowBird,deckCues,makeDeckClips,deckTransport,rojoCatalog,tapeSources,paintRojoFace,captionAt,tapeCaptions,finishCredits,restartStay,askRestart,publicRows,encodeNote,decodeNote,submitNote,guestbookEndpoint,hotelRules,installAlbum,createStudio,connectHotel};
 export const styles="\n#folio:not(.quick-map) #guest-map nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:3px;box-sizing:border-box}\n#folio:not(.quick-map) #guest-map nav button{min-width:0;width:auto;padding-inline:2px;letter-spacing:normal;white-space:nowrap}\n#folio.quick-map .ang-tab,#folio .ang-ledger[hidden],#folio.ang-reading article>ol,#folio.ang-reading article>footer,#folio.ang-reading .certificate,#folio.ang-reading .floor-counts,#folio.ang-reading #bonus-tape{display:none!important}\n#folio #guest-map .ang-ledger{color:#412a1b;text-align:left;font:14px/1.6 \"Microsoft JhengHei\",sans-serif;letter-spacing:.035em;padding:7px 0 0}\n.ang-ledger .ang-row,.ang-ledger .ang-title,.ang-ledger .ang-copy,.ang-note,.ang-note div{box-sizing:border-box}\n.ang-title{display:flex;align-items:center;justify-content:space-between;font:700 17px/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.16em;padding:9px 5px;border-bottom:3px double #97754b}\n.ang-title b{font:italic bold 18px Georgia,serif;color:#70452d}\n.ang-ledger .ang-row{display:grid;grid-template-columns:clamp(44px,11vw,70px) 1fr max-content;gap:clamp(7px,1.4vw,16px);align-items:center;border-bottom:1px dashed #96693280;padding:10px 2px;background:transparent}\n.ang-row.done{color:#233f33;background:linear-gradient(90deg,#eac17b24,transparent)}\n.ang-medal{display:block;position:static;max-width:100%;width:100%;height:auto;aspect-ratio:1}\n.ang-copy{font-size:clamp(12px,2vw,14px);color:#684b34;line-height:1.55}\n.ang-copy strong{display:flex;align-items:center;gap:9px;margin:0 0 2px;color:#442b1f;font:700 clamp(15px,2.7vw,18px)/1.4 \"Microsoft JhengHei\",sans-serif;letter-spacing:.07em}\n.ang-copy small{font:600 11px/1.3 \"Microsoft JhengHei\";border:1px solid currentColor;border-radius:3px;padding:1px 4px;color:#805938}\n.ang-state{min-width:55px;text-align:right;color:#755636;display:grid;justify-items:end;font:600 14px/1.4 Georgia,\"Microsoft JhengHei\",serif}\n.ang-state b{color:inherit;font-size:14px}\n.ang-state time{font:11px/1.5 Georgia;letter-spacing:.04em}\n.ang-state progress{width:53px;height:5px;accent-color:#926537;margin-top:4px}\n.done .ang-state{color:#265342}\n.ang-foot{font:12px/1.6 \"Microsoft JhengHei\";color:#785831;text-align:center;padding:12px 0}\n.ang-note{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;width:max-content;max-width:94vw;z-index:2147483646;display:flex;gap:13px;align-items:center;padding:9px 27px 9px 12px;color:#ffe4a0;background:linear-gradient(112deg,#0b302c,#1c423b 54%,#142c26);border:1px solid #c99451;box-shadow:0 7px 22px #160c063b,inset 0 0 0 4px #13261e,inset 0 0 0 5px #cda5649c;pointer-events:none;opacity:0;transform:translate(-50%,-14px);transition:opacity .28s,transform .35s;font:14px/1.5 \"Microsoft JhengHei\",sans-serif}\n.ang-note.show{opacity:1;transform:translate(-50%,0)}\n.ang-note .ang-medal{width:54px}\n.ang-note small{display:block;font-size:11px;letter-spacing:.18em}\n.ang-note strong{color:#fff3d7;font-size:18px;letter-spacing:.1em}\n@media(max-height:520px){.ang-note{top:6px;padding:6px 16px 6px 10px}.ang-note .ang-medal{width:39px}.ang-note strong{font-size:15px}.ang-ledger .ang-row{grid-template-columns:42px 1fr max-content;padding:5px 0}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:none}}\n\r\n\n#folio.quick-map #guest-map nav button:nth-child(5){display:none!important}\n\n.ang-room,.ang-detail{position:fixed;inset:0;z-index:2147483600;color:#fae8bf;background:#311e17;font:16px/1.5 \"Microsoft JhengHei\",sans-serif;isolation:isolate;user-select:none}\n.ang-room [hidden],.ang-room[hidden],#game button.ang-door[hidden]{display:none!important}\n.ang-room *{box-sizing:border-box}\n.ang-stage,.ang-stage canvas{position:absolute!important;display:block;inset:0;width:100%!important;height:100%!important;touch-action:none}\n.ang-stage{cursor:grab}\n.ang-stage canvas:active{cursor:grabbing}\n.ang-stage:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 48%,#ffc5700a 20%,#2a0f1233 80%,#13071588)}\n.ang-stage.demo{background:radial-gradient(ellipse at 35% 40%,#e8b371,#5a3021 60%,#291a14)}\n.ang-room button,#game button.ang-door{all:unset;display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:40px;color:#ffe9bc;background:#211812e6;border:1px solid #d5aa66a6;border-radius:4px;cursor:pointer;padding:7px 17px;font:600 14px/1.4 \"Microsoft JhengHei\";letter-spacing:.1em;touch-action:manipulation;pointer-events:auto}\n#game button.ang-door{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);z-index:110}\n.ang-room button:hover,.ang-room button:focus-visible,#game button.ang-door:hover{background:#573b26;border-color:#ffe2a4;outline:1px solid #f4dca2}\n.ang-ledge,.ang-actions{display:flex;position:absolute;align-items:center;justify-content:space-between;gap:12px;z-index:4;top:0;left:0;width:100%;padding:18px max(18px,env(safe-area-inset-left));pointer-events:none}\n.ang-ledge span{font-size:17px;letter-spacing:.16em;font-weight:700;text-shadow:0 1px 7px #260f02}\n.ang-actions{top:auto;bottom:2%;justify-content:center}\n.ang-detail{display:grid;place-items:center;padding:12px;background:#190e09b8;backdrop-filter:blur(5px)}\n.ang-deck{width:min(700px,96vw);background:radial-gradient(circle at top left,#724936,#39251e);border:1px solid #c9965e;border-radius:12px;box-shadow:inset 0 0 0 4px #372014,0 28px 80px #180d0b99;padding:18px 22px 22px;max-height:95dvh;overflow:auto}\n.ang-deck .ang-ledge{position:relative;padding:0 0 15px;border-bottom:1px solid #f0cb873d;margin-bottom:16px}\n.ang-screen{color:#b69767;text-align:center;overflow:auto;padding:12px;background:#141914;border:9px solid #271813;border-radius:9px;box-shadow:inset 0 0 22px #0e0a07}\n.ang-screen img{display:block;max-width:100%;margin:auto}\n.ang-screen strong{font-size:26px;display:block;margin:10vh 0 0}\n.ang-screen p{margin:1em 0 10vh;color:#f0d7af}\n.ang-player{display:grid;grid-template-columns:1.23fr 1fr;gap:20px}\n.ang-tray,.ang-tape-list{display:flex;flex-direction:column;gap:5px;min-width:0}\n.ang-tray{border:1px solid #26150c;background:#281b16;padding:16px;border-radius:5px;text-align:center;justify-content:center}\n.ang-tray p{color:#edd9ae;margin:9px auto;font-size:14px}\n.ang-tray audio{display:block;width:100%;height:36px;min-width:0}\n.ang-tray small{color:#eac286}\n.ang-tape{background:var(--tape,#925239);border:7px solid #161410;box-shadow:inset 0 0 0 2px #efdfb657,0 4px 0 #130c07;aspect-ratio:1.68;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;border-radius:7px;padding:5px 8px 15px}\n.ang-tape strong{display:block;background:repeating-linear-gradient(#f4e5c7 0px,#f4e5c7 14px,#ba926a 15px);color:#372c20;width:90%;font:700 17px/2 \"Microsoft JhengHei\";letter-spacing:.12em;transform:rotate(-1deg)}\n.ang-reels{display:flex;align-items:center;justify-content:space-between;width:75%;background:#161510;padding:4px;border-radius:100px}\n.ang-reels i{display:block;width:22%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#f4e1b6 0 14deg,#625440 14deg 60deg);border:4px solid #f4e1b6;box-shadow:inset 0 0 0 4px #2b231b80}\n.spin .ang-reels i{animation:angu-spin 2.6s linear infinite}\n@keyframes angu-spin{to{transform:rotate(360deg)}}\n.ang-tape-list button{display:grid;grid-template-columns:39px 1fr auto;gap:11px;padding:6px 10px;font-size:14px;border-color:#c989583b;color:#f2dcb8;letter-spacing:.06em}\n.ang-tape-list button[aria-pressed=true]{background:#e8c387;color:#332014}\n.ang-art{display:grid;place-items:center;height:37px;width:37px;border-radius:2px;font:italic 17px Georgia;color:#ffe3b3;background:var(--cover);position:relative;overflow:hidden}\n.ang-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n@media(max-height:490px){.ang-deck{padding:10px 16px 14px}.ang-deck .ang-ledge{padding-bottom:6px;margin-bottom:7px}.ang-tray{padding:5px 10px}.ang-tray p{margin:2px}.ang-tape{width:200px;max-width:100%;margin:auto;gap:6px}.ang-tape-list button{padding:2px 6px;min-height:33px}.ang-art{height:28px;width:28px}.ang-room .ang-ledge{padding-top:4px}.ang-actions{padding-bottom:5px}}\n@media(max-width:510px){.ang-player{grid-template-columns:1fr}.ang-tape{max-width:230px;width:100%;margin:auto}.ang-tape-list button{min-height:34px;padding:4px 8px}.ang-art{height:27px;width:27px}.ang-deck{padding:14px}.ang-room .ang-ledge span{font-size:14px}}\n@media(prefers-reduced-motion:reduce){.spin .ang-reels i{animation:none}}\n\r\n\n.ang-screen canvas{display:block;width:100%;height:auto}\n.ang-deck:has(.ang-screen:not([hidden])){width:min(1150px,96vw)}\n.ang-purr{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);color:#fff2c4;background:#1c291df2;border:1px solid #c3a273;z-index:24;padding:10px 22px;border-radius:30px;font-size:16px;white-space:nowrap;letter-spacing:.08em;pointer-events:none}\n@media(max-width:530px){.ang-actions{gap:6px}.ang-actions button{font-size:13px;padding:7px 10px}}\n\n.ang-walk{display:none;position:absolute;left:max(14px,env(safe-area-inset-left));bottom:26%;z-index:4;gap:7px;flex-direction:column}\n.ang-walk button{font-size:19px;width:45px;height:45px;touch-action:none;user-select:none}\n@media(pointer:coarse){.ang-walk{display:flex}}\n\n.ang-note{left:auto;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));transform:translateY(calc(100% + 30px));transition:opacity .26s ease-out,transform .4s cubic-bezier(.2,.8,.2,1);min-width:254px;min-height:82px;padding:10px 22px 10px 14px;gap:14px;border-radius:5px;box-shadow:0 6px 26px #0613118a,inset 0 0 0 3px #122a24,inset 0 0 0 4px #a980464c}\n.ang-note.show{transform:translateY(0)}\n.ang-note small{color:#e3c18b}\n.ang-note strong{color:#fcf3df}\n.ang-note .ang-medal{width:55px;flex:none}\n.touch .ang-note{bottom:calc(143px + env(safe-area-inset-bottom));right:max(9px,env(safe-area-inset-right))}\n@media(max-height:480px){.ang-note{min-height:52px;min-width:184px;gap:8px;padding:7px 15px 7px 9px}.ang-note .ang-medal{width:38px}.ang-note strong{font-size:14px}.ang-note small{font-size:10px}}\n@media(prefers-reduced-motion:reduce){.ang-note{transition:opacity .2s}}\n#folio .ang-copy strong{font-size:clamp(14px,2.4vw,17px)}\n#folio .ang-state time{display:block;font:11px/1.5 Georgia;margin:0}\n.ang-awards{border-top:1px dashed #86623e85;margin:10px 0 0;padding:9px 0;color:#493424;font:14px/1.5 \"Microsoft JhengHei\",sans-serif;text-align:left}\n.ang-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0}\n.ang-awards>small{display:block;font-size:12px;line-height:1.5;color:#705336}\n#ending .ang-awards button,.ang-awards button,#guest-map .ang-album-export,.ang-export button,.ang-export a{background:#1d4339;color:#fff0cf;letter-spacing:.035em;display:inline-flex;cursor:pointer;min-height:36px;align-items:center;justify-content:center;text-decoration:none;border:1px solid #8a633b;font:600 13px/1.4 \"Microsoft JhengHei\",sans-serif;padding:7px 12px;border-radius:3px}\n#ending .paper .ang-badges button,.ang-badges button{flex-direction:column;color:#55371d;min-width:0;padding:2px 1px;background:none;border:0;gap:4px;font-size:11px;line-height:1.35}\n#ending .paper .ang-badges button:hover,.ang-badges button:hover{background:#9e7d4320;filter:none}\n.ang-badges .ang-medal{width:clamp(34px,6.5vh,60px)}\n#folio #guest-map .ang-album-export{display:flex;margin:2px auto 7px}\n.ang-export[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;width:min(96vw,640px);height:min(94dvh,940px);max-height:98vh;max-width:98vw;margin:auto;box-sizing:border-box;overflow:auto;border:1px solid #bd975b;background:#112b28;color:#f5e5be;box-shadow:0 20px 70px #0008;padding:13px 16px 10px;font:15px/1.4 \"Microsoft JhengHei\",sans-serif;pointer-events:auto}\n.ang-export::backdrop{background:#060e0ed6;backdrop-filter:blur(5px)}\n.ang-ctrl,.ang-sharebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n.ang-image{width:100%;height:100%;object-fit:contain;min-height:0}\n.ang-export a{background:#f4d291;color:#1b342a;border-color:#ffe8be}\n.ang-export a:not([href]){opacity:.52;pointer-events:none}\n.ang-export button[hidden],.ang-export label[hidden]{display:none!important}\n.ang-sharebar label{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto}\n.ang-sharebar input{accent-color:#b28242;width:17px;height:17px}\n.ang-sharemsg{color:#f1ce86;font-size:13px}\n@media(max-height:480px){.ang-export[open]{padding:5px 10px;gap:4px;height:98dvh;width:min(96vw,660px);grid-template-rows:auto 1fr auto;grid-template-columns:1fr minmax(160px,34%)}.ang-image{grid-row:1/4;grid-column:1}.ang-ctrl,.ang-sharebar{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}.ang-ctrl b{padding:7px}.ang-sharebar label{margin:0 auto}}\n\r\n\n.ang-badges{grid-template-columns:repeat(6,minmax(0,1fr))}#ending .paper .ang-badges button span{display:none}#ending .ang-awards .ang-medal{width:clamp(30px,5vh,45px)}\n\n.ang-click:not([hidden]){position:fixed;z-index:2147483644;pointer-events:none;top:24%;left:50%;transform:translateX(-50%);display:grid;gap:4px;justify-items:center;white-space:nowrap;font:16px/1.55 \"Microsoft JhengHei\";color:#fff0d0;background:linear-gradient(90deg,transparent,#0f1614dc 14%,#0f1614dc 86%,transparent);padding:9px 42px 13px;animation:angu-click 4.3s ease both}\n.ang-click b{font-size:22px;letter-spacing:.24em}.ang-click span{font-size:14px;letter-spacing:.1em}\n@keyframes angu-click{0%{opacity:0}6%,80%{opacity:1}100%{opacity:0}}\n@media(max-height:450px){.ang-click:not([hidden]){top:15%;padding:4px 28px;font-size:13px}.ang-click b{font-size:17px}.ang-click span{font-size:12px}}\n\n@media(max-width:900px){body:has(.ang-room:not([hidden])) .ang-note{bottom:calc(88px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}}\n@media(max-width:670px){body:has(.ang-room:not([hidden])) .ang-purr{bottom:40%}}\n#folio.ang-reading article>:is(.floor-counts,.certificate){display:none!important}\n.ang-export,.ang-room{font-family:\"Microsoft JhengHei\",sans-serif}\n\n.ang-room>.ang-ledge span{margin-right:auto}\n\n.ang-room.ang-portrait .ang-purr{bottom:auto!important;width:max-content;height:fit-content;top:3%;font-size:clamp(12px,2.2vw,16px);max-width:96%;white-space:normal;text-align:center;padding:8px 15px}\n.ang-portrait .ang-stage{cursor:pointer}\n.ang-portrait .ang-actions{padding-top:0}\n.ang-deck:has(.ang-messages:not([hidden])){background:#1d382e;border:1px solid #dfbb79;box-shadow:inset 0 0 0 5px #10281e,0 18px 44px #190b0688}\n.ang-messages{text-align:center}\n.ang-messages>p{margin:20px auto;color:#f7e4b5}\n.ang-messages>p:empty{display:none}\n.ang-pages{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}\n.ang-pages button:disabled{opacity:.45;cursor:default}\n.ang-letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}\n.ang-letters article{background:#fff0cb;color:#443126;text-align:left;padding:26px 21px 16px;position:relative;box-shadow:0 4px 8px #0f17177a}\n.ang-letters article:nth-child(3n+2){background:#f9e2d2}\n.ang-letters article:nth-child(3n+3){background:#e9eed5}\n.ang-letters article:before{content:\"\";position:absolute;top:8px;left:48%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fde9b7,#b46e2f 40%,#6d3527);box-shadow:1px 2px 2px #42312969}\n.ang-letters p{font:16px/1.9 \"Microsoft JhengHei\",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:repeating-linear-gradient(transparent 0 29.4px,#aa775738 29.4px 30.4px)}\n.ang-messages>button{margin:16px auto 0}\n@media(max-width:560px){.ang-room>.ang-ledge,.ang-room>.ang-actions{gap:4px;padding-left:5px;padding-right:5px}.ang-room>.ang-ledge button,.ang-actions button{letter-spacing:.02em;font-size:13px;padding:7px clamp(4px,2vw,9px)}}\n@media(max-width:350px){.ang-actions button{padding-inline:4px;font-size:12px}}\n@media(max-height:455px){.ang-portrait .ang-purr{top:1%;padding:4px 11px}.ang-room>.ang-actions{bottom:0;padding-bottom:3px}}\n.ang-letters footer{text-align:right;color:#765438;font-size:14px;margin-top:12px;overflow-wrap:anywhere}\n\n\n.ang-listening{position:absolute;inset:0;z-index:6;background:linear-gradient(transparent 70%,#1c130aa8);display:flex;align-items:center;justify-content:end;flex-direction:column;gap:6px;padding:0 6px max(12px,env(safe-area-inset-bottom))}\n.ang-listening>button{position:absolute;right:15px;top:14px}\n.ang-transport{display:flex;gap:6px;align-items:center}\n.ang-listening button{border-radius:30px;padding:7px clamp(8px,2vw,18px);letter-spacing:0;font-size:clamp(12px,3.4vw,15px)}\n.ang-listening button:disabled{opacity:.68;cursor:default}\n.ang-listening small{text-shadow:0 1px 4px #150700;color:#fff1cd}\n.ang-portrait .ang-stage{cursor:pointer}\n@media(max-height:430px){.ang-listening{padding-bottom:4px;gap:2px}.ang-listening button{min-height:32px;padding-block:4px}}\n\n.ang-deck:has(.ang-messages:not([hidden])){width:min(1020px,96vw);background:radial-gradient(ellipse at 48% 0,#38594b,#18352f 85%);border:10px ridge #9c6c42;border-radius:2px;box-shadow:inset 0 0 30px #10251e,0 10px 50px #170b09}\n.ang-messages .ang-letters{grid-template-columns:repeat(auto-fit,minmax(min(202px,100%),1fr));padding:18px 6px;gap:27px 17px}\n.ang-letters article{transform:rotate(-1.4deg);min-height:146px;user-select:text}\n.ang-letters article:nth-child(even){transform:rotate(1.3deg)}\n.ang-letters article:before{width:68px;height:21px;left:calc(50% - 34px);border-radius:0;top:-10px;background:#f9e9baad;transform:rotate(3deg);box-shadow:none}\n.ang-letters article:nth-child(2n):before{transform:rotate(-6deg)}\n.ang-letters p,.ang-letters footer{overflow-wrap:anywhere}\n.ang-listening small{padding:3px 14px;border-radius:20px;background:#1e170f99}\n.ang-listening .ang-transport button:disabled{opacity:.58}\n@media(max-width:575px){.ang-messages .ang-letters{grid-template-columns:1fr}}\n\n.ang-messages .ang-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}\n.ang-messages button:disabled{opacity:.55;cursor:default}\n.ang-messages .ang-primary{color:#342415;background:#f6d790;border-color:#f9e0aa}\n.ang-messages .ang-primary:hover{background:#ffe7af}\n.ang-messages .ang-pages,.ang-messages .ang-letters{margin-top:14px}\n.ang-gallery>p:empty,.ang-letters:empty{display:none}\n.ang-gallery>small{display:block;margin-top:16px}\n.ang-messages .ang-remove{font-weight:400;font-size:12px;min-height:26px;border:none;letter-spacing:0;color:#77543b;background:none;text-decoration:underline;padding:4px}\n.ang-messages .ang-remove:focus-visible,.ang-messages .ang-remove:hover{color:#652211;outline:1px solid}\n.ang-messages .ang-ink,.ang-messages .ang-pad{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:5/3;max-width:100%;margin:0 auto}\n.ang-messages .ang-pad{outline:1.5px dashed #84562c77;outline-offset:1px;cursor:crosshair;touch-action:none;pointer-events:auto}\n.ang-notepad{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,1fr);gap:26px;align-items:center;max-width:850px;padding:12px 8px 5px;margin:auto}\n.ang-sheet{padding:14px 22px 16px;position:relative;color:#533421;box-shadow:2px 7px 13px #081f1c8f}\n.ang-sheet:before{content:\"\";position:absolute;top:-13px;left:calc(50% - 52px);height:27px;width:104px;transform:rotate(3deg);background:#fff3cea8}\n.ang-sheet>.ang-row{justify-content:flex-end;gap:6px;margin:3px auto 14px}\n.ang-sheet>.ang-row span{margin-right:auto;font-size:13px}\n.ang-messages .ang-dot{padding:0;min-width:32px;min-height:32px;width:32px;height:32px;border-radius:50%;border:2px solid #ffffffb8;background:var(--pigment);box-shadow:0 1px 2px #2018066b}\n.ang-messages .ang-dot:hover{background:var(--pigment);transform:translateY(-2px)}\n.ang-messages .ang-dot[aria-pressed=true],.ang-messages .ang-dot:focus-visible{outline:2px solid #fff5c6;outline-offset:2px}\n.ang-sheet .ang-dot[aria-pressed=true],.ang-sheet .ang-dot:focus-visible{outline-color:#614332}\n.ang-palette button[aria-pressed=true]:not(.ang-dot){background:#e3d7b4;color:#321}\n.ang-palette{display:flex;flex-direction:column;gap:16px}\n.ang-palette .ang-row button:not(.ang-dot){padding:7px 12px;letter-spacing:.01em}\n.ang-palette p,.ang-palette small{font-size:14px;line-height:1.8;margin:0}\n.ang-palette p:empty{display:none}\n.ang-palette .ang-privacy{color:#d9e7d2}\n.ang-sheet textarea,.ang-sheet input{display:block;box-sizing:border-box;margin:12px 0 0;padding:3px;width:100%;border:0;border-radius:0;resize:vertical;background:repeating-linear-gradient(transparent 0 29px,#95532e45 29px 30px);color:#402c1d;font:16px/30px \"Microsoft JhengHei\",sans-serif;user-select:text;touch-action:auto}\n.ang-sheet input{text-align:right;line-height:26px}\n.ang-sheet :is(input,textarea)::placeholder{color:#614334b3}\n.ang-sheet :is(input,textarea):focus{outline:1px dashed #714a2e}\n@media(max-width:740px){\n.ang-messages .ang-notepad{grid-template-columns:1fr;max-width:490px;padding:8px 0 0;gap:16px}\n.ang-deck:has(.ang-messages:not([hidden])){width:calc(100vw - 24px);border-width:6px;padding:12px}\n.ang-palette .ang-row{gap:6px}\n.ang-palette{gap:10px}\n.ang-sheet{padding:14px}\n.ang-sheet>.ang-row{gap:7px}\n.ang-messages .ang-dot{min-height:28px;min-width:28px;width:28px;height:28px}\n.ang-gallery .ang-row button{padding:7px 9px;letter-spacing:.02em}\n}\n\n#ending .ticket footer{flex-wrap:wrap}\n#folio #new-run,#ending .ticket footer .retry-stay{color:#ffdf9c;font:600 14px/1.6 \"Microsoft JhengHei\",sans-serif;letter-spacing:.15em;background:#244239;border:1px solid #b79452;padding:9px 18px;cursor:pointer}\n#folio #new-run{display:block;margin:12px auto}\n#folio #new-run:hover,#ending .ticket footer .retry-stay:hover{background:#385c4e}\n#folio #new-run[hidden],#folio.quick-map #new-run,#ending .ticket footer .retry-stay[hidden]{display:none!important}\n\n.ang-room .ang-listening{background:linear-gradient(transparent 60%,#1c13092b 73%,#0d0a07ac);gap:9px;padding-bottom:max(15px,env(safe-area-inset-bottom))}\n.ang-room .ang-listening .ang-cc{left:max(15px,env(safe-area-inset-left));right:auto;min-width:86px;font-size:13px;letter-spacing:.08em}\n.ang-listening .ang-cc[aria-pressed=\"true\"]{color:#fff2d0;border-color:#f1d6a1}\n.ang-caption{max-width:min(92%,40em);white-space:pre-line;line-break:strict;overflow-wrap:anywhere;text-wrap:balance;background:linear-gradient(100deg,#130f0ce3,#201713eb 64%,#130f0cda);border-radius:5px;border:1px solid #f5dca830;box-shadow:0 4px 20px #10080730;color:#fffaef;text-shadow:0 1px 3px #000;padding:.39em 1.05em;font:600 clamp(17px,2.6vmin,26px)/1.58 \"Microsoft JhengHei\",\"Noto Sans TC\",sans-serif;letter-spacing:.045em;text-align:center;pointer-events:none;margin-bottom:4px}\n.ang-timeline{width:min(380px,82vw);display:flex;align-items:center;gap:12px;color:#ffefcf;text-shadow:0 1px 4px #080504;font:13px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;pointer-events:none}\n.ang-rail{flex:1;height:3px;background:#ffffff4a;box-shadow:0 1px 4px #25140788;border-radius:2px}\n.ang-rail>div{height:100%;transform:scaleX(0);transform-origin:left;background:#ffd194}\n.ang-room .ang-listening small{font:13px/1.3 \"Microsoft JhengHei\",sans-serif;letter-spacing:.08em}\n@media(max-width:570px){\n.ang-caption{font-size:17px;padding:.4em .67em;max-width:95%;letter-spacing:.02em}\n.ang-room .ang-listening{gap:7px}\n}\n@media(max-height:490px){\n.ang-room .ang-listening{padding-bottom:max(4px,env(safe-area-inset-bottom));gap:4px}\n.ang-room .ang-listening>button{top:7px}\n.ang-caption{font-size:16px;line-height:1.35;padding:.27em .65em;margin-bottom:1px}\n.ang-room .ang-listening small{position:absolute;top:10px;max-width:48vw}\n.ang-timeline{font-size:11px;width:300px}\n}\n\n.ang-deck:has(.ang-screen:not([hidden])){width:min(1400px,96vw)}\n.ang-screen{background:#191c1b;overflow:auto;max-height:calc(95dvh - 126px);padding:0;border:6px solid #191b1b;box-shadow:0 0 0 1px #b39157;overscroll-behavior:contain;touch-action:pan-x pan-y;user-select:none}\n.ang-screen canvas{width:100%;max-width:none;cursor:zoom-in}\n.ang-screen.ang-native canvas{width:max(100%,1714px);cursor:zoom-out}\n.ang-deck .ang-ledge .ang-zoom{margin-left:auto;margin-right:7px;padding:4px 12px}\n@media(max-width:560px){.ang-deck:has(.ang-screen:not([hidden])){width:calc(100vw - 24px);padding:11px}\n.ang-deck .ang-ledge:has(.ang-zoom:not([hidden])){gap:3px}\n.ang-deck .ang-ledge:has(.ang-zoom:not([hidden])) button{padding:4px 7px;font-size:12px;letter-spacing:0}}\n\n.ang-room .ang-listening .ang-options{position:absolute;top:14px;left:max(15px,env(safe-area-inset-left));display:flex;gap:7px;align-items:center}\n.ang-room .ang-listening .ang-options button{position:static;min-width:0;font-size:13px;letter-spacing:.025em;padding-inline:14px}\n.ang-room .ang-listening .ang-tone[aria-pressed=true]{color:#fff1d0;background:#61301fed;border-color:#e8b678}\n.ang-room .ang-listening .ang-tone[hidden]{display:none!important}\n@media(max-height:490px){.ang-room .ang-listening .ang-options{top:7px}}\n@media(max-width:600px){.ang-room .ang-listening .ang-options{left:max(7px,env(safe-area-inset-left));gap:4px}\n.ang-room .ang-listening .ang-options button{padding-inline:9px;font-size:12px}\n.ang-room .ang-listening>button{right:max(7px,env(safe-area-inset-right))}}\n@media(max-width:690px) and (max-height:490px){.ang-room .ang-listening small{top:50px;white-space:nowrap;max-width:90vw}}\n\n";
 function hotelRules(storage,announce,localKey='delulu.angu.achievements.1'){
   const tapes=['laundry','brick','sea','night','roof'];
@@ -775,6 +775,205 @@ function paintRojoFace(c,i,image){
  c.restore()
 }
 
+// The mechanism shares the animation's clock, never the voice track's clock.
+const returnMS=2150,insertMS=3720,deckHz=32000;
+function deckCues(swap,compact=false){
+ if(compact)return swap?[[0,'eject'],[315,'seat'],[540,'lock']]:[[0,'seat'],[225,'lock']];
+ const start=swap?returnMS:0;
+ return [
+   ...(swap?[[0,'eject'],[returnMS*.114,'pull'],[returnMS*.802,'rack']]:[[0,'open']]),
+   [start+insertMS*.181,'lift'],
+   [start+insertMS*.781,'slide'],
+   [start+insertMS*.886,'seat'],
+   [start+insertMS*.948,'lock']
+ ]
+}
+// Offline PCM synthesis. Short impacts excite the shell, chassis and spring.
+// Every cue is generated once, without requiring a network request or decoder.
+function makeDeckClips(){
+ const rate=deckHz,frames=ms=>Math.round(ms*rate/1000);
+ let seed=1928;
+ function noise(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1}
+ const clips={};
+ const parts={
+   key:[193,416,651,1078,1603,2571,4345,5615],
+   case:[261,435,736,1256,2032,3412,5579,6930],
+   body:[121,193,322,521,687,1021,1876,2803],
+   spring:[787,1359,2136,3110,4121,5683,7309,9253]
+ };
+ let out;
+ // Add a short resonant response to one mechanical contact.
+ function knock(ms,part,power,scale=1){
+   const start=frames(ms),metal=part==='spring',hollow=part==='body';
+   const impulse=new Float32Array(frames(hollow?23:14));
+   for(let i=0;i<impulse.length;i++)impulse[i]=noise()*Math.exp(-i/(rate*(hollow?.005:.0036)));
+   impulse[0]+=2;
+   for(const [j,f] of parts[part].entries()){
+     const pitch=scale*f*(1+.035*noise());
+     const decay=(metal?.010:hollow?.014:.0041)*(1-.069*j)*(1+.18*noise());
+     const r=Math.exp(-1/(rate*decay)),angle=2*Math.PI*pitch/rate;
+     const a=2*r*Math.cos(angle),b=r*r;
+     const gain=power*(.85+.2*noise())*Math.sin(angle)*(j<3?.094:.058);
+     const n=Math.min(out.length-start,Math.ceil(5.5*rate*decay));
+     let x=0,y=0;
+     for(let i=0;i<n;i++){
+       const z=a*x-b*y+(i<impulse.length?impulse[i]:0);
+       y=x;x=z;out[start+i]+=gain*z
+     }
+   }
+   for(let i=0;i<impulse.length;i++)out[start+i]+=impulse[i]*power*(metal?.54:hollow?.10:.39)
+ }
+ // Uneven contact with the moulded guides: a scrape and a few individual ribs.
+ function scrape(ms,len,level,rising){
+   const start=frames(ms),n=frames(len);
+   let smooth=0,base=0,burr=0;
+   for(let i=0;i<n;i++){
+     const t=i/n,f=rising?t:1-t;
+     smooth+=(noise()-smooth)*(.11+.18*f);
+     base+=(smooth-base)*.04;
+     burr+=(noise()-burr)*.025;
+     const ridges=.49+.25*Math.sin(22*f+45*f*f)+.21*Math.cos(80*f)+.26*Math.sin(145*f+34*f*f);
+     out[start+i]+=(smooth-base)*level*Math.sin(t*Math.PI)**.77*ridges*(.57+Math.abs(burr)*5)
+   }
+ }
+ function clip(key,ms,peak,build){
+   out=new Float32Array(frames(ms));build();
+   // Very short, damped reflections from the wooden desk.
+   let max=0,last=0,low=0,mid=0;
+   const room=new Float32Array(out.length);
+   for(let j=0;j<26;j++){
+     const d=frames(10+j*2.75+2*noise()),gain=.095*noise()*Math.exp(-j*.069);
+     for(let i=d;i<out.length;i++)room[i]+=out[i-d]*gain
+   }
+   for(let i=0;i<out.length;i++){
+     let x=out[i]+room[i]+.21*(out[i-129]||0)-.11*(out[i-247]||0)+.075*(out[i-453]||0);
+     last+=.012*(x-last);
+     low+=.21*(x-last-low);mid+=.62*(x-last-mid);
+     out[i]=Math.tanh((.64*low+.51*mid+.31*(x-last))*.94)*Math.min(1,(out.length-i)/220);
+     max=Math.max(max,Math.abs(out[i]))
+   }
+   for(let i=0;i<out.length;i++)out[i]*=peak/max;
+   clips[key]=out
+ }
+ function release(){
+   knock(2,'key',1.03);knock(8,'body',.62);knock(19,'spring',.31);knock(28,'case',.22);
+   scrape(11,107,1.01,true);knock(63,'case',.18);knock(73,'spring',.31);knock(81,'key',.38,.85)
+ }
+ clip('open',520,.45,()=>{
+   release();knock(95,'body',.91);knock(100,'spring',.22);
+   scrape(95,293,.17,false);knock(378,'case',.47);knock(392,'body',.59)
+ });
+ clip('eject',320,.60,()=>{
+   release();knock(106,'body',1.11,.91);knock(111,'key',1.04,.9);
+   knock(120,'case',.61);knock(127,'spring',.33);knock(152,'case',.27);
+   scrape(108,69,.68,false);knock(181,'case',.2,1.09)
+ });
+ clip('pull',340,.20,()=>{
+   knock(0,'case',.43);scrape(9,189,.41,false);knock(166,'case',.5,1.08);knock(190,'key',.27)
+ });
+ clip('rack',247,.25,()=>{
+   knock(5,'case',.67);knock(21,'body',.86,1.06);knock(43,'case',.23,1.11);knock(62,'case',.12)
+ });
+ clip('lift',360,.135,()=>{
+   knock(2,'case',.36,1.11);scrape(15,274,.51,true);knock(244,'case',.26,.85);knock(266,'case',.11)
+ });
+ clip('slide',400,.20,()=>{
+   knock(4,'case',.37);knock(18,'key',.21);scrape(14,375,.33,true);
+   for(let i=0;i<5;i++)knock(48+58*i+i*i*3,'case',.05+.018*i,1.1)
+ });
+ clip('seat',196,.43,()=>{
+   knock(0,'case',1.04);knock(5,'body',.83,1.11);knock(23,'key',.49);knock(48,'case',.21,.91)
+ });
+ clip('lock',540,.63,()=>{
+   scrape(0,187,.69,true);knock(83,'spring',.24);knock(73,'key',.74,1.1);
+   knock(98,'case',.27);knock(133,'spring',.26);knock(155,'key',.35);knock(180,'body',1.29,.9);knock(188,'key',1.13,.84);
+   knock(194,'case',.91);knock(200,'spring',.35,.89);knock(218,'case',.28);
+   scrape(178,95,.73,false);knock(249,'key',.58,.9);knock(257,'body',.52);knock(275,'spring',.19)
+ });
+ return clips
+}
+
+
+// The Web Audio clock keeps even the short double strikes intact on slow frames.
+function deckTransport(ctx){
+ const bank=makeDeckClips(),buffers={},active=new Set();
+ for(const [name,pcm] of Object.entries(bank)){
+   const buffer=ctx.createBuffer(1,pcm.length,deckHz);
+   buffer.getChannelData(0).set(pcm);
+   buffers[name]=buffer
+ }
+ function cancel(){
+   for(const voice of active){
+     voice.onended=null;
+     try{voice.stop()}catch{}
+     voice.disconnect()
+   }
+   active.clear()
+ }
+ function play(swap,compact){
+   cancel();
+   const start=ctx.currentTime+.006;
+   for(const [ms,key] of deckCues(swap,compact)){
+     const voice=ctx.createBufferSource();
+     voice.buffer=buffers[key];voice.connect(ctx.destination);
+     active.add(voice);
+     voice.onended=()=>{active.delete(voice);voice.disconnect()};
+     voice.start(start+ms/1000)
+   }
+ }
+ return {play,cancel}
+}
+
+
+// A bird can call from either of the two forest windows. Pan follows camera yaw.
+function windowMix(x,z,yaw,side){
+ const dx=(side?-3.04:-1.35)-x,dz=(side?-.57:-2.56)-z;
+ const d=Math.max(.1,Math.hypot(dx,dz));
+ const pan=.73*(dx*Math.cos(yaw)-dz*Math.sin(yaw))/d;
+ return {pan,level:.089+.146*Math.max(0,Math.min(1,(5.75-d)/4.3))}
+}
+const birdFile='./assets/angu/animal-bird-chirp-rise.mp3';
+function windowBird(ctx,url){
+ const cancel=new AbortController();
+ let clip,active,side=true,deadline=ctx.currentTime+1.35;
+ // Only the room owns this request. An unavailable ambience never blocks the deck.
+ fetch(url,{signal:cancel.signal,credentials:'omit'}).then(r=>{
+   if(!r.ok||cancel.signal.aborted)return;
+   return r.arrayBuffer()
+ }).then(bytes=>bytes&&!cancel.signal.aborted?ctx.decodeAudioData(bytes):null)
+ .then(data=>{if(!cancel.signal.aborted)clip=data}).catch(()=>{});
+ function hush(){
+   const t=ctx.currentTime;
+   deadline=t+3;
+   if(!active)return;
+   const {voice,gain}=active;active=null;
+   gain.gain.cancelScheduledValues(t);
+   gain.gain.setTargetAtTime(0,t,.025);
+   voice.stop(t+.14)
+ }
+ function tick(view){
+   if(!clip||ctx.state!=='running'||cancel.signal.aborted)return;
+   const now=ctx.currentTime;
+   if(!active){
+     if(now<deadline)return;
+     const voice=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner?.();
+     side=!side;
+     voice.buffer=clip;gain.gain.value=0;voice.connect(gain);
+     if(pan)gain.connect(pan).connect(ctx.destination);else gain.connect(ctx.destination);
+     active={voice,gain,pan};
+     voice.onended=()=>{
+       if(active?.voice===voice)active=null;
+       voice.disconnect();gain.disconnect();pan?.disconnect()
+     };
+     deadline=now+17+Math.random()*14;voice.start()
+   }
+   const {level,pan}=view.birdMix(side);
+   active.gain.gain.setTargetAtTime(level,now,.065);
+   active.pan?.pan.setTargetAtTime(pan,now,.06)
+ }
+ return {tick,hush,dispose(){cancel.abort();hush();clip=null}}
+}
+
 function createStudio(ui,config,engine){
  const {make,text,button,$}=ui;
  const room=make('section','ang-room',document.body);room.hidden=true;room.setAttribute('aria-label','安谷的房間');
@@ -913,7 +1112,22 @@ function createStudio(ui,config,engine){
      }
    })
  }
- function clickLatch(closed){
+ let mechanism=null,fallbackLoaded=false,birds=null;
+ function wakeRoom(){
+   if(ctx?.state==='suspended')ctx.resume().catch(()=>{})
+ }
+ room.addEventListener('pointerdown',wakeRoom,true);
+ function playDeck(swap,compact){
+   if(!ctx||document.hidden)return;
+   try{
+     mechanism??=deckTransport(ctx);
+     mechanism.play(swap,compact)
+   }catch{
+     // A browser without Web Audio can still play the voice element.
+     mechanism?.cancel()
+   }
+ }
+ function clickLamp(closed){
    if(!ctx||ctx.state!=='running')return;
    const t=ctx.currentTime;
    for(const [hz,delay] of [[closed?460:720,0],[closed?148:255,.023]]){
@@ -935,7 +1149,8 @@ function createStudio(ui,config,engine){
      status.textContent=src?'第 '+(i+1)+' 卷　／　共 5 卷':names[i]+'　·　尚未錄音';
      if(src)toggle()
    }
-   if(view)view.listen(i,names[i],ready,clickLatch);else ready()
+   if(view)view.listen(i,names[i],ready,playDeck);
+   else{playDeck(fallbackLoaded,true);fallbackLoaded=true;ready()}
  }
  audio.onplaying=()=>{playWanted=true;buttons();syncText();status.textContent='第 '+(index+1)+' 卷　／　共 5 卷'};
  audio.onpause=()=>{buttons();syncText()};
@@ -959,6 +1174,7 @@ function createStudio(ui,config,engine){
    syncText();status.textContent='讀不到這卷卡帶，請再試一次。'
  };
  function leaveSeat(){
+   mechanism?.cancel();fallbackLoaded=false;
    epoch++;changing=false;resumeAudio=false;audio.pause();player.hidden=true;syncText();view?.listen(-1);hide();deck.focus({preventScroll:true})
  }
  function meow(){
@@ -1112,7 +1328,7 @@ function createStudio(ui,config,engine){
  function switchLamp(id){
    const on=lamps[id]=!lamps[id];
    view?.illuminate(id,on,true);
-   try{ctx??=new AudioContext();ctx.resume().then(()=>clickLatch(on)).catch(()=>{})}catch{}
+   try{ctx??=new AudioContext();ctx.resume().then(()=>clickLamp(on)).catch(()=>{})}catch{}
  }
  button(actions,'留言板',()=>show('board'));
  let petting=false;
@@ -1124,11 +1340,11 @@ function createStudio(ui,config,engine){
    if(Object.hasOwn(lamps,key)){switchLamp(key);return}
    arrows.hidden=actions.hidden=ledge.hidden=true;
    if(key==='cat'){
-     clearTimeout(purr);petting=true;view?.pet();meow();ui.rules.pet();room.classList.add('ang-portrait');
+     birds?.hush();clearTimeout(purr);petting=true;view?.pet();meow();ui.rules.pet();room.classList.add('ang-portrait');
      purr=setTimeout(retreat,2100);return
    }
    view?.release();
-   if(key==='tape'){player.hidden=false;select(index);stand.focus({preventScroll:true});return}
+   if(key==='tape'){birds?.hush();player.hidden=false;select(index);stand.focus({preventScroll:true});return}
    modal.hidden=false;pc.hidden=key!=='pc';notices.hidden=key!=='board';
    zoom.hidden=pc.hidden||!config.pc;
    if(!pc.hidden){if(fullSize)zoomScreen();card.scrollTop=pc.scrollTop=pc.scrollLeft=0}
@@ -1141,6 +1357,7 @@ function createStudio(ui,config,engine){
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
  function keys(e){
    if(room.hidden)return;
+   if(e.type==='keydown')wakeRoom();
    if((e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')&&(e.code!=='Escape'||e.isComposing)){e.stopImmediatePropagation();return}
    if(e.target===audio&&e.code!=='Escape'&&!['KeyE','KeyJ','KeyM','KeyP','KeyR','KeyV'].includes(e.code))return;
    e.stopImmediatePropagation();
@@ -1157,13 +1374,19 @@ function createStudio(ui,config,engine){
  const blur=()=>view?.release();window.addEventListener('blur',blur);
  const vis=()=>{
    if(room.hidden)return;
-   if(document.hidden){resumeAudio=!audio.paused;audio.pause();view?.release()}
+   if(document.hidden){birds?.hush();mechanism?.cancel();resumeAudio=!audio.paused;audio.pause();view?.release()}
    else if(resumeAudio){resumeAudio=false;audio.play().catch(()=>{})}
  };document.addEventListener('visibilitychange',vis);
  let opened=false;
  return {
    destroy(){this.close();room.remove();window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',vis);window.removeEventListener('keydown',keys,true);window.removeEventListener('keyup',keys,true)}, open(exitFn){
      done=exitFn;room.hidden=false;opened=true;
+     if(engine&&!config.boardOnly){
+       try{
+         ctx??=new AudioContext();wakeRoom();
+         birds=windowBird(ctx,config.bird||birdFile)
+       }catch{}
+     }
      if(engine){view=studioView(stage,engine,config,show)}
      else{stage.classList.add('demo');stage.onclick=()=>show('tape')}
      $('#game').inert=true;
@@ -1172,9 +1395,13 @@ function createStudio(ui,config,engine){
      player.hidden=true;
      if(config.boardOnly){show('board');pad.toggle(true)}else if(config.startSeated)show('tape')
    },
-   draw(time){if(!player.hidden)syncText();view?.render(time,!audio.paused&&!audio.ended&&!changing)},
+   draw(time){
+     if(!player.hidden)syncText();
+     view?.render(time,!audio.paused&&!audio.ended&&!changing);
+     if(view&&player.hidden&&!petting&&!document.hidden)birds?.tick(view)
+   },
    close(){
-     if(!opened)return;opened=false;cancelRead();room.classList.remove('ang-portrait');petting=false;player.hidden=true;changing=false;clearTimeout(purr);ctx?.close().catch(()=>{});ctx=null;epoch++;audio.pause();audio.removeAttribute('src');audio.load();room.hidden=true;resumeAudio=false;
+     if(!opened)return;opened=false;birds?.dispose();birds=null;mechanism?.cancel();mechanism=null;fallbackLoaded=false;cancelRead();room.classList.remove('ang-portrait');petting=false;player.hidden=true;changing=false;clearTimeout(purr);ctx?.close().catch(()=>{});ctx=null;epoch++;audio.pause();audio.removeAttribute('src');audio.load();room.hidden=true;resumeAudio=false;
      view?.dispose();view=null;$('#game').inert=false;
    }
  }
@@ -2032,21 +2259,21 @@ function studioView(stage,T,config,show){
    const v=.096+offset,z=.006;
    return [0,.099+v*Math.cos(angle)-z*Math.sin(angle),-.008+v*Math.sin(angle)+z*Math.cos(angle),angle,0,0]
  }
- let seated=false,loaded=-1,loading=-1,startTime=0,onLatch=null,onSound=null,cue=0;
- const returnMS=2150,insertMS=3720;
+ let seated=false,loaded=-1,loading=-1,startTime=0,onLatch=null;
  function setDown(){
    for(const [i,tape] of tapes.entries())pose(tape.cassette,dock(i));
-   palm.visible=false;door.rotation.x=0;pilot.material.emissive.setHex(0);keys3D[2].position.z=.021;needle.rotation.z=.49
+   palm.visible=false;door.rotation.x=0;pilot.material.emissive.setHex(0);keys3D[2].position.z=keys3D[4].position.z=.021;needle.rotation.z=.49
  }
  setDown();
  function listen(i,name,ready,sound){
-   cancel();if(seated!==(i>=0))for(const part of chairParts){part.position.x+=i>=0?1.6:-1.6;part.position.z+=i>=0?-.17:.17}seated=i>=0;onLatch=ready;onSound=sound;cue=0;
+   cancel();if(seated!==(i>=0))for(const part of chairParts){part.position.x+=i>=0?1.6:-1.6;part.position.z+=i>=0?-.17:.17}seated=i>=0;onLatch=ready;
    if(!seated){loaded=loading=-1;setDown();return}
+   sound?.(loaded>=0,!motionOK);
    loading=i;startTime=performance.now();
    if(!motionOK){setDown();pose(tapes[i].cassette,pocket(0));loaded=i;loading=-1;onLatch=null;ready?.()}
  }
  // Run this path in reverse to put the previous recording back into its own rack slot.
- function loadPose(i,u){
+ function loadPose(i,u,exchange){
    const tape=tapes[i].cassette,home=dock(i),read=[.079,.246,.407,-.31,-.095,-.055];
    const high=[.211,.282,.356,-.16,-.12,-.088],align=pocket(tilt,.184);
    const between=(a,b)=>smooth((u-a)/(b-a));
@@ -2057,7 +2284,8 @@ function studioView(stage,T,config,show){
    else if(u<.636)p=read;
    else if(u<.78)p=blend(read,align,between(.636,.78));
    else p=pocket(tilt,.184*(1-between(.78,.886)));
-   const open=tilt*between(0,.106)*(1-between(.948,1));
+   // The door stays open from ejection until the next cassette is seated.
+   const open=tilt*(exchange?1:between(0,.106))*(1-between(.948,1));
    door.rotation.x=open;
    if(u>=.886)p=pocket(open);
    pose(tape,p);
@@ -2075,21 +2303,18 @@ function studioView(stage,T,config,show){
  }
  function listeningView(now,ratio,playing,dtReel){
    let aim=[.114+.071*clamp01((1.49-ratio)*3),.142,.01],zoom=0;
+   keys3D[4].position.z=.021;
    if(loading>=0){
      const elapsed=Math.max(0,now-startTime),swap=loaded>=0;
      const takingOut=swap&&elapsed<returnMS;
+     if(elapsed<185)keys3D[4].position.z=.021-.014*Math.sin(pi*elapsed/185);
      const u=clamp01((elapsed-(swap?returnMS:0))/insertMS);
      if(takingOut){
-       loadPose(loaded,1-elapsed/returnMS)
+       loadPose(loaded,1-elapsed/returnMS,true)
      }else{
        if(swap)pose(tapes[loaded].cassette,dock(loaded));
-       loadPose(loading,u);
+       loadPose(loading,u,swap);
        zoom=smooth((u-.26)/.19)*(1-smooth((u-.636)/.15))
-     }
-     const marks=swap?[92,330,returnMS+188,returnMS+3296,returnMS+3680]:[188,3296,3680];
-     while(cue<marks.length&&elapsed>=marks[cue]){
-       if(elapsed-marks[cue]<180)onSound?.(cue===marks.length-1);
-       cue++
      }
      if(u>=1){
        loaded=loading;loading=-1;palm.visible=false;
@@ -2146,6 +2371,7 @@ function studioView(stage,T,config,show){
  for(const [event,fn] of Object.entries(handlers))canvas.addEventListener(event,fn);
  stage.append(canvas);renderer.autoClear=true;
  return {
+   birdMix:side=>windowMix(cam.position.x,cam.position.z,yaw,side),
    release:cancel,pet,listen,postNotes,illuminate,retreat(){focused=false;cancel()},move(key,active){if(focused)return;if(active)keys.add(key);else keys.delete(key)},
    render(now,playing=false){
      const dt=Math.min(.07,(now-last)/1000);last=now;
