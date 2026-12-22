@@ -176,7 +176,7 @@ function createShare(ui,medal,preview){
  const x=button(header,__ui("album.line_005"),()=>overlay.close());
  const art=make('img','ang-image',overlay);art.alt=__ui("album.line_006");
  const bar=make('div','ang-sharebar',overlay);
- const opt=make('label','',bar);const check=make('input','',opt);check.type='checkbox';opt.append(__t("album.line_007"));
+ const opt=make('label','',bar);const check=make('input','',opt);check.type='checkbox';const optText=text(opt,'span',__t("album.line_007"));__change(()=>{optText.textContent=__t("album.line_007")});
  const download=text(bar,'a',__ui("album.line_008"));download.download='Delulu-Achievements.png';
  const share=button(bar,__ui("album.line_009"),async()=>{
    if(!file)return;
@@ -1079,8 +1079,8 @@ function createStudio(ui,config,engine){
  const stage=make('div','ang-stage',room);
  const ledge=make('header','ang-ledge',room);
  const roomName=text(ledge,'span',__ui("studio.line_001"));
- const paused=text(roomName,'small',__t("studio.line_002"));paused.className='ang-clock-paused';paused.hidden=true;
- const exit=button(ledge,__t("studio.line_003"),()=>done());
+ const paused=text(roomName,'small',__t("studio.line_002"));paused.className='ang-clock-paused';paused.hidden=true;__change(()=>{paused.textContent=__t("studio.line_002")});
+ const exit=button(ledge,__t("studio.line_003"),()=>done());__change(()=>{exit.textContent=__t("studio.line_003")});
  const actions=make('div','ang-actions',room);
  const desk=button(actions,__ui("studio.line_004"),()=>show('pc'));
  const deck=button(actions,__ui("studio.line_005"),()=>show('tape'));
@@ -1097,7 +1097,7 @@ function createStudio(ui,config,engine){
  const back=button(bar,__ui("studio.line_009"),hide);
  const pc=make('div','ang-screen',card);
  const zoom=button(bar,__t("studio.line_010"),zoomScreen);zoom.className='ang-zoom';zoom.hidden=true;bar.insertBefore(zoom,back);
- let fullSize=false;
+ let fullSize=false;__change(()=>{zoom.textContent=fullSize?__t("studio.line_011"):__t("studio.line_010")});
  function zoomScreen(event){
    // Measure the tapped point before switching from fitted to native size.
    const art=event?.currentTarget;
@@ -2765,7 +2765,7 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
  album.share.bind(game.book);
  const checkGate=rules.gateWatcher(tapes,()=>album.unlock(latch));
  tapes.onCollected=checkGate;
- const door=button($('#game'),__t("gate.line_003"),enter);door.className='ang-door';door.hidden=true;
+ const door=button($('#game'),__t("gate.line_003"),enter);door.className='ang-door';door.hidden=true;__change(()=>{door.textContent=__t("gate.line_003")});
  const gameCanvas=player.canvas;
  const aim=ray();
  let enabled=false,inside=false;

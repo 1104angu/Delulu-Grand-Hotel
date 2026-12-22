@@ -392,7 +392,7 @@ function hotelFixture(tapes){
  const game={book:{recorded:new Set()},watch:{},fall:{},dream:{},anguPause(){paused++},anguResume(){paused--}};
  const album={rules:r,share:{bind(){}},$:()=>({}),button(el,label,click){enter=click;return{}},unlock(fn){fn()}};
  const doc={hidden:false,hasFocus:()=>true};
- const connect=new Function('__t','document','window','return '+angu.connectHotel.toString())(__t,doc,{addEventListener(){}});
+ const connect=new Function('__t','__change','document','window','return '+angu.connectHotel.toString())(__t,()=>{},doc,{addEventListener(){}});
  const hotel=connect({album,game,tapes,world:{level:3,roomAt:()=>area},player:{locked:true,position:{x:0,z:27},canvas:{addEventListener(){}}},
    ray:()=>({}),photos:()=>0,video:()=>null,latch:()=>chimes++,mute(){},projector(){},clock(){},
    room:{open(exit,ready){leave=exit;arrived=ready;arrivals++},close(){}}});
@@ -523,7 +523,7 @@ function timedRoom(){
    ';return ()=>{__anguHotel=getHotel();return q5()}');
  const clock=makeClock(__t,game,player,doc,{now:()=>now},hud,()=>hotel);
  clock(); // The first frame runs before room setup.
- const connect=new Function('__t','document','window','return '+angu.connectHotel.toString())(__t,doc,{addEventListener(){}});
+ const connect=new Function('__t','__change','document','window','return '+angu.connectHotel.toString())(__t,()=>{},doc,{addEventListener(){}});
  hotel=connect({album,game,tapes,world:{level:3,roomAt:()=>area},player,
    ray:()=>({}),photos:()=>0,video:()=>null,latch(){},mute(){},projector(){},clock,
    room:{open(exit,ready,paused){leave=exit;arrive=ready;status=paused},
