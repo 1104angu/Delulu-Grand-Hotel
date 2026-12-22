@@ -989,6 +989,7 @@
   "line_007": "Low",
   "speed": "Look speed",
   "line_009": "Tilt slightly when stung",
+  "head_bob": "Camera sway while walking",
   "line_010": "Current: {quality}",
   "line_011": "Auto ({quality})"
  },
