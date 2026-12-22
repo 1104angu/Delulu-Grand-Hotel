@@ -6,10 +6,12 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const angle=x=>Math.atan2(sin(x),cos(x));
 const period=9.1;
-const rail={x:.12,y:2.669,z:-.79};
+// The stock light panel starts 0.735 m behind the doors. Place the
+// knuckles one claw radius below its lower face on both floors.
+const lightEdge={x:.12,y:2.745-.0125,z:-.743};
 const footY=.136,footZ=.055;
 // Guide points in cabin coordinates, followed by their tangents in m/s.
-// The steering pass stays aloft. A separate pose places the feet on the rail.
+// The steering pass stays aloft. A separate pose places the claws on the lamp edge.
 const route=[
  [0,   -.18,2.23,-1.33, -.93,-.17,-.58],
  [ .63,-.58,2.16,-1.84, .03, .00,-.82],
@@ -50,7 +52,7 @@ export function veraFlight(){
    const slow=ease((.89-speed)/.7);
    const approach=ease((t-4.52)/.71)*(1-ease((t-8.16)/.78));
    const heading=Math.atan2(vx,vz);
-   // Align with the rail before the flip. Avoid steering jitter at zero speed.
+   // Align with the lamp edge before the flip. Avoid steering jitter at zero speed.
    const face=t>8.12&&t<8.96?-2.13*(1-approach):heading*(1-approach);
    const error=angle(face-yaw);
    turn=clamp(turn+clamp(72*error-14*turn,-29,29)*dt,-5.1,5.1);
@@ -70,7 +72,7 @@ export function veraFlight(){
    accumulator+=clamp(seconds,0,.12);
    while(accumulator+1e-10>=step){advance(step);accumulator-=step}
    const blink=1-ease((Math.abs((age+1.68)%3.17-1.59)-.019)/.062);
-   // Fold the wrists first, roll feet-up, then catch the bar. On release
+   // Fold the wrists first, roll feet-up, then grip the lamp edge. On release
    // the body drops under gravity before the wings extend into the next beat.
    const folded=ease((t-4.96)/.39)*(1-ease((t-8.39)/.39));
    const flip=ease((t-5.12)/.52)*(1-ease((t-8.19)/.51));
@@ -83,7 +85,7 @@ export function veraFlight(){
    const feetZ=footY*sin(swing)-footZ*cos(swing);
    const lift=.012*sin(beat-1.17)*(1-state.glide);
    return Object.assign(state,{
-     x:mix(x,rail.x,grip),y:mix(y+lift,rail.y-feetY,grip),z:mix(z,rail.z-feetZ,grip),
+     x:mix(x,lightEdge.x,grip),y:mix(y+lift,lightEdge.y-feetY,grip),z:mix(z,lightEdge.z-feetZ,grip),
      yaw:yaw*(1-grip),roll:mix(roll,pi,flip),pitch:mix(pitch,swing,flip),
      beat,age,look,flare,tuck,blink,turn,folded,flip,grip})
  }
@@ -333,27 +335,10 @@ function wings(T,body){
  const flight=sculpt(T,body,'Vera • articulated wings',tools=>flex(rest,tools),true);
  return state=>flight.userData.pose(tools=>flex(state,tools))
 }
-// A brass handle beneath the front trim of the existing ceiling light.
-function makeRail(T,root){
- const stand=new T.Group();root.add(stand);
- stand.position.set(rail.x,rail.y,rail.z);stand.scale.setScalar(.01);
- sculpt(T,stand,'Vera • ceiling rail',({tube,ell})=>{
-   const brass=0xe8b469,bronze=0x86552c;
-   tube(3,12,u=>[36*u-18,0,0],()=>.69,brass);
-   for(const s of [-1,1]){
-     tube(6,10,u=>[s*16.7,7.6*u,0],()=>.74,bronze);
-     ell(s*16.7,7.28,0,2.04,.51,2.04,brass);
-     ell(s*16.7,0,0,1.3,1.3,1.3,bronze);
-     ell(s*18.2,0,0,.82,.95,.95,brass)
-   }
- })
-}
-
 export function createVera(engine,root){
  const T={...engine,paint:new engine.Material({vertexColors:true,side:2,toneMapped:false})};
  const bat=new T.Group();root.add(bat);bat.name='Vera';
  const body=new T.Group();bat.add(body);body.scale.setScalar(.01);
- makeRail(T,root);
  root.rotation.y=pi/2;
  const {eyes,neck,pony,feet}=character(T,body),flap=wings(T,body),advance=veraFlight();
  const ray=new engine.Ray(),hits=[],center={x:0,y:0};
@@ -391,8 +376,8 @@ export function createVera(engine,root){
    ray.near=camera.near;
    ray.setFromCamera(center,camera);
    hits.length=0;
-   const first=ray.intersectObject(root,true,hits)[0];
-   if(!first||first.object.name==='Vera • ceiling rail')return false;
+   const first=ray.intersectObject(bat,true,hits)[0];
+   if(!first)return false;
    const point=first.point;
    if(!canSeeVera(eye,{x:10-point.z,z:point.x+24},door))return false;
    return point

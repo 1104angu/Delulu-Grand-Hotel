@@ -16,7 +16,7 @@ check('high flight, 2.4 seconds upside down and a new circuit at 24, 30, 60 and 
    let f=veraFlight(),p,dwell=0,best=0,glide=0,roll=0;
    for(let i=0;i<fps*10;i++){
      p=f(1/fps);
-     assert.ok(p.y>2.09&&p.y<2.56&&p.z<-.69&&Math.abs(p.turn)<5.2);
+     assert.ok(p.y>2.09&&p.y<2.61&&p.z<-.66&&Math.abs(p.turn)<5.2);
      dwell=p.grip===1&&p.folded===1&&p.roll===Math.PI?dwell+1/fps:0;
      best=Math.max(dwell,best);glide=Math.max(glide,p.glide);roll=Math.max(roll,Math.abs(p.roll))
    }
@@ -36,9 +36,9 @@ check('door, doorjamb and passenger line of sight',()=>{
 const Register=new Function('Ep',section('var Op=new Set(Ep.map',',Pp=[')+';return Np')([{id:'preserve'}]);
 check('new sighting and old preserves use the same save key and 0.68 s focus',()=>{
  const rec=section('ip(`preserve`',',ip(`wall`');
- assert.match(rec,/東側電梯.*飛不出電梯的蝙蝠.*`vera`.*level:0/);
+ assert.match(rec,/東側電梯.*手寫的舊日期.*`vera`.*level:0/);
  assert.match(built,/preserve:\{title:`薇拉`,cover:`preserve-/);
- assert.doesNotMatch(built,/手寫的舊日期|Apricot|過期了。|`jar`/);
+ assert.doesNotMatch(built,/Apricot|過期了。|`jar`/);
  assert.ok(built.includes('n(ye,l,c,k,E&&!document.hidden);if(r)ce(e,r,0)'));
 
  let saved;
@@ -79,12 +79,12 @@ check('manual aim, near miss inside the old cone, then 0.68 seconds on the actua
  const {root,tick,camera,world}=spawn();
  const book=new Register();
  for(let i=0;i<360;i++)tick(i/60,world,camera,'liftlobby1');
- const yaw=Math.PI/2-.079,hit=()=>tick(6,world,camera,'liftlobby1');
- camera.rotation.set(.55,yaw,0,'YXZ');
+ const yaw=Math.PI/2-.084,hit=()=>tick(6,world,camera,'liftlobby1');
+ camera.rotation.set(.59,yaw,0,'YXZ');
  assert.ok(hit());
- camera.rotation.x=.68;
+ camera.rotation.x=.72;
  assert.ok(!hit());
- camera.rotation.x=.55;
+ camera.rotation.x=.59;
  assert.ok(!tick(6,world,camera,'liftlobby1',false));
  const before=camera.quaternion.clone();
  for(let i=360;i<401;i++){
@@ -96,21 +96,29 @@ check('manual aim, near miss inside the old cone, then 0.68 seconds on the actua
  assert.equal(book.recorded.size,1);
  assert.ok(root.visible)
 });
-check('only Vera counts, with both claws fixed to the rail during the swing',()=>{
+check('only the bat is added and both claws touch the original light as she swings',()=>{
  const {root,tick,camera,world,v}=spawn();
  const feet=root.getObjectByName('Vera • feet'),bat=root.getObjectByName('Vera');
- const claw=v.clone(),rail=v.clone();
+ assert.deepEqual(root.children.map(o=>o.name),['Vera']);
+ const claws=root.getObjectByName('Vera • claws'),claw=v.clone(),grip=v.clone();
  for(let i=0;i<=240;i++){
    const time=i/30;
    tick(time,world,camera,'liftlobby1');
    if(i<172)continue;
    for(const side of [-1,1]){
      claw.set(side*4.56,0,0).applyMatrix4(feet.matrixWorld);
-     rail.set(.12-side*.0456,2.669,-.79).applyMatrix4(root.matrixWorld);
-     assert.ok(claw.distanceTo(rail)<.0001)
+     grip.set(.12-side*.0456,2.745-.0125,-.743).applyMatrix4(root.matrixWorld);
+     assert.ok(claw.distanceTo(grip)<.0001)
    }
+   const contact=[-Infinity,-Infinity],vertices=claws.geometry.attributes.position;
+   for(let n=0;n<vertices.count;n++){
+     const foot=vertices.getX(n)>0?0:1;
+     v.fromBufferAttribute(vertices,n).applyMatrix4(claws.matrixWorld);
+     if(v.x<=-24.735&&v.x>=-26.205&&Math.abs(v.z-10)<=.82)contact[foot]=Math.max(contact[foot],v.y)
+   }
+   for(const height of contact)assert.ok(Math.abs(height-2.745)<.001,'claw height '+height);
    assert.equal(bat.rotation.z,Math.PI);
-   camera.lookAt(v.set(-24.79,2.669,9.73));
+   camera.lookAt(v.set(-24.743,2.745,9.66));
    assert.ok(!tick(time,world,camera,'liftlobby1'));
    camera.lookAt(v.set(-25.1,2.745,10.5));
    assert.ok(!tick(time,world,camera,'liftlobby1'))
@@ -157,7 +165,7 @@ check('every posed vertex stays in the 2.66 by 2.90 m car across an entire circu
      const a=m.geometry.attributes.position;
      for(let j=0;j<a.count;j++){
        v.fromBufferAttribute(a,j).applyMatrix4(m.matrixWorld);
-       if(!(v.x< -24&&v.x> -26.9&&Math.abs(v.z-10)<1.33&&v.y>1.6&&v.y<2.745))
+       if(!(v.x< -24&&v.x> -26.9&&Math.abs(v.z-10)<1.33&&v.y>1.6&&v.y<(m.name==='Vera • claws'?2.746:2.745)))
           assert.fail(m.name+' frame '+i+' '+JSON.stringify(v))
      }
    })
