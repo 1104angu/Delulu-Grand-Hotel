@@ -138,3 +138,19 @@ console.log('ok blocked movement, landing velocity, capped dip and disabled moti
   bindHeadBob(p,box);assert.equal(box.checked,false);
 }
 console.log('ok reduced motion and saved overrides');
+
+{
+  const travel=(filming,shift)=>{
+    const p=player();p.filming=filming;
+    if(shift)p.keys.add('ShiftLeft');
+    p.keys.add('KeyW');
+    const {x,z}=p.position;
+    for(let i=0;i<30;i++)p.update(1/60);
+    return Math.hypot(p.position.x-x,p.position.z-z)/.5;
+  };
+  near(travel(false,false),2.15,1e-3);
+  near(travel(false,true),3.3,1e-3);
+  near(travel(true,false),1.4,1e-3);
+  near(travel(true,true),1.4,1e-3);
+}
+console.log('ok raised V8 slows walking and blocks the brisk pace');

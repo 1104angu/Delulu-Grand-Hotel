@@ -1,6 +1,8 @@
 // The renderer supplies its own Three.js vector classes to avoid a second engine.
 const WALK_SPEED = 2.15;
 const BRISK_SPEED = 3.3;
+// With the V8 raised: slower than staff closing in (1.45), and no brisk walk.
+const FILMING_SPEED = 1.4;
 const EYE_HEIGHT = 1.62;
 const GRAVITY = 10.8;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -127,14 +129,15 @@ export class PlayerController {
     const right = this.stick.x + Number(this.keys.has('KeyD')) - Number(this.keys.has('KeyA'));
     const wasGrounded = this.grounded;
     const {x, z} = this.position;
-    const brisk = this.brisk || this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
+    const filming = Boolean(this.filming);
+    const brisk = !filming && (this.brisk || this.keys.has('ShiftLeft') || this.keys.has('ShiftRight'));
     if (!this.world.ride && !this.seat && (forward || right)) {
       this.forward.set(0, 0, -1).applyAxisAngle(this.up, this.yaw);
       this.right.set(1, 0, 0).applyAxisAngle(this.up, this.yaw);
       this.move.copy(this.forward).multiplyScalar(forward).addScaledVector(this.right, right);
       if (this.touch) this.move.clampLength(0, 1);
       else this.move.normalize();
-      const distance = (brisk ? BRISK_SPEED : WALK_SPEED) * dt;
+      const distance = (filming ? FILMING_SPEED : brisk ? BRISK_SPEED : WALK_SPEED) * dt;
       this.moveAndCollide(this.move.x * distance, this.move.z * distance);
     }
     if (this.seat) this.position.lerp(this.seat.target, 1 - Math.exp(-dt * 12));
