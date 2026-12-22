@@ -10,17 +10,18 @@ function section(start,end){
 }
 function check(name,test){test();console.log('ok',name)}
 const lobby={x:0,y:1.62,z:1.45};
-check('stable flight and readable hover at 24, 30, 60 and 120 Hz',()=>{
+check('high flight, 2.4 seconds upside down and a new circuit at 24, 30, 60 and 120 Hz',()=>{
  let expected;
  for(const fps of [24,30,60,120]){
    let f=veraFlight(),p,dwell=0,best=0,glide=0,roll=0;
-   for(let i=0;i<fps*8;i++){
-     p=f(1/fps,Math.min(1,i/fps/.64),lobby);
-     const d=Math.hypot(p.x,p.y-lobby.y,p.z-lobby.z);
-     dwell=(lobby.z-p.z)/d>.975&&p.z>-.9?dwell+1/fps:0;
+   for(let i=0;i<fps*10;i++){
+     p=f(1/fps);
+     assert.ok(p.y>2.09&&p.y<2.56&&p.z<-.69&&Math.abs(p.turn)<5.2);
+     dwell=p.grip===1&&p.folded===1&&p.roll===Math.PI?dwell+1/fps:0;
      best=Math.max(dwell,best);glide=Math.max(glide,p.glide);roll=Math.max(roll,Math.abs(p.roll))
    }
-   assert.ok(best>.68&&glide>.5&&roll>.23);
+   assert.ok(best>2.32&&best<2.5&&glide>.5&&roll===Math.PI);
+   assert.ok(!p.grip&&!p.folded&&p.y<2.4);
    expected??={...p};for(const k of Object.keys(p))assert.ok(Math.abs(p[k]-expected[k])<.001,k)
  }
 });
@@ -32,22 +33,14 @@ check('door, doorjamb and passenger line of sight',()=>{
  assert.ok(canSeeVera(lobby,bat,.5));
  assert.ok(canSeeVera({...lobby,z:-1.3},bat,0))
 });
-check('walk and sprint past her at different phases, without a head-on intersection',()=>{
- for(const speed of [2.15,3.3])for(const x of [-.45,0,.45])for(let start=0;start<6.8;start+=.28){
-   const f=veraFlight();
-   for(let i=0;i/30<start+5.3/speed;i++){
-     const eye={x,y:1.62,z:2.95-speed*Math.max(0,i/30-start)},p=f(1/30,1,eye);
-     assert.ok(Math.hypot(eye.z-p.z,x-p.x,eye.y-p.y)>.42)
-   }
- }
-});
+const Register=new Function('Ep',section('var Op=new Set(Ep.map',',Pp=[')+';return Np')([{id:'preserve'}]);
 check('new sighting and old preserves use the same save key and 0.68 s focus',()=>{
  const rec=section('ip(`preserve`',',ip(`wall`');
  assert.match(rec,/東側電梯.*飛不出電梯的蝙蝠.*`vera`.*level:0/);
  assert.match(built,/preserve:\{title:`薇拉`,cover:`preserve-/);
  assert.doesNotMatch(built,/手寫的舊日期|Apricot|過期了。|`jar`/);
- assert.ok(built.includes('if(n(ye,l,c,k)&&E)ce(e,t.position,e.cone)'));
- const Register=new Function('Ep',section('var Op=new Set(Ep.map',',Pp=[')+';return Np')([{id:'preserve'}]);
+ assert.ok(built.includes('n(ye,l,c,k,E&&!document.hidden);if(r)ce(e,r,0)'));
+
  let saved;
  const storage={getItem(){return saved},setItem(_,value){saved=value}};
  const book=new Register(storage);
@@ -59,37 +52,112 @@ check('new sighting and old preserves use the same save key and 0.68 s focus',()
  assert.equal(restored.recorded.size,1);
  assert.equal(restored.focus('preserve',1),false)
 });
-// Exercise the same constructor, aliases and geometry used by hx in the shipped game.
+// Run actual game geometry and centre-screen rays, without a renderer.
 const engine=section('var e=`attached`','t.unpackColorSpace=Rt._getUnpackColorSpace()}};')+'t.unpackColorSpace=Rt._getUnpackColorSpace()}};';
 const hook=section('function hx(e,t){','if(K8[t.kind])')+'}';
-const spawn=new Function('__createVera',engine+hook+';let root=new On;return {root,tick:hx(root,{kind:"vera"}),v:new K}')(createVera);
-check('both floors, closed lobby, cabin in transit and offstage culling',()=>{
- const {root,tick,v}=spawn,world={level:1,carOpen:0,floorAt:()=>world.level===3?4:-3.2};
- const camera={position:v.set(-22.55,-1.58,10)};
+const build=new Function('__createVera',engine+hook+';return ()=>{let root=new On;return {root,tick:hx(root,{kind:"vera"}),v:new K,camera:new ws(74,16/9,.065,140)}}')(createVera);
+function spawn(){
+ const s=build();
+ s.world={level:1,carOpen:1,floorAt:()=>s.world.level===3?7.2:0};
+ s.camera.position.set(-23.33,1.62,10);
+ s.camera.rotation.set(0,Math.PI/2,0,'YXZ');
+ return s
+}
+check('no camera movement or automatic stamp when standing in the doorway',()=>{
+ const {root,tick,camera,world}=spawn();
+ const original=camera.quaternion.clone(),position=camera.position.clone();
+ let longest=0,streak=0;
+ for(let i=0;i<=540;i++){
+   const hit=tick(i/30,world,camera,'liftlobby1');
+   assert.ok(root.visible);
+   assert.ok(camera.position.equals(position)&&camera.quaternion.equals(original));
+   streak=hit?streak+1:0;longest=Math.max(streak,longest)
+ }
+ assert.ok(longest/30<.68)
+});
+check('manual aim, near miss inside the old cone, then 0.68 seconds on the actual model',()=>{
+ const {root,tick,camera,world}=spawn();
+ const book=new Register();
+ for(let i=0;i<360;i++)tick(i/60,world,camera,'liftlobby1');
+ const yaw=Math.PI/2-.079,hit=()=>tick(6,world,camera,'liftlobby1');
+ camera.rotation.set(.55,yaw,0,'YXZ');
+ assert.ok(hit());
+ camera.rotation.x=.68;
+ assert.ok(!hit());
+ camera.rotation.x=.55;
+ assert.ok(!tick(6,world,camera,'liftlobby1',false));
+ const before=camera.quaternion.clone();
+ for(let i=360;i<401;i++){
+   const point=tick(i/60,world,camera,'liftlobby1');
+   assert.ok(point,'held reticle missed on frame '+i);
+   assert.ok(camera.quaternion.equals(before));
+   assert.equal(book.focus('preserve',1/60),i===400)
+ }
+ assert.equal(book.recorded.size,1);
+ assert.ok(root.visible)
+});
+check('only Vera counts, with both claws fixed to the rail during the swing',()=>{
+ const {root,tick,camera,world,v}=spawn();
+ const feet=root.getObjectByName('Vera • feet'),bat=root.getObjectByName('Vera');
+ const claw=v.clone(),rail=v.clone();
+ for(let i=0;i<=240;i++){
+   const time=i/30;
+   tick(time,world,camera,'liftlobby1');
+   if(i<172)continue;
+   for(const side of [-1,1]){
+     claw.set(side*4.56,0,0).applyMatrix4(feet.matrixWorld);
+     rail.set(.12-side*.0456,2.669,-.79).applyMatrix4(root.matrixWorld);
+     assert.ok(claw.distanceTo(rail)<.0001)
+   }
+   assert.equal(bat.rotation.z,Math.PI);
+   camera.lookAt(v.set(-24.79,2.669,9.73));
+   assert.ok(!tick(time,world,camera,'liftlobby1'));
+   camera.lookAt(v.set(-25.1,2.745,10.5));
+   assert.ok(!tick(time,world,camera,'liftlobby1'))
+ }
+});
+check('the same path plays for a passenger and for an observer in the lobby',()=>{
+ const a=spawn(),b=spawn();
+ for(let i=0;i<300;i++){
+   const t=i/30;
+   b.camera.position.set(-25.4+.83*Math.sin(t*3),1.62,10+.51*Math.cos(t*2));
+   b.camera.rotation.set(.3,t,0,'YXZ');b.world.carOpen=0;
+   a.tick(t,a.world,a.camera,'liftlobby1');
+   b.tick(t,b.world,b.camera,'lift1');
+   const left=a.root.getObjectByName('Vera'),right=b.root.getObjectByName('Vera');
+   assert.ok(left.position.equals(right.position)&&left.quaternion.equals(right.quaternion))
+ }
+});
+check('same ray on 1F and 3F, closed gates, walking away, and offstage culling',()=>{
+ const {root,tick,camera,world}=spawn();
+ world.carOpen=0;
  assert.ok(!tick(0,world,camera,'liftlobby1')&&!root.visible);
- world.carOpen=1;assert.ok(tick(.02,world,camera,'liftlobby1')&&root.visible);
+ world.carOpen=1;tick(0,world,camera,'liftlobby1');
+ const target=root.getObjectByName('Vera').getWorldPosition(root.position.clone());
+ camera.lookAt(target);
+ assert.ok(tick(0,world,camera,'liftlobby1'));
  const y=root.position.y;
  world.level=3;camera.position.y+=7.2;
- assert.ok(tick(.02,world,camera,'liftlobby3'));
+ assert.ok(tick(0,world,camera,'liftlobby3'));
  assert.ok(Math.abs(root.position.y-y-7.2)<1e-8);
- world.carOpen=0;camera.position.x=-25.23;
+ world.carOpen=0;camera.position.x=-25.23;target.y+=7.2;camera.lookAt(target);
  assert.ok(tick(.04,world,camera,'lift3')&&root.visible);
  assert.ok(!tick(.06,world,camera,'lounge')&&!root.visible);
  world.level=2;assert.ok(!tick(.08,world,camera,'liftlobby2')&&!root.visible)
 });
-check('every posed vertex stays in the 2.66 by 2.90 m car through the turn and dodge',()=>{
- const {root,tick,v}=spawn,world={level:1,carOpen:1,floorAt:()=>0};
- const camera={position:v.clone()};
+
+check('every posed vertex stays in the 2.66 by 2.90 m car across an entire circuit',()=>{
+ const {root,tick,v,camera,world}=spawn();
  for(let i=0;i<360;i++){
    const z=i<208?.55:Math.max(-2.12,.55-(i-208)*.11);
    camera.position.set(-24+z,1.62,10);tick(1+i/30,world,camera,z>0?'liftlobby1':'lift1');
    root.updateMatrixWorld(true);assert.ok(root.visible);
-   root.traverse(m=>{
+   root.getObjectByName('Vera').traverse(m=>{
      if(!m.isMesh)return;
      const a=m.geometry.attributes.position;
      for(let j=0;j<a.count;j++){
        v.fromBufferAttribute(a,j).applyMatrix4(m.matrixWorld);
-       if(!(v.x< -24&&v.x> -26.9&&Math.abs(v.z-10)<1.33&&v.y>0&&v.y<2.75))
+       if(!(v.x< -24&&v.x> -26.9&&Math.abs(v.z-10)<1.33&&v.y>1.6&&v.y<2.745))
           assert.fail(m.name+' frame '+i+' '+JSON.stringify(v))
      }
    })

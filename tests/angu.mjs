@@ -501,3 +501,58 @@ test('every subtitle fits the new tape masters, including the shorter fourth tap
  }
 });
 
+
+// Use the real HUD clock, register and room hooks with one monotonic clock.
+function timedRoom(){
+ let now=0,enter,leave,arrive,status,hotel,canResume=true;
+ const storage=mkStore(),book=new Register(storage,()=>now);
+ const player={locked:true,position:{x:0,z:27},canvas:{addEventListener(){}}};
+ const doc={hidden:false,hasFocus:()=>true},hud={previousElementSibling:{}};
+ const game={book,watch:{},fall:{},dream:{},anguPause(){book.ticking(false);player.locked=false},
+   anguResume(){player.locked=canResume}};
+ const area={id:'screening'},r=rules(mkStore(),()=>{});
+ const album={rules:r,share:{bind(){}},$:()=>({}),button(el,label,click){enter=click;return{}},unlock(){}};
+ const entry={storage:mkStore(),taken:false,take(){return this.taken=true}};
+ const tapes=new Collection(entry);tapes.wake();for(const id of tapeIds)tapes.take(id);
+ const start=bundle.indexOf('function q5(){'),end=bundle.indexOf('document.addEventListener(`visibilitychange`,q5)',start);
+ const ap=bundle.slice(bundle.indexOf('function Ap(e){let t=Math.max(0,Math.floor(e/10))'),bundle.indexOf('var jp=e=>Number.isSafeInteger'));
+ assert(start>0&&end>start&&ap.startsWith('function Ap'));
+ const makeClock=new Function('C5','x5','document','performance','H5','getHotel',
+   'let G5=-100,K5=null,U5=false,a5=false,__anguHotel;'+ap+bundle.slice(start,end)+
+   ';return ()=>{__anguHotel=getHotel();return q5()}');
+ const clock=makeClock(game,player,doc,{now:()=>now},hud,()=>hotel);
+ clock(); // The first frame runs before room setup.
+ const connect=new Function('document','window','return '+angu.connectHotel.toString())(doc,{addEventListener(){}});
+ hotel=connect({album,game,tapes,world:{level:3,roomAt:()=>area},player,
+   ray:()=>({}),photos:()=>0,video:()=>null,latch(){},mute(){},projector(){},clock,
+   room:{open(exit,ready,paused){leave=exit;arrive=ready;status=paused},
+     close(){assert(hotel.inside);now+=410;clock()}}});
+ return {book,player,doc,clock,hud,hotel,enter,leave:()=>leave(),arrive:()=>arrive(),paused:()=>status,
+   advance(ms){now+=ms;clock()},resume(on){canResume=on},saved:()=>JSON.parse(storage.state)}
+}
+test('entry, ten minutes in the room, refocus and exit add zero to HUD, save and best time',()=>{
+ const h=timedRoom();
+ h.advance(12340);assert.equal(h.hud.textContent,'00:00:12.34');
+ assert.match(h.hotel.gate(),/暫停計時/);h.enter();assert(h.paused());
+ h.advance(2440);h.arrive();
+ h.player.locked=true;h.doc.hidden=true;h.advance(60000);
+ h.doc.hidden=false;h.advance(540000);h.book.save();
+ assert.equal(h.book.since,null);assert.equal(h.saved().ms,12340);
+ assert.equal(h.hud.textContent,'00:00:12.34');
+ h.leave();h.advance(5660);
+ assert.equal(h.hud.textContent,'00:00:18.00');
+ for(let i=0;i<30;i++)h.book.note(i);
+ assert.equal(h.book.best,18000);assert.equal(h.saved().best,18000);
+ assert.equal(h.saved().ms,18000);assert.equal(h.book.bestProof.split('|').length,31);
+ h.enter();assert.equal(h.paused(),false);h.advance(54000);h.leave();h.advance(900);
+ assert.equal(h.book.duration,18000);assert.equal(h.book.best,18000)
+});
+test('cancelling entry and repeat visits wait for control before resuming the same run',()=>{
+ const h=timedRoom();
+ h.advance(5000);h.enter();h.advance(320);h.resume(false);h.leave();
+ h.advance(30000);assert.equal(h.book.duration,5000);
+ h.player.locked=true;h.clock();h.advance(2000);
+ h.resume(true);h.enter();h.arrive();h.advance(90000);h.leave();h.advance(1500);
+ assert.equal(h.book.duration,8500);assert.equal(h.book.recorded.size,0)
+});
+
