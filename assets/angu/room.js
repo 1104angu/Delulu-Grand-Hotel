@@ -1,3 +1,5 @@
+import {ui as __ui} from "../locales/i18n.js";
+import {t as __t, html as __html, escapeText as __esc, localized as __loc, onLanguage as __change, language as __lang} from "../locales/i18n.js";
 // Delulu Grand Hotel | Angu's room. Paths are relative to the hotel index.html.
 // Web copies of the five recordings. The cue sheet below uses the same IDs.
 export const tracks={
@@ -12,18 +14,18 @@ export const styles="\n#folio:not(.quick-map) #guest-map nav{display:grid;grid-t
 function hotelRules(storage,announce,localKey='delulu.angu.achievements.1'){
   const tapes=['laundry','brick','sea','night','roof'];
   const cards=[
-    ['tv','銅','電視兒童','看著交誼廳的電視，連續看完一輪節目。'],
-    ['parade','銀','母雞帶小雞','讓四名不同員工追著你。換樓後 12 秒內接上追逐也算。'],
-    ['sideB','銀','翻到 B 面','找齊羅赫留下的五卷卡帶。'],
-    ['hotel','金','一處都沒放過','記錄全館 32 處異相。'],
-    ['pit','銅','我先下去了','在 216 號房失足墜落。'],
-    ['nap','銅','再睡五分鐘','在 207 號房的床上睡一覺。'],
-    ['safe','金','哈瓦那的金印','解開辦公室的謎，打開保險櫃取得金印。'],
-    ['film','銀','最佳攝影','用 V8 拍滿六張留影。'],
-    ['dream','銀','兩場水煙夢','在交誼廳和辦公室各完成一次水煙夢境。'],
-    ['clean','金','毫髮無螫','沒有被螫過就取得第 30 枚印章。'],
-    ['cat','銅','艾倫波的認可','摸摸安谷房間裡的黑貓。'],
-    ['room','金','散場以後','走進螢幕後，找到安谷的房間。']
+    __loc(['tv',null,null,null],{"1":"achievement.bronze","2":"achievement.tv_name","3":"achievement.tv_condition"}),
+    __loc(['parade',null,null,null],{"1":"achievement.silver","2":"achievement.parade_name","3":"achievement.parade_condition"}),
+    __loc(['sideB',null,null,null],{"1":"achievement.silver","2":"achievement.sideB_name","3":"achievement.sideB_condition"}),
+    __loc(['hotel',null,null,null],{"1":"achievement.gold","2":"achievement.hotel_name","3":"achievement.hotel_condition"}),
+    __loc(['pit',null,null,null],{"1":"achievement.bronze","2":"achievement.pit_name","3":"achievement.pit_condition"}),
+    __loc(['nap',null,null,null],{"1":"achievement.bronze","2":"achievement.nap_name","3":"achievement.nap_condition"}),
+    __loc(['safe',null,null,null],{"1":"achievement.gold","2":"achievement.safe_name","3":"achievement.safe_condition"}),
+    __loc(['film',null,null,null],{"1":"achievement.silver","2":"achievement.film_name","3":"achievement.film_condition"}),
+    __loc(['dream',null,null,null],{"1":"achievement.silver","2":"achievement.dream_name","3":"achievement.dream_condition"}),
+    __loc(['clean',null,null,null],{"1":"achievement.gold","2":"achievement.clean_name","3":"achievement.clean_condition"}),
+    __loc(['cat',null,null,null],{"1":"achievement.bronze","2":"achievement.cat_name","3":"achievement.cat_condition"}),
+    __loc(['room',null,null,null],{"1":"achievement.gold","2":"achievement.room_name","3":"achievement.room_condition"})
   ];
   let earned=Object.create(null), saved=true;
   try{
@@ -38,13 +40,20 @@ function hotelRules(storage,announce,localKey='delulu.angu.achievements.1'){
     announce(cards.find(c=>c[0]===key));
   }
   function reset(){previous=null;elapsed=0}
-  function tv(now,video,aimed){
+  function tv(now,video,aimed,receiver=video){
     if(!aimed || !video || !Number.isFinite(video.duration) || video.duration<=0 ||
-       video.paused || video.ended || video.readyState<2 || !Number.isFinite(video.currentTime)) {
+       video.paused || video.ended || !Number.isFinite(video.currentTime)) {
       reset();return;
     }
     const time=video.currentTime, length=video.duration;
-    if(previous && previous.video===video && previous.length===length){
+    // A looping video may briefly lose its decoded frame while seeking to zero.
+    // Preserve the last sample at that boundary, but grant no time for buffering.
+    if(video.readyState<2){
+      if(!video.loop || previous?.receiver!==receiver || previous?.video!==video ||
+         previous.time<length*.8 || time>length*.2 || now-previous.now>1000)reset();
+      return;
+    }
+    if(previous && previous.video===video && previous.receiver===receiver && previous.length===length){
       const wall=(now-previous.now)/1000;
       let d=time-previous.time;
       const wrapped=d<0 && previous.time>length*.8 && time<length*.2;
@@ -57,7 +66,7 @@ function hotelRules(storage,announce,localKey='delulu.angu.achievements.1'){
         if(elapsed+1e-5>=length) win('tv');
       }
     }else elapsed=0;
-    previous={time,length,video,now};
+    previous={time,length,video,now,receiver};
   }
   let photos=0,smoke=0;
   function special(book,falling=false,pictures=0){
@@ -144,8 +153,8 @@ function restartStay(book){
 }
 function askRestart(book){
  if(!book.creditsSeen)return;
- if(!confirm('從正門重新挑戰？本輪時間和異相會歸零。成就、個人最快、累計螫傷、卡帶、照片與辦公室紀錄都會保留。請先存好本輪的圖卡。'))return;
- if(!book.restart()){alert('無法儲存新進度，已保留本輪紀錄。');return}
+ if(!confirm(__t("retry.line_001")))return;
+ if(!book.restart()){alert(__t("retry.line_002"));return}
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  location.reload()
 }
@@ -155,33 +164,33 @@ function createShare(ui,medal,preview){
  const doc=document;
  let book=null,painted='',file=null,href='',lastFocus=null,version=0;
  const target=preview?$('#checkout-demo'):$('#ending .paper .registration');
- const strip=doc.createElement('section');strip.className='ang-awards';strip.setAttribute('aria-label','房客成就');
+ const strip=doc.createElement('section');strip.className='ang-awards';strip.setAttribute('aria-label',__ui("album.line_001"));
  if(target)target.before(strip);
  const row=make('div','ang-summary',strip);
- const tally=text(row,'b','房客成就');
+ const tally=text(row,'b',__ui("album.line_001"));
  const mini=make('div','ang-badges',strip);
- const viewButton=button(row,'查看成就圖',()=>open());viewButton.className='ang-show';
- const hint=text(strip,'small','成就圖可自由分享。登記抽獎請用原本的住宿圖卡。');
+ const viewButton=button(row,__ui("album.line_002"),()=>open());viewButton.className='ang-show';
+ const hint=text(strip,'small',__ui("album.line_003"));
  const overlay=make('dialog','ang-export',doc.body);
- const header=make('div','ang-ctrl',overlay);text(header,'b','成就紀念圖');
- const x=button(header,'關閉　×',()=>overlay.close());
- const art=make('img','ang-image',overlay);art.alt='Delulu 大飯店成就紀念圖';
+ const header=make('div','ang-ctrl',overlay);text(header,'b',__ui("album.line_004"));
+ const x=button(header,__ui("album.line_005"),()=>overlay.close());
+ const art=make('img','ang-image',overlay);art.alt=__ui("album.line_006");
  const bar=make('div','ang-sharebar',overlay);
- const opt=make('label','',bar);const check=make('input','',opt);check.type='checkbox';opt.append(' 顯示住客簽名');
- const download=text(bar,'a','下載成就 PNG');download.download='Delulu-Achievements.png';
- const share=button(bar,'分享圖片',async()=>{
+ const opt=make('label','',bar);const check=make('input','',opt);check.type='checkbox';opt.append(__t("album.line_007"));
+ const download=text(bar,'a',__ui("album.line_008"));download.download='Delulu-Achievements.png';
+ const share=button(bar,__ui("album.line_009"),async()=>{
    if(!file)return;
-   try{await navigator.share({files:[file],title:'Delulu 大飯店　房客成就'})}
-   catch(e){if(e.name!=='AbortError')msg.textContent='這個瀏覽器無法分享圖片，請先下載 PNG。'}
+   try{await navigator.share({files:[file],get title(){return __t("album.line_010")}})}
+   catch(e){if(e.name!=='AbortError')msg.textContent=__t("album.line_011")}
  });share.hidden=true;
  const msg=make('div','ang-sharemsg',overlay);msg.setAttribute('role','status');
  function count(){return Object.keys(rules.earned).length}
  function refresh(){
    const stamp=JSON.stringify(rules.earned);if(painted===stamp)return;
-   painted=stamp;tally.textContent='房客成就　'+count()+' / '+rules.cards.length;mini.replaceChildren();
+   painted=stamp;tally.textContent=__t("album.line_021",{count:count(),total:rules.cards.length});mini.replaceChildren();
    for(const [id,tier,title] of rules.cards){
-     const won=!!rules.earned[id],name=!won&&['room','cat'].includes(id)?'隱藏':title;
-     const b=button(mini,'',()=>open());b.setAttribute('aria-label',name+'，'+(won?'已解鎖':'未解鎖'));
+     const won=!!rules.earned[id],name=!won&&['room','cat'].includes(id)?__t("album.line_012"):title;
+     const b=button(mini,'',()=>open());b.setAttribute('aria-label',name+'，'+(won?__t("album.line_013"):__t("album.line_014")));
      b.title=name;b.append(medal(id,tier,!won));text(b,'span',name)
    }
  }
@@ -212,10 +221,10 @@ function createShare(ui,medal,preview){
    }
    stroke(28,28,1024,1294,gold,3);stroke(40,40,1000,1270,'#bea471',1.4);
    for(const x of [40,1040])for(const y of [40,1310])diamond(x,y,10);
-   type('D E L U L U    G R A N D    H O T E L',540,113,31,gold,'center','normal','Georgia,serif');
-   type('房  客  紀  念  章',540,216,73,cream,'center');
+   type(__t("album.hotel"),540,113,31,gold,'center','normal','Georgia,serif');
+   type(__t("album.line_015"),540,216,73,cream,'center');
    rect(100,269,273,2,gold);rect(707,269,273,2,gold);diamond(387,270,5);diamond(693,270,5);
-   type('已解鎖　'+count()+' / '+rules.cards.length,540,282,34,gold,'center');
+   type(__t("album.line_020",{count:count(),total:rules.cards.length}),540,282,34,gold,'center');
    const paper=ctx.createLinearGradient(82,0,994,0);paper.addColorStop(0,'#e6cea5');paper.addColorStop(.42,'#fff1d1');paper.addColorStop(1,'#eedab5');
    rect(78,343,924,790,paper);stroke(87,352,906,772,'#996e40',2);
    rules.cards.forEach(([id,tier,name,desc],i)=>{
@@ -223,14 +232,14 @@ function createShare(ui,medal,preview){
      if(i>=2){ctx.save();ctx.setLineDash([5,7]);ctx.strokeStyle='#92714b77';ctx.beginPath();ctx.moveTo(x,y-1);ctx.lineTo(x+407,y-1);ctx.stroke();ctx.restore()}
      ctx.drawImage(medal(id,tier,!done),x,y+11,96,96);
      type(hidden?'？？？':name,x+114,y+52,33,done?ink:'#715e47','left','bold',undefined,288);
-     type(done?tier+'成就　·　已獲得':hidden?'隱藏成就':'未解鎖',x+115,y+90,23,done?'#89421f':'#80684c');
+     type(done?__t("album.line_019",{tier:tier}):hidden?__t("album.line_016"):__t("album.line_014"),x+115,y+90,23,done?'#89421f':'#80684c');
    });
-   const signature=check.checked&&book?.guest?String(book.guest):'Delulu 大飯店';
+   const signature=check.checked&&book?.guest?String(book.guest):__t("album.line_017");
    type(signature,540,1222,41,cream,'center','600',undefined,824);
    type('✦    1 9 2 8    ✦',540,1271,23,gold,'center','normal','Georgia,serif');
    c.toBlob(blob=>{
      if(version!==gen||!overlay.open)return;
-     if(!blob){msg.textContent='產生成就圖失敗，請重試。';return}
+     if(!blob){msg.textContent=__t("album.line_018");return}
      href=URL.createObjectURL(blob);art.src=href;download.href=href;
      if(typeof File==='function'&&navigator.canShare){file=new File([blob],download.download,{type:'image/png'});share.hidden=!navigator.canShare({files:[file]})}
    },'image/png')
@@ -249,11 +258,12 @@ function installAlbum(showcase,css){
  const make=(tag,cls,root)=>{const e=doc.createElement(tag);e.className=cls;root.append(e);return e};
  const text=(parent,tag,value)=>{const e=make(tag,'',parent);e.textContent=value;return e};
  const button=(parent,title,action)=>{const e=text(parent,'button',title);e.type='button';e.onclick=action;return e};
+ const medalTier={"tv":"bronze","parade":"silver","sideB":"silver","hotel":"gold","pit":"bronze","nap":"bronze","safe":"gold","film":"silver","dream":"silver","clean":"gold","cat":"bronze","room":"gold"};
  function medal(id,tier,locked){
    const c=doc.createElement('canvas');c.width=c.height=168;c.className='ang-medal';c.setAttribute('aria-hidden','true');
    const ctx=c.getContext('2d');ctx.scale(2,2);ctx.translate(42,42);
    const [lo,mid,hi,ink]=locked?['#b9a784','#e0d3b5','#f7edcf','#948265']:({
-     '金':['#996320','#ebbd5c','#fff4bc','#855016'],'銀':['#55706d','#b5c9bc','#ffffe8','#385552'],'銅':['#97512d','#d38a56','#ffdb9b','#69351e']})[tier];
+     gold:['#996320','#ebbd5c','#fff4bc','#855016'],silver:['#55706d','#b5c9bc','#ffffe8','#385552'],bronze:['#97512d','#d38a56','#ffdb9b','#69351e']})[medalTier[id]];
    const grad=ctx.createLinearGradient(-20,-33,20,33);[lo,hi,mid,hi,mid,lo].forEach((x,i)=>grad.addColorStop(i/5,x));
    ctx.lineJoin=ctx.lineCap='round';ctx.lineWidth=1.8;ctx.strokeStyle=ink;ctx.fillStyle=ink;
    const line=(...pts)=>{ctx.beginPath();for(let n=0;n<pts.length;n+=2)ctx.lineTo(pts[n],pts[n+1]);ctx.stroke()};
@@ -300,7 +310,7 @@ function installAlbum(showcase,css){
  function unlock(latch){
    clearTimeout(fade);
    sound.hidden=true;sound.replaceChildren();
-   text(sound,'b','喀擦。');text(sound,'span','（某處傳來開鎖的聲音）');
+   text(sound,'b',__t("gate.click"));text(sound,'span',__t("gate.unlocked"));
    void sound.offsetWidth;sound.hidden=false;
    fade=setTimeout(()=>{sound.hidden=true},4800);
    try{latch?.()?.catch?.(()=>{})}catch{}
@@ -311,7 +321,7 @@ function installAlbum(showcase,css){
    if(timer||!stack.length||doc.hidden)return;
    const [id,rank,name]=stack.shift();
    pop.replaceChildren(medal(id,rank,false));const box=make('div','',pop);
-   text(box,'small',rank+'成就　／　已獲得');text(box,'strong',name);
+   text(box,'small',__t("achievement.line_048",{tier:rank}));text(box,'strong',name);
    pop.classList.add('show');
    timer=setTimeout(()=>{pop.classList.remove('show');timer=setTimeout(()=>{timer=null;notify()},320)},3450);
  }
@@ -319,29 +329,29 @@ function installAlbum(showcase,css){
  if(showcase)store={getItem:()=>null,setItem(){}};
  const rules=hotelRules(store,notify);
  const folio=$('#folio'), nav=$('#guest-map nav');
- const tab=button(nav,'成就',open);tab.className='ang-tab';tab.setAttribute('aria-pressed','false');
- const panel=make('section','ang-ledger',nav.parentElement);panel.hidden=true;panel.setAttribute('aria-label','住宿成就');
+ const tab=button(nav,__ui("achievement.line_037"),open);tab.className='ang-tab';tab.setAttribute('aria-pressed','false');
+ const panel=make('section','ang-ledger',nav.parentElement);panel.hidden=true;panel.setAttribute('aria-label',__t("achievement.line_038"));
  function draw(){
    panel.replaceChildren();
    const count=Object.keys(rules.earned).length;
-   const heading=make('div','ang-title',panel);text(heading,'span','房客紀念章');text(heading,'b',count+' / '+rules.cards.length);
+   const heading=make('div','ang-title',panel);text(heading,'span',__ui("achievement.line_039"));text(heading,'b',count+' / '+rules.cards.length);
    for(const [key,tier,name,condition] of rules.cards){
      const done=rules.earned[key],secret=!done&&['room','cat'].includes(key),row=make('div','ang-row'+(done?' done':''),panel);
      row.append(medal(key,tier,!done));
      const mid=make('div','ang-copy',row);
      const nameBox=text(mid,'strong',secret?'？？？':name);text(nameBox,'small',tier);
-     text(mid,'div',secret?(key==='room'?'有些門，要等散場後才看得見。':'有誰在等你伸出手。'):condition);
+     text(mid,'div',secret?(key==='room'?__t("achievement.line_040"):__t("achievement.line_041")):condition);
      const [n,max]=rules.progress[key];
      const end=make('div','ang-state',row);
-     if(done){text(end,'b','已獲得');text(end,'time',new Date(done).toLocaleDateString('zh-TW'))}
-     else if(secret||max===1)text(end,'small',secret?'隱藏':'未獲得');
+     if(done){text(end,'b',__t("achievement.line_042"));text(end,'time',new Date(done).toLocaleDateString(__lang))}
+     else if(secret||max===1)text(end,'small',secret?__t("achievement.line_043"):__t("achievement.line_044"));
      else{
        text(end,'b',key==='tv'?n+'%':Math.min(n,max)+' / '+max);
        const bar=make('progress','',end);bar.max=max;bar.value=n;bar.setAttribute('aria-label',name);
      }
    }
-   button(panel,'查看與下載成就圖',()=>share.open()).className='ang-album-export';share.refresh();
-   text(panel,'div',rules.saved?'電視與追逐顯示本次入住的最佳進度。':'無法儲存成就，關閉分頁後可能遺失。').className='ang-foot';
+   button(panel,__ui("achievement.line_045"),()=>share.open()).className='ang-album-export';share.refresh();
+   text(panel,'div',rules.saved?__ui("achievement.line_046"):__ui("achievement.line_047")).className='ang-foot';
  }
  function open(){
    if(folio.classList.contains('quick-map'))return;
@@ -396,160 +406,160 @@ function publicRows(csv){
    for(const cells of table){
      if(cells.length!==labels.length||!['','false','否','0','不隱藏'].includes(cells[flag].trim().toLowerCase()))continue;
      const body=cells[msg].trim();if(!body)continue;
-     visible.push({by:cells[name].trim()||'匿名住客',body})
+     visible.push({by:cells[name].trim()||__t("board.line_001"),body})
    }
    return visible.reverse()
  }
 // All cue times refer to the original recording, never to the loading animation.
 const tapeCaptions={
  laundry:[
-   [2.5,3.75,"你好啊，玩家。"],
-   [4.3,6.85,"真沒想到你可以到三樓來呢。"],
-   [7.3,9.55,"不過，就到這裡為止了。"],
-   [10,11.3,"接下來，"],
-   [11.3,13.3,"由我鎖鏈安谷來做你的對——"],
-   [13.3,15.7,"（咳嗽兩聲）"],
-   [15.7,17.55,"啊，不對，我是說，"],
-   [17.8,19.45,"恭喜你找到隱藏房間啦！"],
-   [20.3,21.65,"歡迎來到安谷的房間。"],
-   [22.2,23.34,"你現在聽到的"],
-   [23.34,25.55,"就是安谷本人的聲音，嘿嘿。"],
-   [27.3,28.45,"啊，好尷尬喔。"],
-   [29.1,30.15,"啊，換下一卷。"]
+   __loc([2.5,3.75,null],{"2":"tapeVoice.laundry_001"}),
+   __loc([4.3,6.85,null],{"2":"tapeVoice.laundry_002"}),
+   __loc([7.3,9.55,null],{"2":"tapeVoice.laundry_003"}),
+   __loc([10,11.3,null],{"2":"tapeVoice.laundry_004"}),
+   __loc([11.3,13.3,null],{"2":"tapeVoice.laundry_005"}),
+   __loc([13.3,15.7,null],{"2":"tapeVoice.laundry_006"}),
+   __loc([15.7,17.55,null],{"2":"tapeVoice.laundry_007"}),
+   __loc([17.8,19.45,null],{"2":"tapeVoice.laundry_008"}),
+   __loc([20.3,21.65,null],{"2":"tapeVoice.laundry_009"}),
+   __loc([22.2,23.34,null],{"2":"tapeVoice.laundry_010"}),
+   __loc([23.34,25.55,null],{"2":"tapeVoice.laundry_011"}),
+   __loc([27.3,28.45,null],{"2":"tapeVoice.laundry_012"}),
+   __loc([29.1,30.15,null],{"2":"tapeVoice.laundry_013"})
  ],
  brick:[
-   [1.7,4.15,"其實我在錄這段話的時候啊，"],
-   [4.15,5.83,"一直在想，"],
-   [5.83,8.35,"到底會不會真的有人聽到這裡啊？"],
-   [9.1,10.1,"（輕笑）"],
-   [10.1,11.4,"如果有的話，"],
-   [11.4,13.95,"謝謝你走進哈瓦那的飯店。"],
-   [14.8,17.2,"我把這一年對角色們滿滿的愛，"],
-   [17.2,19.45,"都偷偷裝進這間大飯店裡了。"],
-   [20.4,22.85,"不知道在探索的過程中，"],
-   [22.85,25.15,"你有沒有認出幾張熟悉的面孔呢？"],
-   [26.4,28.68,"也許是你曾經喜歡過的、"],
-   [28.68,30.03,"陪伴過你的，"],
-   [30.03,31.49,"又或者是"],
-   [31.49,34.25,"你到現在都還捨不得放下的某個人。"],
-   [36.8,38.03,"2026 年，"],
-   [38.03,40.85,"也許會是我最後一年製作角色卡，"],
-   [41.7,44.05,"但絕不會是我停止前進的一年。"],
-   [45.4,47.4,"以後，我的個人頁"],
-   [47.4,50.58,"或許會像被江止淵按下了時間暫停鍵一樣，"],
-   [50.58,52.75,"永遠停留在 2026 年的某一天。"],
-   [54.5,58.05,"不過，時間停在那裡的只有我的個人頁喔。"],
-   [58.9,61.9,"2027 年的安谷還是會陪著大家，"],
-   [61.9,64.35,"繼續玩卡、繼續喜歡著這些角色，"],
-   [64.9,68.05,"也繼續去做那些我一直很想去做的事情。"],
-   [69.5,70.98,"至於以後"],
-   [70.98,72.35,"還會不會做角色嘛，"],
-   [74,76.52,"哎，話還是不要先說太死好了，"],
-   [76.52,78,"搞不好哪天我又手癢了。"],
-   [78,79.45,"（笑聲）"],
-   [80.2,82.45,"啊，先等我把 Live2D 做完啦。"]
+   __loc([1.7,4.15,null],{"2":"tapeVoice.brick_001"}),
+   __loc([4.15,5.83,null],{"2":"tapeVoice.brick_002"}),
+   __loc([5.83,8.35,null],{"2":"tapeVoice.brick_003"}),
+   __loc([9.1,10.1,null],{"2":"tapeVoice.brick_004"}),
+   __loc([10.1,11.4,null],{"2":"tapeVoice.brick_005"}),
+   __loc([11.4,13.95,null],{"2":"tapeVoice.brick_006"}),
+   __loc([14.8,17.2,null],{"2":"tapeVoice.brick_007"}),
+   __loc([17.2,19.45,null],{"2":"tapeVoice.brick_008"}),
+   __loc([20.4,22.85,null],{"2":"tapeVoice.brick_009"}),
+   __loc([22.85,25.15,null],{"2":"tapeVoice.brick_010"}),
+   __loc([26.4,28.68,null],{"2":"tapeVoice.brick_011"}),
+   __loc([28.68,30.03,null],{"2":"tapeVoice.brick_012"}),
+   __loc([30.03,31.49,null],{"2":"tapeVoice.brick_013"}),
+   __loc([31.49,34.25,null],{"2":"tapeVoice.brick_014"}),
+   __loc([36.8,38.03,null],{"2":"tapeVoice.brick_015"}),
+   __loc([38.03,40.85,null],{"2":"tapeVoice.brick_016"}),
+   __loc([41.7,44.05,null],{"2":"tapeVoice.brick_017"}),
+   __loc([45.4,47.4,null],{"2":"tapeVoice.brick_018"}),
+   __loc([47.4,50.58,null],{"2":"tapeVoice.brick_019"}),
+   __loc([50.58,52.75,null],{"2":"tapeVoice.brick_020"}),
+   __loc([54.5,58.05,null],{"2":"tapeVoice.brick_021"}),
+   __loc([58.9,61.9,null],{"2":"tapeVoice.brick_022"}),
+   __loc([61.9,64.35,null],{"2":"tapeVoice.brick_023"}),
+   __loc([64.9,68.05,null],{"2":"tapeVoice.brick_024"}),
+   __loc([69.5,70.98,null],{"2":"tapeVoice.brick_025"}),
+   __loc([70.98,72.35,null],{"2":"tapeVoice.brick_026"}),
+   __loc([74,76.52,null],{"2":"tapeVoice.brick_027"}),
+   __loc([76.52,78,null],{"2":"tapeVoice.brick_028"}),
+   __loc([78,79.45,null],{"2":"tapeVoice.brick_029"}),
+   __loc([80.2,82.45,null],{"2":"tapeVoice.brick_030"})
  ],
  sea:[
-   [1.5,4.25,"講到這裡，其實也不免讓我開始思考，"],
-   [5.4,9.02,"在這個由 AI 推著世界不斷加速的時代裡，"],
-   [9.02,10.91,"我們這些做角色卡的人，"],
-   [10.91,13.05,"究竟處在一個什麼樣的位置呢？"],
-   [13.8,17.35,"或許，就只是一顆渺小到幾乎看不見的螺絲釘吧。"],
-   [18.5,21.07,"花了那麼多心思、那麼多時間，"],
-   [21.07,23.03,"嘔心瀝血做出來的角色，"],
-   [23.03,27.05,"說到底可能也只是某些投機商人眼裡的賺錢工具罷了。"],
-   [28.8,30.89,"現在的娛樂選項這麼多，"],
-   [30.89,34.25,"何況我們這個，還是有點色色的興趣耶。"],
-   [36,38.55,"真正需要我們的人好像就更少了。"],
-   [40.3,43.17,"但是啊，說了那麼多消極的話，"],
-   [43.17,44.65,"其實我想說的是，"],
-   [45.3,46.68,"在還有熱情的時候，"],
-   [46.68,49.25,"就算被當成韭菜割又怎麼樣呢？"],
-   [49.7,50.52,"至少，"],
-   [50.52,53.95,"我真的度過了一段非常、非常快樂的時光。"],
-   [55.6,58.42,"不管是跟其他創作者交流的時候、"],
-   [58.42,60.16,"跟玩家們聊天的時候，"],
-   [60.16,62.15,"還是自己偷偷窩在螢幕前，"],
-   [62.15,64.35,"玩著自己寫出來的角色的時候。"],
-   [65.6,68.72,"尤其是當他第一次說出那一句，"],
-   [68.72,71.59,"連我這個創造他的人都意想不到，"],
-   [71.59,72.9,"卻又覺得"],
-   [72.9,75.95,"「欸，這真的是這傢伙會說的話耶」。"],
-   [76.8,79.05,"（輕笑）"],
-   [79.1,80.95,"欸，我真的最喜歡這個瞬間了。"],
-   [81.9,83.19,"明明前一刻"],
-   [83.19,86.29,"還只是躺在文字編輯器裡的一堆設定而已，"],
-   [86.29,89.28,"下一刻他卻好像有了自己的想法、"],
-   [89.28,90.52,"自己的脾氣，"],
-   [90.52,92.15,"活生生地出現在我面前。"],
-   [92.7,95.71,"那種彷彿親手賦予了一個生命靈魂的奇蹟，"],
-   [95.71,99.45,"讓我一次又一次地忍不住按下了建立角色。"],
-   [100.5,102.35,"然後，就這樣寫了一年。"],
-   [105.2,108.92,"雖然現在那股熱情也漸漸消退了，"],
-   [108.92,112.42,"但我想，是時候讓自己全心全意地"],
-   [112.42,114.25,"去探索一些新的領域了。"],
-   [115.8,120.21,"不過，就算我跑去別的地方玩了，"],
-   [120.21,121.85,"大家也不可以忘記我喔。"],
-   [122.5,124.65,"聽到沒有？不可以忘記安谷喔。"],
-   [125.4,126.44,"（吸鼻子）"]
+   __loc([1.5,4.25,null],{"2":"tapeVoice.sea_001"}),
+   __loc([5.4,9.02,null],{"2":"tapeVoice.sea_002"}),
+   __loc([9.02,10.91,null],{"2":"tapeVoice.sea_003"}),
+   __loc([10.91,13.05,null],{"2":"tapeVoice.sea_004"}),
+   __loc([13.8,17.35,null],{"2":"tapeVoice.sea_005"}),
+   __loc([18.5,21.07,null],{"2":"tapeVoice.sea_006"}),
+   __loc([21.07,23.03,null],{"2":"tapeVoice.sea_007"}),
+   __loc([23.03,27.05,null],{"2":"tapeVoice.sea_008"}),
+   __loc([28.8,30.89,null],{"2":"tapeVoice.sea_009"}),
+   __loc([30.89,34.25,null],{"2":"tapeVoice.sea_010"}),
+   __loc([36,38.55,null],{"2":"tapeVoice.sea_011"}),
+   __loc([40.3,43.17,null],{"2":"tapeVoice.sea_012"}),
+   __loc([43.17,44.65,null],{"2":"tapeVoice.sea_013"}),
+   __loc([45.3,46.68,null],{"2":"tapeVoice.sea_014"}),
+   __loc([46.68,49.25,null],{"2":"tapeVoice.sea_015"}),
+   __loc([49.7,50.52,null],{"2":"tapeVoice.sea_016"}),
+   __loc([50.52,53.95,null],{"2":"tapeVoice.sea_017"}),
+   __loc([55.6,58.42,null],{"2":"tapeVoice.sea_018"}),
+   __loc([58.42,60.16,null],{"2":"tapeVoice.sea_019"}),
+   __loc([60.16,62.15,null],{"2":"tapeVoice.sea_020"}),
+   __loc([62.15,64.35,null],{"2":"tapeVoice.sea_021"}),
+   __loc([65.6,68.72,null],{"2":"tapeVoice.sea_022"}),
+   __loc([68.72,71.59,null],{"2":"tapeVoice.sea_023"}),
+   __loc([71.59,72.9,null],{"2":"tapeVoice.sea_024"}),
+   __loc([72.9,75.95,null],{"2":"tapeVoice.sea_025"}),
+   __loc([76.8,79.05,null],{"2":"tapeVoice.sea_026"}),
+   __loc([79.1,80.95,null],{"2":"tapeVoice.sea_027"}),
+   __loc([81.9,83.19,null],{"2":"tapeVoice.sea_028"}),
+   __loc([83.19,86.29,null],{"2":"tapeVoice.sea_029"}),
+   __loc([86.29,89.28,null],{"2":"tapeVoice.sea_030"}),
+   __loc([89.28,90.52,null],{"2":"tapeVoice.sea_031"}),
+   __loc([90.52,92.15,null],{"2":"tapeVoice.sea_032"}),
+   __loc([92.7,95.71,null],{"2":"tapeVoice.sea_033"}),
+   __loc([95.71,99.45,null],{"2":"tapeVoice.sea_034"}),
+   __loc([100.5,102.35,null],{"2":"tapeVoice.sea_035"}),
+   __loc([105.2,108.92,null],{"2":"tapeVoice.sea_036"}),
+   __loc([108.92,112.42,null],{"2":"tapeVoice.sea_037"}),
+   __loc([112.42,114.25,null],{"2":"tapeVoice.sea_038"}),
+   __loc([115.8,120.21,null],{"2":"tapeVoice.sea_039"}),
+   __loc([120.21,121.85,null],{"2":"tapeVoice.sea_040"}),
+   __loc([122.5,124.65,null],{"2":"tapeVoice.sea_041"}),
+   __loc([125.4,126.44,null],{"2":"tapeVoice.sea_042"})
  ],
  night:[
-   [1.2,3.05,"啊，說到這裡，"],
-   [3.05,5.15,"差不多也該跟大家說聲晚安了。"],
-   [6,8.75,"畢竟安谷每天晚上十點半就必須上床睡覺。"],
-   [9.3,11.65,"嗯，這也是為什麼我是吉良安谷。"],
-   [12.1,13.15,"（輕笑）"],
-   [13.4,14.95,"關於我的角色們啊，"],
-   [14.95,16.75,"其實我一直有一個想法耶。"],
-   [18,21.11,"放在平台上的東西啊，未必能永遠屬於我，"],
-   [21.11,22.88,"但要怎麼延續他們的故事，"],
-   [22.88,25.55,"這件事始終是我可以自己決定的。"],
-   [26.5,28.05,"所以你們會看到我，"],
-   [28.05,29.89,"一下子把他們做成遊戲，"],
-   [29.89,31.85,"一下子又抓去拍 AI 短劇，"],
-   [31.85,33.91,"甚至還有被我做成棉花娃，"],
-   [33.91,35.75,"未來要帶出門聖地巡禮的。"],
-   [36.8,39.38,"至於為什麼要花這麼多錢跟時間，"],
-   [39.38,40.95,"去做這些有的沒的呢？"],
-   [42.5,43.54,"因為我喜歡啊！"],
-   [43.6,45.35,"（笑聲）"],
-   [45.6,49.13,"我總覺得，既然都把他們創造出來了，"],
-   [49.13,53.05,"就好想看看他們在不同的世界裡會是什麼樣子，"],
-   [53.4,55.35,"想看看他們動起來的樣子，"],
-   [55.35,57.09,"想聽聽他們的聲音，"],
-   [57.09,59.25,"偶爾也想實際抱抱他們。"],
-   [61,63.45,"而且啊，晚上還蠻常夢到他們的耶。"],
-   [64.2,66.85,"你們知道嗎？我連在夢裡都在寫卡喔。"],
-   [67.5,69.48,"甚至連席多瑪這個世界，"],
-   [69.48,71.35,"最初都是我在夢裡夢見的。"],
-   [72.2,75.37,"有時候醒來，還得趁著自己沒有忘記之前，"],
-   [75.37,77.45,"趕快抓起手機把它記下來。"],
-   [79.1,80.54,"這麼說起來，"],
-   [80.54,82.52,"夢跟我的角色卡之間，"],
-   [82.52,85.15,"好像一直都有著很深的連結呢。"],
-   [86.6,90.15,"嗯……那我這樣算不算是一種夢女啊？"],
-   [90.6,92.15,"欸，欸？"],
-   [92.3,93.75,"（笑聲）"],
-   [94.5,95.54,"好啦，"],
-   [95.7,98.96,"那麼，今晚就祝你有個好夢，"],
-   [98.96,102.15,"說不定你也會在夢裡遇見他們喔。"]
+   __loc([1.2,3.05,null],{"2":"tapeVoice.night_001"}),
+   __loc([3.05,5.15,null],{"2":"tapeVoice.night_002"}),
+   __loc([6,8.75,null],{"2":"tapeVoice.night_003"}),
+   __loc([9.3,11.65,null],{"2":"tapeVoice.night_004"}),
+   __loc([12.1,13.15,null],{"2":"tapeVoice.night_005"}),
+   __loc([13.4,14.95,null],{"2":"tapeVoice.night_006"}),
+   __loc([14.95,16.75,null],{"2":"tapeVoice.night_007"}),
+   __loc([18,21.11,null],{"2":"tapeVoice.night_008"}),
+   __loc([21.11,22.88,null],{"2":"tapeVoice.night_009"}),
+   __loc([22.88,25.55,null],{"2":"tapeVoice.night_010"}),
+   __loc([26.5,28.05,null],{"2":"tapeVoice.night_011"}),
+   __loc([28.05,29.89,null],{"2":"tapeVoice.night_012"}),
+   __loc([29.89,31.85,null],{"2":"tapeVoice.night_013"}),
+   __loc([31.85,33.91,null],{"2":"tapeVoice.night_014"}),
+   __loc([33.91,35.75,null],{"2":"tapeVoice.night_015"}),
+   __loc([36.8,39.38,null],{"2":"tapeVoice.night_016"}),
+   __loc([39.38,40.95,null],{"2":"tapeVoice.night_017"}),
+   __loc([42.5,43.54,null],{"2":"tapeVoice.night_018"}),
+   __loc([43.6,45.35,null],{"2":"tapeVoice.night_019"}),
+   __loc([45.6,49.13,null],{"2":"tapeVoice.night_020"}),
+   __loc([49.13,53.05,null],{"2":"tapeVoice.night_021"}),
+   __loc([53.4,55.35,null],{"2":"tapeVoice.night_022"}),
+   __loc([55.35,57.09,null],{"2":"tapeVoice.night_023"}),
+   __loc([57.09,59.25,null],{"2":"tapeVoice.night_024"}),
+   __loc([61,63.45,null],{"2":"tapeVoice.night_025"}),
+   __loc([64.2,66.85,null],{"2":"tapeVoice.night_026"}),
+   __loc([67.5,69.48,null],{"2":"tapeVoice.night_027"}),
+   __loc([69.48,71.35,null],{"2":"tapeVoice.night_028"}),
+   __loc([72.2,75.37,null],{"2":"tapeVoice.night_029"}),
+   __loc([75.37,77.45,null],{"2":"tapeVoice.night_030"}),
+   __loc([79.1,80.54,null],{"2":"tapeVoice.night_031"}),
+   __loc([80.54,82.52,null],{"2":"tapeVoice.night_032"}),
+   __loc([82.52,85.15,null],{"2":"tapeVoice.night_033"}),
+   __loc([86.6,90.15,null],{"2":"tapeVoice.night_034"}),
+   __loc([90.6,92.15,null],{"2":"tapeVoice.night_035"}),
+   __loc([92.3,93.75,null],{"2":"tapeVoice.night_036"}),
+   __loc([94.5,95.54,null],{"2":"tapeVoice.night_037"}),
+   __loc([95.7,98.96,null],{"2":"tapeVoice.night_038"}),
+   __loc([98.96,102.15,null],{"2":"tapeVoice.night_039"})
  ],
  roof:[
-   [1.6,2.49,"好啦，"],
-   [2.49,4.8,"這個感謝致詞也未免太長了吧。"],
-   [4.8,6.6,"（笑聲）"],
-   [6.6,8.55,"沒想到你真的聽到這裡了耶。"],
-   [10.5,11.95,"欸，謝謝你，"],
-   [11.95,14.65,"願意花這麼多的時間來認識我筆下的世界。"],
-   [15.9,17.18,"也謝謝你，"],
-   [17.18,20.15,"特地來到這裡聽安谷說了這麼多的話。"],
-   [21.2,22.89,"能在這麼多的創作者、"],
-   [22.89,24.5,"這麼多的角色之中"],
-   [24.5,26.55,"遇見你，真是太好了。"],
-   [28.1,29.95,"明年也要開開心心的喔！"],
-   [30.7,32.05,"（輕笑）"],
-   [32.2,33.43,"我是安谷，"],
-   [33.43,35.15,"我們明年見！"]
+   __loc([1.6,2.49,null],{"2":"tapeVoice.roof_001"}),
+   __loc([2.49,4.8,null],{"2":"tapeVoice.roof_002"}),
+   __loc([4.8,6.6,null],{"2":"tapeVoice.roof_003"}),
+   __loc([6.6,8.55,null],{"2":"tapeVoice.roof_004"}),
+   __loc([10.5,11.95,null],{"2":"tapeVoice.roof_005"}),
+   __loc([11.95,14.65,null],{"2":"tapeVoice.roof_006"}),
+   __loc([15.9,17.18,null],{"2":"tapeVoice.roof_007"}),
+   __loc([17.18,20.15,null],{"2":"tapeVoice.roof_008"}),
+   __loc([21.2,22.89,null],{"2":"tapeVoice.roof_009"}),
+   __loc([22.89,24.5,null],{"2":"tapeVoice.roof_010"}),
+   __loc([24.5,26.55,null],{"2":"tapeVoice.roof_011"}),
+   __loc([28.1,29.95,null],{"2":"tapeVoice.roof_012"}),
+   __loc([30.7,32.05,null],{"2":"tapeVoice.roof_013"}),
+   __loc([32.2,33.43,null],{"2":"tapeVoice.roof_014"}),
+   __loc([33.43,35.15,null],{"2":"tapeVoice.roof_015"})
  ]
 };
 function captionAt(id,time){
@@ -604,7 +614,7 @@ function decodeNote(row){
      paths.push({ink,points})
    }
    return {...row,body,paper,paths}
- }catch{return {...row,body:body||'（這張畫暫時讀不到）',paths:[]}}
+ }catch{return {...row,body:body||__t("drawing.line_001"),paths:[]}}
 }
 function drawNote(c,paths,paper,x,y,w){
  c.save();c.translate(x,y);c.scale(w/250,w/250);
@@ -644,11 +654,11 @@ function makeNotepad(ui,parent,onPost,online){
  const {make,text,button}=ui;
  const editor=make('section','ang-notepad',parent);editor.hidden=true;
  const paperBox=make('div','ang-sheet',editor);
- const paperTools=make('div','ang-row',paperBox);text(paperTools,'span','便條紙');
+ const paperTools=make('div','ang-row',paperBox);text(paperTools,'span',__ui("drawing.line_002"));
  const canvas=make('canvas','ang-pad',paperBox);canvas.width=750;canvas.height=450;
- canvas.setAttribute('aria-label','塗鴉區，使用滑鼠或手指畫圖');
- const message=make('textarea','',paperBox);message.rows=2;message.maxLength=240;message.placeholder='寫幾句話，或只留一張畫……';message.setAttribute('aria-label','留言');
- const name=make('input','',paperBox);name.maxLength=24;name.placeholder='署名（可匿名）';name.autocomplete='off';name.setAttribute('aria-label','署名');
+ canvas.setAttribute('aria-label',__ui("drawing.line_003"));
+ const message=make('textarea','',paperBox);message.rows=2;message.maxLength=240;message.placeholder=__ui("drawing.line_004");message.setAttribute('aria-label',__ui("drawing.line_005"));
+ const name=make('input','',paperBox);name.maxLength=24;name.placeholder=__ui("drawing.line_006");name.autocomplete='off';name.setAttribute('aria-label',__ui("drawing.line_007"));
  const palette=make('div','ang-palette',editor);
  const inkTools=make('div','ang-row',palette);
  const tools=make('div','ang-row',palette);
@@ -657,19 +667,19 @@ function makeNotepad(ui,parent,onPost,online){
    const b=button(row,'',()=>{if(!busy)fn(i)});b.className='ang-dot';b.style.setProperty('--pigment',color);
    b.title=names[i];b.setAttribute('aria-label',names[i]);return b
  });
- const papers=colors(paperTools,notePaper,['奶油黃','櫻花粉','嫩葉綠','晴空藍'],i=>{paper=i;redraw()});
- const pens=colors(inkTools,noteInk,['墨黑','羅赫紅','靛藍','松綠','藤紫','夕橙','牛奶白'],i=>{ink=i;redraw()});
- const erase=button(tools,'橡皮擦',()=>{ink=noteInk.length;redraw()});
- const undo=button(tools,'復原',()=>{
+ const papers=colors(paperTools,notePaper,[__ui("drawing.line_008"),__ui("drawing.line_009"),__ui("drawing.line_010"),__ui("drawing.line_011")],i=>{paper=i;redraw()});
+ const pens=colors(inkTools,noteInk,[__ui("drawing.line_012"),__ui("drawing.line_013"),__ui("drawing.line_014"),__ui("drawing.line_015"),__ui("drawing.line_016"),__ui("drawing.line_017"),__ui("drawing.line_018")],i=>{ink=i;redraw()});
+ const erase=button(tools,__ui("drawing.line_019"),()=>{ink=noteInk.length;redraw()});
+ const undo=button(tools,__ui("drawing.line_020"),()=>{
    if(busy||active!==null||!paths.length)return;
    used-=paths.pop().points.length+2;redraw()
  });
- const wipe=button(tools,'清空畫布',()=>{if(!busy&&active===null){paths=[];used=1;redraw()}});
- const meter=text(palette,'small',''),notice=text(palette,'p',online?'按下「貼上並送出」會把署名、文字和畫作送到「安谷屋留言」Google 表單，並可公開展示。請勿填入個資。':'目前為本機預覽。便條只會留在這個瀏覽器，不會送到 Google 表單。');
+ const wipe=button(tools,__ui("drawing.line_021"),()=>{if(!busy&&active===null){paths=[];used=1;redraw()}});
+ const meter=text(palette,'small',''),notice=text(palette,'p',online?__ui("drawing.line_022"):__ui("drawing.line_023"));
  notice.className='ang-privacy';
  const commands=make('div','ang-row',palette);
- const post=button(commands,online?'貼上並送出':'貼在本機預覽',publish);post.className='ang-primary';
- const cancel=button(commands,'先收起來',()=>toggle(false));
+ const post=button(commands,online?__ui("drawing.line_024"):__ui("drawing.line_025"),publish);post.className='ang-primary';
+ const cancel=button(commands,__ui("drawing.line_026"),()=>toggle(false));
  const hint=text(palette,'p','');hint.setAttribute('role','status');
  function toggle(open){editor.hidden=!open;onPost.toggle(open);if(open)redraw()}
  function redraw(){
@@ -678,7 +688,7 @@ function makeNotepad(ui,parent,onPost,online){
    [...pens,erase].forEach((b,i)=>b.setAttribute('aria-pressed',String(ink===i)));
    drawNote(canvas.getContext('2d'),paths,paper,0,0,canvas.width);
    undo.disabled=wipe.disabled=busy||!paths.length;
-   meter.textContent=used>inkLimit-4?'紙上筆跡已滿，可復原幾筆再畫。':used>inkLimit*.75?'剩餘筆量 '+Math.floor(100*(inkLimit-used)/inkLimit)+'%':'用滑鼠或手指，在紙上畫一畫。'
+   meter.textContent=used>inkLimit-4?__t("drawing.line_027"):used>inkLimit*.75?__t("drawing.line_036",{percent:Math.floor(100*(inkLimit-used)/inkLimit)}):__t("drawing.line_028")
  }
  function point(e){
    const r=canvas.getBoundingClientRect();
@@ -717,33 +727,33 @@ function makeNotepad(ui,parent,onPost,online){
  }
  async function publish(){
    if(busy||active!==null)return;
-   const body=message.value.trim(),by=name.value.trim()||'匿名住客';
-   if(!body&&!hasDrawing()){hint.textContent='先寫點什麼，或畫一張圖吧。';return}
-   if(/^[=+\-@]/.test(by)||/^[=+\-@]/.test(body)){hint.textContent='請避免以 =、+、- 或 @ 開頭。';return}
-   if(body.includes('[DGH1:')){hint.textContent='請移除留言中的 [DGH1: 標記。';return}
+   const body=message.value.trim(),by=name.value.trim()||__t("drawing.line_029");
+   if(!body&&!hasDrawing()){hint.textContent=__t("drawing.line_030");return}
+   if(/^[=+\-@]/.test(by)||/^[=+\-@]/.test(body)){hint.textContent=__t("drawing.line_031");return}
+   if(body.includes('[DGH1:')){hint.textContent=__t("drawing.line_032");return}
    const row={by,body:encodeNote(body,paper,paths)};
    const now=JSON.stringify(row);
    if(online&&previous!==now){
      previous=now;token=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
    }
    busy=true;post.disabled=message.disabled=name.disabled=cancel.disabled=erase.disabled=true;redraw();
-   hint.textContent=online?'正在送往 Google 表單……':'';
+   hint.textContent=online?__t("drawing.line_033"):'';
    try{
      const waiting=online?await submitNote(guestbookEndpoint,row,token):null;
      onPost.pin(row,waiting);
      previous='';paths=[];used=1;message.value=name.value=hint.textContent='';ink=0;toggle(false)
-   }catch{hint.textContent=online?'無法確認送達，草稿還在。請先查看黑板，或稍後重新送出。':'無法貼上，草稿還在，請再試一次。'}
+   }catch{hint.textContent=online?__t("drawing.line_034"):__t("drawing.line_035")}
    finally{busy=false;post.disabled=message.disabled=name.disabled=cancel.disabled=erase.disabled=false;redraw()}
  }
  return {toggle,editor}
 }
 // The hotel album and world collectibles use these same JPGs and vertical crops.
 const rojoCatalog=[
- {id:'laundry',name:'紅太陽',focus:.31},
- {id:'brick',name:'空桌',focus:.54},
- {id:'sea',name:'潮汐',focus:.37},
- {id:'night',name:'晚安',focus:.47},
- {id:'roof',name:'謝幕',focus:.27}
+ {id:'laundry',get name(){return __t("tapes.laundry_title")},focus:.31},
+ {id:'brick',get name(){return __t("tapes.brick_title")},focus:.54},
+ {id:'sea',get name(){return __t("tapes.sea_title")},focus:.37},
+ {id:'night',get name(){return __t("tapes.night_title")},focus:.47},
+ {id:'roof',get name(){return __t("tapes.roof_title")},focus:.27}
 ];
 function tapeSources(config,id){
  const voice=config.audio?.[id]||'';
@@ -767,7 +777,7 @@ function paintRojoFace(c,i,image){
    c.fillStyle='#fff1c8';c.font='bold 27px serif';c.fillText(rojoCatalog[i].name,209,91)
  }
  fill(41,39,107,34,'#f5deb0');c.fillStyle='#6a271a';c.font='bold 21px Georgia,serif';
- c.fillText('ROJO  0'+(i+1),49,63);
+ c.fillText(__t("props.tape",{index:i+1}),49,63);
  c.beginPath();c.roundRect(55,117,402,100,41);c.fillStyle='#1c1a1c';c.fill();
  c.strokeStyle='#dcc398';c.lineWidth=4;c.stroke();
  fill(196,137,120,60,'#ac7747');fill(208,146,96,42,'#574234');fill(238,146,37,42,'#26191c');
@@ -1065,28 +1075,28 @@ function powerButtonAudio(ctx){
 
 function createStudio(ui,config,engine){
  const {make,text,button,$}=ui;
- const room=make('section','ang-room',document.body);room.hidden=true;room.setAttribute('aria-label','安谷的房間');
+ const room=make('section','ang-room',document.body);room.hidden=true;room.setAttribute('aria-label',__ui("studio.line_001"));
  const stage=make('div','ang-stage',room);
  const ledge=make('header','ang-ledge',room);
- const roomName=text(ledge,'span','安谷的房間');
- const paused=text(roomName,'small','Ⅱ　計時暫停');paused.className='ang-clock-paused';paused.hidden=true;
- const exit=button(ledge,'返回放映廳　×',()=>done());
+ const roomName=text(ledge,'span',__ui("studio.line_001"));
+ const paused=text(roomName,'small',__t("studio.line_002"));paused.className='ang-clock-paused';paused.hidden=true;
+ const exit=button(ledge,__t("studio.line_003"),()=>done());
  const actions=make('div','ang-actions',room);
- const desk=button(actions,'看電腦',()=>show('pc'));
- const deck=button(actions,'卡帶機',()=>show('tape'));
- const cat=button(actions,'摸摸艾倫波',()=>show('cat'));
+ const desk=button(actions,__ui("studio.line_004"),()=>show('pc'));
+ const deck=button(actions,__ui("studio.line_005"),()=>show('tape'));
+ const cat=button(actions,__ui("studio.line_006"),()=>show('cat'));
  let purr;
  const arrows=make('div','ang-walk',room);
- for(const [label,code,name] of [['↑','KeyW','往前走'],['↓','KeyS','往後走']]){
+ for(const [label,code,name] of [['↑','KeyW',__ui("studio.line_007")],['↓','KeyS',__ui("studio.line_008")]]){
    const b=button(arrows,label,()=>{});b.setAttribute('aria-label',name);
    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);view?.move(code,true)};
    b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>view?.move(code,false);
  }
  const modal=make('div','ang-detail',room);modal.hidden=true;modal.setAttribute('role','dialog');
  const card=make('section','ang-deck',modal), bar=make('div','ang-ledge',card), title=text(bar,'span','');
- const back=button(bar,'收起　×',hide);
+ const back=button(bar,__ui("studio.line_009"),hide);
  const pc=make('div','ang-screen',card);
- const zoom=button(bar,'放大',zoomScreen);zoom.className='ang-zoom';zoom.hidden=true;bar.insertBefore(zoom,back);
+ const zoom=button(bar,__t("studio.line_010"),zoomScreen);zoom.className='ang-zoom';zoom.hidden=true;bar.insertBefore(zoom,back);
  let fullSize=false;
  function zoomScreen(event){
    // Measure the tapped point before switching from fitted to native size.
@@ -1096,33 +1106,33 @@ function createStudio(ui,config,engine){
    const y=bounds?(event.clientY-bounds.top)/bounds.height:0;
    fullSize=!fullSize;
    if(fullSize)pc.classList.add('ang-native');else pc.classList.remove('ang-native');
-   zoom.textContent=fullSize?'縮小':'放大';zoom.setAttribute('aria-pressed',String(fullSize));
+   zoom.textContent=fullSize?__t("studio.line_011"):__t("studio.line_010");zoom.setAttribute('aria-pressed',String(fullSize));
    pc.scrollLeft=bounds?Math.max(0,x*art.clientWidth-pc.clientWidth/2):0;
    pc.scrollTop=bounds?Math.max(0,y*art.clientHeight-pc.clientHeight/2):0
  }
  if(config.pc){
-   const art=make('canvas','',pc);art.width=1714;art.height=964;art.onclick=zoomScreen;art.setAttribute('aria-label','安谷的鴨答作品頁');
+   const art=make('canvas','',pc);art.width=1714;art.height=964;art.onclick=zoomScreen;art.setAttribute('aria-label',__ui("studio.line_012"));
    const image=new Image();image.onload=()=>displayDesk(art.getContext('2d'),image,art.width,art.height);image.src=config.pc
  }
- else{text(pc,'strong','鴨答');text(pc,'p','安谷　／　Delulu 大飯店')}
+ else{text(pc,'strong',__ui("studio.line_013"));text(pc,'p',__ui("studio.line_014"))}
  const player=make('div','ang-listening',room);player.hidden=true;
- const stand=button(player,'起身　×',leaveSeat);
+ const stand=button(player,__ui("deck.line_001"),leaveSeat);
  const options=make('div','ang-options',player);
- const tone=button(options,'音色・卡帶',changeTone);tone.className='ang-tone';tone.hidden=true;
- const subtitles=button(options,'字幕 開',()=>{showText=!showText;updateCC()});
- subtitles.className='ang-cc';subtitles.title='切換繁體中文字幕';
- const caption=text(player,'div','');caption.className='ang-caption';caption.lang='zh-Hant';
+ const tone=button(options,__t("deck.line_002"),changeTone);tone.className='ang-tone';tone.hidden=true;
+ const subtitles=button(options,__ui("deck.line_003"),()=>{showText=!showText;updateCC()});
+ subtitles.className='ang-cc';subtitles.title=__ui("deck.line_004");
+ const caption=text(player,'div','');caption.className='ang-caption';caption.lang=__lang;
  caption.setAttribute('aria-live','off');caption.hidden=true;
  const timebar=make('div','ang-timeline',player);
  const elapsed=text(timebar,'span','0:00'),rail=make('div','ang-rail',timebar);
  const fill=make('div','',rail),total=text(timebar,'span','–:––');
  timebar.hidden=true;
  const controls=make('div','ang-transport',player);
- const prev=button(controls,'上一卷',()=>select(index-1));
- const play=button(controls,'播放',toggle);
- const next=button(controls,'下一卷',()=>select(index+1));
+ const prev=button(controls,__ui("deck.line_005"),()=>select(index-1));
+ const play=button(controls,__ui("deck.line_006"),toggle);
+ const next=button(controls,__ui("deck.line_007"),()=>select(index+1));
  const status=text(player,'small','');status.setAttribute('role','status');
- const names=rojoCatalog.map(t=>t.name),ids=rojoCatalog.map(t=>t.id);
+ const ids=rojoCatalog.map(t=>t.id);
  const audio=make('audio','',player);audio.volume=.78;audio.preload='metadata';
  let index=0,epoch=0,done=null,view=null,resumeAudio=false,heard=0,ctx;
  const keyName='delulu.angu.tapes.heard.1';
@@ -1130,8 +1140,9 @@ function createStudio(ui,config,engine){
  index=Math.min(4,heard);
  let changing=false;
  let showText=true;
+ __change(()=>{updateCC();buttons();tone.textContent=__t(usingTape?"deck.line_002":"deck.line_009");tone.title=__t(usingTape?"deck.line_010":"deck.line_011")});
  function updateCC(){
-   subtitles.textContent=showText?'字幕 開':'字幕 關';
+   subtitles.textContent=showText?__t("deck.line_003"):__t("deck.line_008");
    subtitles.setAttribute('aria-pressed',String(showText));
    syncText()
  }
@@ -1156,8 +1167,8 @@ function createStudio(ui,config,engine){
    usingTape=Boolean(preferTape&&mix&&!failedMix.has(id));
    const src=usingTape?mix:voice;
    tone.hidden=!mix||failedMix.has(id);tone.disabled=changing;
-   tone.textContent=usingTape?'音色・卡帶':'音色・原聲';
-   tone.title=usingTape?'切換為安谷原聲':'切換為 ROJO 卡帶音色';
+   tone.textContent=usingTape?__t("deck.line_002"):__t("deck.line_009");
+   tone.title=usingTape?__ui("deck.line_010"):__ui("deck.line_011");
    tone.setAttribute('aria-pressed',String(usingTape));
    pendingTime=position>0?position:null;
    playWanted=false;audio.pause();
@@ -1189,7 +1200,7 @@ function createStudio(ui,config,engine){
  function buttons(){
    prev.disabled=changing||index===0;next.disabled=changing||index===4||index>=heard;
    play.disabled=tone.disabled=changing;
-   play.textContent=changing?'換帶中…':!config.audio[ids[index]]?'再放一次':(audio.paused?'▶ 播放':'Ⅱ 暫停')+' · '+names[index]
+   play.textContent=changing?__t("deck.line_012"):!config.audio[ids[index]]?__t("deck.line_013"):__t("deck.action",{action:__t(audio.paused?"deck.line_014":"deck.line_015"),title:rojoCatalog[index].name})
  }
  function toggle(){
    if(changing||player.hidden)return;
@@ -1199,7 +1210,7 @@ function createStudio(ui,config,engine){
    playWanted=true;
    audio.play().catch(()=>{
      if(token===epoch&&mix===usingTape&&playWanted&&!player.hidden&&!audio.error){
-       playWanted=false;status.textContent='請按播放，聽聽這卷卡帶。'
+       playWanted=false;status.textContent=__t("deck.line_016")
      }
    })
  }
@@ -1233,24 +1244,24 @@ function createStudio(ui,config,engine){
    try{ctx??=new AudioContext();ctx.resume().catch(()=>{})}catch{}
    index=i;const token=++epoch;resumeAudio=false;changing=true;
    const src=config.audio[ids[i]];
-   chooseSource();status.textContent='ROJO   ·   0'+(i+1)+'　'+names[i];
+   chooseSource();status.textContent=__t("deck.now",{index:i+1,title:rojoCatalog[i].name});
    function ready(){
      if(token!==epoch||player.hidden)return;
      changing=false;buttons();syncText();
-     status.textContent=src?'第 '+(i+1)+' 卷　／　共 5 卷':names[i]+'　·　尚未錄音';
+     status.textContent=src?__t("deck.line_021",{index:i+1}):__t("deck.line_020",{title:rojoCatalog[i].name});
      if(src)toggle()
    }
-   if(view)view.listen(i,names[i],ready,playDeck);
+   if(view)view.listen(i,rojoCatalog[i].name,ready,playDeck);
    else{playDeck(fallbackLoaded,true);fallbackLoaded=true;ready()}
  }
- audio.onplaying=()=>{playWanted=true;buttons();syncText();status.textContent='第 '+(index+1)+' 卷　／　共 5 卷'};
+ audio.onplaying=()=>{playWanted=true;buttons();syncText();status.textContent=__t("deck.line_021",{index:index+1})};
  audio.onpause=()=>{buttons();syncText()};
  audio.onended=()=>{
    if(changing||player.hidden||!audio.ended)return;
    playWanted=false;syncText();heard=Math.max(heard,index+1);
    if(!config.demo)try{localStorage.setItem(keyName,String(heard))}catch{}
    if(index<4)select(index+1);
-   else{buttons();status.textContent='謝謝你聽到最後。'}
+   else{buttons();status.textContent=__t("deck.line_017")}
  };
  audio.onerror=()=>{
    if(player.hidden||!audio.error||!audio.hasAttribute('src'))return;
@@ -1260,9 +1271,9 @@ function createStudio(ui,config,engine){
      const resume=!changing&&playWanted&&!document.hidden;
      chooseSource(position);
      if(resume)toggle();
-     status.textContent='卡帶音色無法載入，已切換原聲。';return
+     status.textContent=__t("deck.line_018");return
    }
-   syncText();status.textContent='讀不到這卷卡帶，請再試一次。'
+   syncText();status.textContent=__t("deck.line_019")
  };
  function leaveSeat(){
    mechanism?.cancel();fallbackLoaded=false;
@@ -1290,11 +1301,11 @@ function createStudio(ui,config,engine){
  const live=!config.localOnly&&(directForm||/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(guestbookEndpoint));
  const gallery=make('div','ang-gallery',notices);
  const tools=make('div','ang-row',gallery);
- const compose=button(tools,'＋ 畫一張便條',()=>pad.toggle(true));compose.className='ang-primary';
- const reread=button(tools,'重新讀取',loadBoard);
+ const compose=button(tools,__ui("board.line_002"),()=>pad.toggle(true));compose.className='ang-primary';
+ const reread=button(tools,__ui("board.line_003"),loadBoard);
  const page=make('div','ang-pages',gallery);
- const prevPage=button(page,'上一頁',()=>flip(-1)),counter=text(page,'small','');
- const nextPage=button(page,'下一頁',()=>flip(1));
+ const prevPage=button(page,__ui("board.line_004"),()=>flip(-1)),counter=text(page,'small','');
+ const nextPage=button(page,__ui("board.line_005"),()=>flip(1));
  const posted=text(gallery,'p','');posted.setAttribute('role','status');
  const outbox=make('div','ang-letters',gallery);outbox.hidden=true;
  const entries=make('div','ang-letters',gallery);
@@ -1318,11 +1329,11 @@ function createStudio(ui,config,engine){
  function showWaiting(){
    outbox.replaceChildren();outbox.hidden=!waiting.length;
    if(!waiting.length)return;
-   posted.textContent='已發出投稿請求，尚未確認收件。下方便條只有你看得到。公開同步可能需要幾分鐘，請勿重複投稿。';
+   posted.textContent=__t("board.line_006");
    for(const row of waiting){
      const note=renderPaper(outbox,decodeNote(row));
-     text(note,'small','待確認　·　僅自己可見');
-     const discard=button(note,'收起本機副本',()=>{
+     text(note,'small',__ui("board.line_007"));
+     const discard=button(note,__ui("board.line_008"),()=>{
        waiting=waiting.filter(w=>w!==row);saveWaiting();posted.textContent='';showWaiting()
      });discard.className='ang-remove'
    }
@@ -1338,7 +1349,7 @@ function createStudio(ui,config,engine){
  }catch{}
  const pad=makeNotepad(ui,notices,{
    toggle(writing){
-     gallery.hidden=writing;title.textContent=writing?'留張便條':'住客留言';
+     gallery.hidden=writing;title.textContent=writing?__t("board.line_009"):__t("board.line_010");
      card.scrollTop=0;if(!writing)compose.focus({preventScroll:true})
    },
    pin(row,pending){
@@ -1349,12 +1360,12 @@ function createStudio(ui,config,engine){
        return
      }
      if(live){
-       posted.textContent='已送到 Google 表單。公開留言同步後就會出現在黑板上。';
+       posted.textContent=__t("board.line_011");
        loadBoard()
      }else{
        local=[row,...local].slice(0,24);pageNo=0;
-       try{localStorage.setItem(localKey,JSON.stringify(local));posted.textContent='已貼上，只有這個瀏覽器看得到。'}
-       catch{posted.textContent='已貼上，只會保留到離開這個房間。'}
+       try{localStorage.setItem(localKey,JSON.stringify(local));posted.textContent=__t("board.line_012")}
+       catch{posted.textContent=__t("board.line_013")}
        flip(0)
      }
    }
@@ -1364,7 +1375,7 @@ function createStudio(ui,config,engine){
    if(line.paper!=null)note.style.backgroundColor=notePaper[line.paper];
    if(line.paths.length){
      const picture=make('canvas','ang-ink',note);picture.width=750;picture.height=450;
-     picture.setAttribute('aria-label',line.by+' 的畫');
+     picture.setAttribute('aria-label',__t("board.line_023",{name:line.by}));
      drawNote(picture.getContext('2d'),line.paths,line.paper,0,0,picture.width)
    }
    if(line.body)text(note,'p',line.body);
@@ -1380,7 +1391,7 @@ function createStudio(ui,config,engine){
    for(const [i,line] of notes.entries()){
      const note=renderPaper(entries,line);
      if(pageNo*8+i<local.length){
-       const remove=button(note,'移除本機便條',()=>{
+       const remove=button(note,__ui("board.line_014"),()=>{
          local.splice(pageNo*8+i,1);try{localStorage.setItem(localKey,JSON.stringify(local))}catch{}
          posted.textContent='';flip(0)
        });remove.className='ang-remove'
@@ -1392,7 +1403,7 @@ function createStudio(ui,config,engine){
  async function loadBoard(background=false){
    cancelRead();const req=boardRequest=new AbortController();
    const timeout=setTimeout(()=>req.abort(),8500);
-   if(background!==true){pageNo=0;flip(0);showWaiting();state.textContent='正在翻閱公開留言……'}
+   if(background!==true){pageNo=0;flip(0);showWaiting();state.textContent=__t("board.line_015")}
    reread.hidden=true;
    try{
      const list=await publicLetters(req.signal);
@@ -1402,14 +1413,14 @@ function createStudio(ui,config,engine){
        waiting=waiting.filter(row=>!list.some(item=>item.by===row.by&&item.body===row.body));
        if(previousCount!==waiting.length){
          saveWaiting();showWaiting();
-         if(!waiting.length)posted.textContent='已確認，你的便條貼到黑板上了！'
+         if(!waiting.length)posted.textContent=__t("board.line_016")
        }
      }
      const scroll=card.scrollTop;
-     letters=list;flip(0);state.textContent=letters.length?'':'目前還沒有公開留言。';
+     letters=list;flip(0);state.textContent=letters.length?'':__t("board.line_017");
      if(background===true)card.scrollTop=scroll
    }catch(e){
-     if(boardRequest===req)state.textContent='暫時讀不到公開留言，請稍後再試。'
+     if(boardRequest===req)state.textContent=__t("board.line_018")
    }finally{
      clearTimeout(timeout);
      if(boardRequest===req){reread.hidden=false;boardRequest=null;scheduleRead()}
@@ -1421,7 +1432,7 @@ function createStudio(ui,config,engine){
    view?.illuminate(id,on,true);
    try{ctx??=new AudioContext();ctx.resume().then(()=>clickLamp(on)).catch(()=>{})}catch{}
  }
- button(actions,'留言板',()=>show('board'));
+ button(actions,__ui("board.line_019"),()=>show('board'));
  let petting=false;
  function retreat(){
    clearTimeout(purr);petting=false;view?.retreat();room.classList.remove('ang-portrait');hide();cat.focus({preventScroll:true})
@@ -1448,7 +1459,7 @@ function createStudio(ui,config,engine){
    modal.hidden=false;pc.hidden=key!=='pc';notices.hidden=key!=='board';
    zoom.hidden=pc.hidden||!config.pc;
    if(!pc.hidden){if(fullSize)zoomScreen();card.scrollTop=pc.scrollTop=pc.scrollLeft=0}
-   title.textContent=key==='pc'?'桌上的電腦':gallery.hidden?'留張便條':'住客留言';
+   title.textContent=key==='pc'?__t("studio.line_015"):gallery.hidden?__t("studio.line_016"):__t("studio.line_017");
    if(key==='board'&&!boardRequest&&!letters.length)loadBoard();
    arrows.hidden=true;actions.hidden=true;ledge.hidden=true;back.focus({preventScroll:true});
  }
@@ -1746,8 +1757,8 @@ function studioView(stage,T,config,show){
      c.fillStyle=i%3?'#edecd508':'#0c211913';c.fillRect(Math.random()*w,Math.random()*h,Math.random()*95,Math.random()*5)
    }
    c.strokeStyle='#ece4ba7a';c.lineWidth=3;c.strokeRect(24,24,w-48,h-48);
-   c.textAlign='center';c.fillStyle='#f6e9be';c.font='bold 62px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText('住 客 留 言',900,112);
-   c.font='italic 35px Georgia,serif';c.fillText('Merry Christmas   ·   Delulu Grand Hotel',900,163);
+   c.textAlign='center';c.fillStyle='#f6e9be';c.font='bold 62px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText(__t("board.line_020"),900,112);
+   c.font='italic 35px Georgia,serif';c.fillText(__t("props.line_017"),900,163);
    c.strokeStyle='#d6d8b9';c.lineWidth=4;
    for(const side of [-1,1]){
      c.save();c.translate(900,0);c.scale(side,1);c.beginPath();c.moveTo(328,100);c.quadraticCurveTo(545,253,875,57);c.stroke();
@@ -1792,7 +1803,7 @@ function studioView(stage,T,config,show){
    }
    if(!lines.length){
      c.save();c.translate(900,529);c.rotate(-.035);c.fillStyle='#102721';c.fillRect(-281,-114,590,278);c.fillStyle='#f8e4b5';c.fillRect(-295,-131,590,278);
-     c.fillStyle='#f5c58fbb';c.fillRect(-90,-150,180,56);c.textAlign='center';c.font='italic 40px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillStyle='#674432';c.fillText('歡迎來到安谷的房間',0,-3);c.font='32px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText('—  安谷  ♡',102,90);c.restore()
+     c.fillStyle='#f5c58fbb';c.fillRect(-90,-150,180,56);c.textAlign='center';c.font='italic 40px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillStyle='#674432';c.fillText(__t("board.line_021"),0,-3);c.font='32px "Noto Serif CJK TC","Noto Serif CJK JP",serif';c.fillText(__t("board.line_022"),102,90);c.restore()
    }
    bulletin.needsUpdate=true
  }
@@ -1966,7 +1977,7 @@ function studioView(stage,T,config,show){
    for(let j=0;j<4800;j++){c.fillStyle=rand()>.5?'#42201422':'#ffe7af72';c.fillRect(rand()*w,rand()*h,rand()*5,2)}
    c.strokeStyle='#9c5d42';c.lineWidth=3;c.strokeRect(26,18,w-52,h-36);c.strokeRect(31,24,w-62,h-48);
    c.fillStyle='#442223';c.textAlign='center';c.font='bold 87px Georgia,serif';c.fillText('𝕻',128,116);
-   c.font='bold 39px Georgia,serif';c.fillText('Nº 216',128,164);
+   c.font='bold 39px Georgia,serif';c.fillText(__t("props.poe"),128,164);
    for(let i=0;i<20;i++){
      let x=45,y=190+29*i;c.beginPath();c.moveTo(x,y);
      while(x<190){c.lineTo(x+=rand()*8+4,y-rand()*19);c.lineTo(x-4,y);if(rand()<.17)x+=9}
@@ -2348,14 +2359,14 @@ function studioView(stage,T,config,show){
    for(let i=0;i<w;i+=8){c.fillStyle=i%16?'#94744f':'#ae9063';c.fillRect(i,0,3,h)}
    for(let i=0;i<h;i+=7){c.fillStyle='#261f18a6';c.fillRect(0,i,w,3)}
    c.fillStyle='#271e19';c.fillRect(120,44,240,92);c.strokeStyle='#cfa368';c.strokeRect(126,50,228,80);
-   c.fillStyle='#efd19b';c.font='bold 53px Georgia,serif';c.textAlign='center';c.fillText('ROJO',240,111)
+   c.fillStyle='#efd19b';c.font='bold 53px Georgia,serif';c.textAlign='center';c.fillText(__t("props.line_018"),240,111)
  });
  slab(unit,.305,.212,.009,.264,.247,.009,bronze);
  decal(unit,.305,.212,.015,.254,.237,speaker);
  const meter=paint(360,180,(c,w,h)=>{
    c.fillStyle='#fbe0a2';c.fillRect(0,0,w,h);c.lineWidth=4;
    for(let j=-10;j<=10;j++){const a=j*.066;c.strokeStyle=j>5?'#b52b1a':'#413022';c.beginPath();for(const r of [183,183-(j%5?14:34)])c.lineTo(180+Math.sin(a)*r,217-Math.cos(a)*r);c.stroke()}
-   c.fillStyle='#513625';c.font='bold 37px serif';c.textAlign='center';c.fillText('VU',180,128)
+   c.fillStyle='#513625';c.font='bold 37px serif';c.textAlign='center';c.fillText(__t("props.line_019"),180,128)
  });
  decal(unit,.255,.058,.009,.129,.052,meter);
  const needle=attach(unit,new Scene());needle.position.set(.255,.033,.011);
@@ -2660,7 +2671,7 @@ function studioView(stage,T,config,show){
  let yaw=-.033,pitch=-.068,last=0,drag=null;
  const keys=new Set(),ray=new Ray();
  cam.position.set(-.15,1.49,2.038);cam.rotation.order='YXZ';
- const titles={power:'主機電源鍵',pendant:'吊燈',deskLamp:'桌燈',christmas:'聖誕燈飾',pc:'看電腦',tape:'卡帶機',board:'住客留言',cat:'艾倫波'};
+ const titles={get power(){return __t("studio.line_018")},get pendant(){return __t("studio.line_019")},get deskLamp(){return __t("studio.line_020")},get christmas(){return __t("studio.line_021")},get pc(){return __t("studio.line_004")},get tape(){return __t("studio.line_005")},get board(){return __t("studio.line_017")},get cat(){return __t("studio.line_022")}};
  function pick(e){
    const r=canvas.getBoundingClientRect();
    ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},focused?portrait:cam);
@@ -2754,22 +2765,32 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
  album.share.bind(game.book);
  const checkGate=rules.gateWatcher(tapes,()=>album.unlock(latch));
  tapes.onCollected=checkGate;
- const door=button($('#game'),'進入機房',enter);door.className='ang-door';door.hidden=true;
+ const door=button($('#game'),__t("gate.line_003"),enter);door.className='ang-door';door.hidden=true;
  const gameCanvas=player.canvas;
  const aim=ray();
- let television=null,enabled=false,inside=false;
+ let enabled=false,inside=false;
  function playing(){return player.locked&&!game.opened&&!game.busy&&!game.watch.over&&!game.ending&&!game.fall.active&&!document.hidden&&document.hasFocus()}
  function near(){return rules.atDoor(world.level,world.roomAt(player.position.x,player.position.z).id,player.position)}
- function looking(){
-   if(!television)television=screen();
-   if(!television||!television.visible||player.camera.position.distanceTo(television.position)>13)return false;
+ function looking(area){
+   const tv=screen?.(area.id);
+   if(!tv)return null;
+   for(let node=tv;node;node=node.parent)if(!node.visible)return null;
    aim.setFromCamera({x:0,y:0},player.camera);
-   return aim.intersectObject(television,false).length>0;
+   const hit=aim.intersectObject(tv,false)[0];
+   if(!hit||hit.distance>13)return null;
+   // The office CRT and its case share an instanced mesh. Only triangles
+   // marked as the tube in the OFFICE_TUBE shader display the programme.
+   if(tv.material?.defines?.OFFICE_TUBE){
+     const paint=tv.geometry.attributes.color;
+     if(!paint||!hit.face||![hit.face.a,hit.face.b,hit.face.c].every(i=>
+       paint.getX(i)>.95&&paint.getY(i)<.01&&paint.getZ(i)>.95))return null;
+   }
+   return tv;
  }
  function gate(){
-   if(!rules.canEnter(tapes))return '放映機房　·　已上鎖　／　羅赫卡帶 '+rules.count+' / 5';
-   const prompt=touch?'門縫裡透出暖光。':'門鎖鬆開了。　E　推門';
-   return game.book.eligible?prompt:prompt+'　·　進門後暫停計時';
+   if(!rules.canEnter(tapes))return __t("gate.locked",{count:rules.count});
+   const prompt=touch?__t("gate.line_004"):__t("gate.line_005");
+   return game.book.eligible?prompt:__t("gate.pause",{action:prompt});
  }
  function enter(){
    if(inside||!playing()||!near()||!rules.canEnter(tapes))return;
@@ -2801,7 +2822,10 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
      const moving=!!(world.ride||world.stairAt(player.position.x,player.position.z)||area.id==='lift1'||area.id==='lift3');
      rules.chase(game.watch,world.level,moving);
    }
-   if(!rules.earned.tv)rules.tv(time,video(),active&&world.level===1&&area.id==='lounge'&&looking());
+   if(!rules.earned.tv){
+     const receiver=active&&!game.sleeping&&!game.dream.active&&looking(area);
+     rules.tv(time,video(),!!receiver,receiver);
+   }
    enabled=active&&rules.atDoor(world.level,area.id,player.position)&&rules.canEnter(tapes);
    if(door.hidden!==!(touch&&enabled))door.hidden=!(touch&&enabled);
  }

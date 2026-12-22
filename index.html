@@ -1,140 +1,143 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-TW" class="loading-text">
   <head>
+    <style>.loading-text #game{visibility:hidden}</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#171714" />
-    <meta name="description" content="哈瓦那替你留了房。帶上 V8，穿過三層樓，在 32 處異相裡找出 30 處。記得，別把鏡頭從員工身上移開。" />
+    <meta name="description" content="哈瓦那替你留了房。帶上 V8，穿過三層樓，在 32 處異相裡找出 30 處。記得，別把鏡頭從員工身上移開。" data-lang-key="share.description" />
     <meta property="og:url" content="https://1104angu.github.io/Delulu-Grand-Hotel/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_TW" />
-    <meta property="og:site_name" content="Delulu Grand Hotel" />
-    <meta property="og:title" content="Delulu 大飯店｜午夜放映" />
-    <meta property="og:description" content="哈瓦那替你留了房。帶上 V8，穿過三層樓，在 32 處異相裡找出 30 處。記得，別把鏡頭從員工身上移開。" />
+    <meta property="og:site_name" content="Delulu Grand Hotel" data-lang-key="share.og_site_name" />
+    <meta property="og:title" content="Delulu 大飯店｜午夜放映" data-lang-key="share.og_title" />
+    <meta property="og:description" content="哈瓦那替你留了房。帶上 V8，穿過三層樓，在 32 處異相裡找出 30 處。記得，別把鏡頭從員工身上移開。" data-lang-key="share.og_description" />
     <meta property="og:image" content="https://1104angu.github.io/Delulu-Grand-Hotel/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" />
+    <meta property="og:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" data-lang-key="share.og_image_alt" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://1104angu.github.io/Delulu-Grand-Hotel/og.jpg" />
-    <meta name="twitter:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" />
-    <title>Delulu 大飯店｜一至三樓・午夜放映</title>
-    <script type="module" crossorigin src="./assets/index-Cu0rZrRB.js?angu=9"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css">
+    <meta name="twitter:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" data-lang-key="share.twitter_image_alt" />
+    <title>[[share.line_007]]</title>
+    <script type="module" crossorigin src="./assets/index-Cu0rZrRB.js?angu=10"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css?i18n=1">
   </head>
   <body>
     <main id="game">
-      <div id="scene" aria-label="Delulu 大飯店探索場景"></div>
+      <div id="scene" aria-label="[[share.line_008]]"></div>
       <div class="vignette" aria-hidden="true"></div>
       <div class="crosshair" aria-hidden="true"><i></i></div>
       <aside class="hud">
-        <div class="brand">DELULU GRAND HOTEL</div>
-        <div class="hud-line"><span>所在位置</span><b id="location">南側正門</b></div>
-        <div class="hud-line"><span>退房印章 <small>J</small></span><b id="record-count">0</b></div>
-        <div class="hud-line timer"><span>探索時間</span><b id="stay-time">00:00:00.00</b></div>
+        <div class="brand">[[hud.line_001]]</div>
+        <div class="hud-line"><span>[[hud.line_002]]</span><b id="location">[[hud.line_003]]</b></div>
+        <div class="hud-line"><span>[[hud.line_004]] <small>J</small></span><b id="record-count">0</b></div>
+        <div class="hud-line timer"><span>[[hud.line_005]]</span><b id="stay-time">00:00:00.00</b></div>
       </aside>
       <div id="hearts" role="img"></div>
       <div id="frozen" hidden></div>
       <div id="sting"></div>
       <section id="game-over" hidden>
-        <div>DELULU　 GRAND HOTEL　 ·　 1928</div><h2>本次住宿結束</h2>
-        <p>GAME OVER</p>
-        <p>異常紀錄　<strong></strong>　已保留</p>
-        <button type="button" id="return-to-hotel">重新入住　·　10 ♥</button>
+        <div>[[lost.line_002]]</div><h2>[[lost.line_003]]</h2>
+        <p>[[lost.line_004]]</p>
+        <p data-count="lost.saved"><strong></strong></p>
+        <button type="button" id="return-to-hotel">[[lost.line_005]]</button>
       </section>
-      <div id="hint" class="hint">南側正門</div>
+      <div id="hint" class="hint">[[hud.line_003]]</div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
       <div class="touch-layer" id="touch-layer" hidden>
         <div id="stick" aria-hidden="true"><i></i></div>
-        <button type="button" id="register" aria-label="住宿紀錄">紀錄</button>
-        <button type="button" id="question" hidden>詢問</button>
-        <button type="button" id="pause" aria-label="暫停與設定">暫停</button>
-        <button type="button" id="camcorder" aria-label="拿出或收起 V8 攝影機" aria-pressed="false">V8</button>
-        <button type="button" id="pin-staff" hidden>定住</button>
-        <button type="button" id="shutter" hidden>拍照</button>
+        <button type="button" id="register" aria-label="[[hud.register]]">[[hud.line_007]]</button>
+        <button type="button" id="question" hidden>[[hud.line_008]]</button>
+        <button type="button" id="pause" aria-label="[[hud.line_009]]">[[hud.pause]]</button>
+        <button type="button" id="camcorder" aria-label="[[hud.line_011]]" aria-pressed="false">[[hud.line_012]]</button>
+        <button type="button" id="pin-staff" hidden>[[hud.line_013]]</button>
+        <button type="button" id="shutter" hidden>[[hud.line_014]]</button>
         <div class="actions">
-          <button type="button" id="listen" hidden>廣播</button>
-          <button type="button" id="sit" hidden>坐下</button>
-          <button type="button" id="brisk" aria-pressed="false">快走</button>
-          <button type="button" id="jump">跳躍</button>
+          <button type="button" id="listen" hidden>[[hud.line_015]]</button>
+          <button type="button" id="sit" hidden>[[hud.line_016]]</button>
+          <button type="button" id="brisk" aria-pressed="false">[[hud.line_017]]</button>
+          <button type="button" id="jump">[[hud.line_018]]</button>
         </div>
       </div>
-      <button type="button" id="map-open" hidden aria-controls="folio" aria-haspopup="dialog" aria-label="開啟所在樓層地圖">
+      <button type="button" id="map-open" hidden aria-controls="folio" aria-haspopup="dialog" aria-label="[[hud.line_019]]">
         <svg viewBox="0 0 28 26" width="25" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
           <path d="m2 6 8-3 8 3 8-3v17l-8 3-8-3-8 3Z" fill="currentColor" fill-opacity=".09"/>
           <path d="M10 3v17m8-14v17" opacity=".65"/>
           <path d="m5 16 3-3 4 1 3-4" stroke-dasharray="1 2" stroke-linecap="round"/>
           <path d="m20 10 2-3 2 3-2 4Z" fill="currentColor" stroke="none"/>
         </svg>
-        <span>地圖</span><kbd>M</kbd>
+        <span>[[hud.line_020]]</span><kbd>M</kbd>
       </button>
-      <section id="folio" role="dialog" hidden aria-label="住宿紀錄">
+      <section id="folio" role="dialog" hidden aria-label="[[register.register]]">
         <article>
-          <header>DELULU　GRAND　HOTEL　 ·　 1928</header>
-          <button type="button" aria-label="關閉住宿紀錄">×</button>
-          <h2>住宿紀錄 <strong></strong></h2>
+          <header>[[register.line_003]]</header>
+          <button type="button" aria-label="[[register.line_004]]">×</button>
+          <h2 data-count="register.heading"><strong></strong></h2>
           <p class="stay-clock"></p>
           <div id="bonus-tape" hidden></div>
-          <div class="floor-counts" aria-label="各樓層進度"></div>
+          <div class="floor-counts" aria-label="[[register.line_005]]"></div>
           <div class="certificate" hidden>
-            <div>✦　GUEST REGISTER　✦</div><h3>已集滿 30 枚印章</h3>
+            <div>[[register.line_006]]</div><h3>[[register.complete]]</h3>
             <time></time>
-            <div><button type="button" id="credits-replay">看片尾</button>
-            <button type="button" id="reverse-replay" hidden>重看隱藏結局</button>
-            <button type="button" id="receipt-open">通關圖卡</button>
+            <div><button type="button" id="credits-replay">[[register.line_008]]</button>
+            <button type="button" id="reverse-replay" hidden>[[register.line_009]]</button>
+            <button type="button" id="receipt-open">[[register.line_010]]</button>
             </div>
           </div>
-          <button type="button" id="new-run" hidden>重新挑戰</button>
+          <button type="button" id="new-run" hidden>[[register.retry]]</button>
           <ol></ol><footer></footer>
         </article>
       </section>
       <section id="start-panel" class="start-panel">
-        <div class="eyebrow">D E L U L U　／　G R A N D　 H O T E L　 ·　1 9 2 8</div>
-        <h1>Delulu 大飯店</h1>
+        <div class="eyebrow">[[start.line_001]]</div>
+        <h1>[[start.title]]</h1>
         <div class="sound-note">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
-          建議開啟聲音，聽腳步辨方向<span>恐怖指數 2</span>
+          [[start.line_003]]<span>[[start.line_004]]</span>
         </div>
-        <p>找到 30 處異相就能退房。<br>對準不尋常的東西，停留一秒蓋章。全館共 32 處。</p>
+        <p>[[start.line_005]]<br>[[start.line_006]]</p>
         <div class="controls">
-          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動</span>
-          <span>滑鼠或方向鍵轉頭</span>
-          <span><kbd>Shift</kbd> 快走</span>
-          <span><kbd>Space</kbd> 跳躍</span>
-          <span><kbd>V</kbd> V8 攝影機　右鍵拍照　<kbd>P</kbd> 定住一人 30 秒</span>
-          <span><kbd>M</kbd> 地圖</span>
-            <span><kbd>J</kbd> 住宿紀錄</span>
-          <span><kbd>Esc</kbd> 暫停</span>
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> [[start.line_007]]</span>
+          <span>[[start.line_008]]</span>
+          <span><kbd>Shift</kbd> [[start.line_009]]</span>
+          <span><kbd>Space</kbd> [[start.line_010]]</span>
+          <span><kbd>V</kbd> [[start.line_011]]　<kbd>P</kbd> [[start.line_012]]</span>
+          <span><kbd>M</kbd> [[start.line_013]]</span>
+            <span><kbd>J</kbd> [[start.register]]</span>
+          <span><kbd>Esc</kbd> [[start.pause]]</span>
         </div>
-        <div class="touch-only instructions">左側滑動移動　·　右側滑動轉頭<br>V8 照住員工　·　左下角看地圖　·　點哈瓦那問線索</div>
-        <details class="settings"><summary>畫質與轉頭速度</summary><label class="quality">畫質
-          <select id="quality" aria-label="畫質">
-            <option value="auto">自動</option><option value="high">高</option>
-            <option value="medium">中</option><option value="low">低</option>
+        <div class="touch-only instructions">[[start.line_016]]<br>[[start.line_017]]</div>
+        <label class="hotel-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select data-language aria-label="[[settings.language]]"><option value="zh-TW" lang="zh-TW">繁體中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option></select></label>
+        <details class="settings"><summary>[[settings.summary]]</summary>
+        <label class="quality">[[settings.language]] <select data-language aria-label="[[settings.language]]"><option value="zh-TW" lang="zh-TW">繁體中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option></select></label><label class="quality">[[settings.quality]]
+          <select id="quality" aria-label="[[settings.quality]]">
+            <option value="auto">[[settings.line_004]]</option><option value="high">[[settings.line_005]]</option>
+            <option value="medium">[[settings.line_006]]</option><option value="low">[[settings.line_007]]</option>
           </select><output id="current-tier"></output>
         </label>
-        <label>轉頭速度 <input id="look-speed" type="range" min="35" max="130" value="65" step="5"> <output id="look-value">65%</output></label>
-        <label class="tilt"><input type="checkbox" id="tilt" checked> 被螫傷時輕微傾斜</label>
+        <label>[[settings.speed]] <input id="look-speed" type="range" min="35" max="130" value="65" step="5"> <output id="look-value">65%</output></label>
+        <label class="tilt"><input type="checkbox" id="tilt" checked> [[settings.line_009]]</label>
         </details>
-        <button type="button" id="lobby-music" aria-pressed="false">▷　蜂蜜色失憶</button>
+        <button type="button" id="lobby-music" aria-pressed="false">[[start.line_018]]</button>
         <div class="check-in">
           <label class="signature" for="guest-name">
-            <span>住客簽名</span>
+            <span>[[start.signature]]</span>
             <input id="guest-name" type="text" maxlength="24" required autocomplete="off"
-              placeholder="輸入你的暱稱" enterkeyhint="go" spellcheck="false" />
+              placeholder="[[start.placeholder]]" enterkeyhint="go" spellcheck="false" />
           </label>
-          <button id="start-button" disabled type="button">進入飯店</button>
+          <button id="start-button" disabled type="button">[[start.enter]]</button>
         </div>
-        
+
       </section>
       <div class="version-tag"></div>
       <section id="rotate" class="touch-only">
-        <div class="eyebrow">DELULU GRAND HOTEL · 1928</div>
+        <div class="eyebrow">[[start.line_022]]</div>
         <svg width="84" height="84" viewBox="0 0 84 84" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
           <rect x="10" y="31" width="64" height="34" rx="5"/><path d="M65 31v34M20 22q8-14 25-10l11 5m-6-11 6 11-11 4"/>
-        </svg><strong>請將手機橫放</strong><span>旋轉螢幕後即可探索飯店</span>
+        </svg><strong>[[start.rotate]]</strong><span>[[start.line_024]]</span>
       </section>
-    </main>
+    </main>
   </body>
 </html>

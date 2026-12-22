@@ -1,3 +1,4 @@
+import { t as __t } from '../assets/locales/i18n.js';
 import assert from 'node:assert/strict';
 import {hotelRules as rules} from '../assets/angu/room.js';
 const mkStore=()=>({getItem(){return this.state},setItem(key,val){this.state=val}});
@@ -391,7 +392,7 @@ function hotelFixture(tapes){
  const game={book:{recorded:new Set()},watch:{},fall:{},dream:{},anguPause(){paused++},anguResume(){paused--}};
  const album={rules:r,share:{bind(){}},$:()=>({}),button(el,label,click){enter=click;return{}},unlock(fn){fn()}};
  const doc={hidden:false,hasFocus:()=>true};
- const connect=new Function('document','window','return '+angu.connectHotel.toString())(doc,{addEventListener(){}});
+ const connect=new Function('__t','document','window','return '+angu.connectHotel.toString())(__t,doc,{addEventListener(){}});
  const hotel=connect({album,game,tapes,world:{level:3,roomAt:()=>area},player:{locked:true,position:{x:0,z:27},canvas:{addEventListener(){}}},
    ray:()=>({}),photos:()=>0,video:()=>null,latch:()=>chimes++,mute(){},projector(){},clock(){},
    room:{open(exit,ready){leave=exit;arrived=ready;arrivals++},close(){}}});
@@ -422,8 +423,8 @@ test('enter pauses the hotel until exit, credits the visit on arrival and ignore
 test('the fifth pickup text is visible before audio, even when Web Audio fails',()=>{
  const code=angu.installAlbum.toString();
  const sound={replaceChildren(){this.words=[]},hidden:true};
- const unlock=new Function('sound','text','setTimeout','clearTimeout',
-   code.slice(code.indexOf('let fade;'),code.indexOf('const stack=[];'))+';return unlock')(
+ const unlock=new Function('__t','sound','text','setTimeout','clearTimeout',
+   code.slice(code.indexOf('let fade;'),code.indexOf('const stack=[];'))+';return unlock')(__t,
      sound,(node,tag,msg)=>node.words.push(msg),()=>1,()=>{});
  let visible=false;
  unlock(()=>{visible=!sound.hidden;throw new Error('No audio available')});
@@ -517,12 +518,12 @@ function timedRoom(){
  const start=bundle.indexOf('function q5(){'),end=bundle.indexOf('document.addEventListener(`visibilitychange`,q5)',start);
  const ap=bundle.slice(bundle.indexOf('function Ap(e){let t=Math.max(0,Math.floor(e/10))'),bundle.indexOf('var jp=e=>Number.isSafeInteger'));
  assert(start>0&&end>start&&ap.startsWith('function Ap'));
- const makeClock=new Function('C5','x5','document','performance','H5','getHotel',
+ const makeClock=new Function('__t','C5','x5','document','performance','H5','getHotel',
    'let G5=-100,K5=null,U5=false,a5=false,__anguHotel;'+ap+bundle.slice(start,end)+
    ';return ()=>{__anguHotel=getHotel();return q5()}');
- const clock=makeClock(game,player,doc,{now:()=>now},hud,()=>hotel);
+ const clock=makeClock(__t,game,player,doc,{now:()=>now},hud,()=>hotel);
  clock(); // The first frame runs before room setup.
- const connect=new Function('document','window','return '+angu.connectHotel.toString())(doc,{addEventListener(){}});
+ const connect=new Function('__t','document','window','return '+angu.connectHotel.toString())(__t,doc,{addEventListener(){}});
  hotel=connect({album,game,tapes,world:{level:3,roomAt:()=>area},player,
    ray:()=>({}),photos:()=>0,video:()=>null,latch(){},mute(){},projector(){},clock,
    room:{open(exit,ready,paused){leave=exit;arrive=ready;status=paused},
