@@ -464,3 +464,40 @@ test('seen from the cinema, the left knob moves inward and finishes on the right
  assert(position(.35)[1]<kz);assert(position(1)[0]>.55);assert(position(1)[1]<-.8)
 });
 
+test('the power switch plays one short quack, suppresses overlap and stops on exit',()=>{
+ const sources=[],ctx={state:'running',destination:{},
+   createBuffer(ch,n,hz){
+     assert.equal(ch,1);assert.equal(hz,32000);
+     const pcm=new Float32Array(n);return {pcm,getChannelData:()=>pcm}
+   },
+   createBufferSource(){
+     const s={connect(out){assert.equal(out,ctx.destination)},start(){sources.push(this)},
+       disconnect(){this.off=true},stop(){this.stopped=true}};
+     return s
+   }};
+ const button=angu.powerButtonAudio(ctx);
+ assert.equal(sources.length,0);
+ assert(button.press());assert(!button.press());assert.equal(sources.length,1);
+ const first=sources[0],data=first.buffer.pcm;
+ assert.equal(first.loop,false);assert(data.length<16000);assert(data.every(Number.isFinite));
+ assert(data.some(x=>Math.abs(x)>.25));assert(Math.abs(data.at(-1))<.001);
+ first.onended();assert(first.off);assert(button.press());
+ assert.equal(sources.length,2);assert.equal(sources[1].buffer,first.buffer);
+ button.stop();assert(sources[1].stopped&&sources[1].off);
+ ctx.state='closed';assert(!button.press())
+});
+test('premixed playback uses the recorded click once while the original keeps its own latch',()=>{
+ for(const swap of [true,false]){
+   assert.deepEqual(angu.deckCues(swap,false,true),angu.deckCues(swap,false).slice(0,-1));
+   assert.deepEqual(angu.deckCues(swap,true,true),[]);
+   assert.equal(angu.deckCues(swap,true,false).at(-1)[1],'lock')
+ }
+});
+test('every subtitle fits the new tape masters, including the shorter fourth tape',()=>{
+ const lengths=[31.42,83.82,127.12,103.72,38.42];
+ for(const [i,id] of recordings.entries()){
+   assert(angu.tapeCaptions[id].every(([,end])=>end<=lengths[i]));
+   assert.equal(angu.captionAt(id,lengths[i]),'')
+ }
+});
+
