@@ -34,6 +34,27 @@ check('door, doorjamb and passenger line of sight',()=>{
  assert.ok(canSeeVera(lobby,bat,.5));
  assert.ok(canSeeVera({...lobby,z:-1.3},bat,0))
 });
+
+check('both lift stops show one shared stamp, never the closed 2F stop',()=>{
+ const stamp=new Function('ip','__t','return '+section('ip(`preserve`',',ip(`wall`'))(
+   (id,place,name,room,at,kind,range,options)=>({id,place,room,...options}),__t);
+ const floors={};
+ for(const floor of [1,2,3])floors[floor+'F']={rooms:[{id:'lift'+floor},{id:'other'}]};
+ const map=new Function('ym','Ep','Gx','__t',section('function Jx(','function Yx(')+';return Jx')(
+   {floors},[stamp,{id:'other',level:1,room:'other'}],room=>room.id,__t);
+ const book={recorded:new Set()};
+ for(const done of [0,1]){
+   if(done)book.recorded.add('preserve');
+   for(const floor of [1,2,3]){
+     const [lift,other]=map(floor,book);
+     assert.equal(lift.total,floor===2?0:1);
+     assert.equal(lift.count,floor===2?0:done);
+     assert.equal(lift.sharedPlace,floor===2?undefined:__t('stamp.preserve_place'));
+     assert.equal(other.total,floor===1?1:0);
+     assert.equal(other.count,0);
+   }
+ }
+});
 const Register=new Function('Ep',section('var Op=new Set(Ep.map',',Pp=[')+';return Np')([{id:'preserve'}]);
 check('new sighting and old preserves use the same save key and 0.68 s focus',()=>{
  const rec=section('ip(`preserve`',',ip(`wall`');

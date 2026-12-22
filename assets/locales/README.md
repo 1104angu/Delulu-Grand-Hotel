@@ -1,6 +1,6 @@
 # 迪露露大飯店語言檔
 
-繁體中文用 `zh-TW.json`。其餘三個檔案 `en.json`、`ja.json`、`ko.json` 目前只有空物件，遊戲會逐條回退到繁中。檔案皆為 UTF-8。
+繁體中文用 `zh-TW.json`，英文、日文、韓文分別用 `en.json`、`ja.json`、`ko.json`。缺漏的翻譯會逐條回退到繁中。檔案皆為 UTF-8。
 
 ## 翻譯交接
 
@@ -9,7 +9,7 @@
 - `note` 註明畫面、說話者與排版限制。數字鍵如 `line_012` 是固定識別碼。
 - 請保留所有半形大括號變數，如 `{name}`、`{count}`、`{time}`、`{title}`。可調整順序。空字串、缺鍵、變數數量或拼字不符時會顯示對應繁中。使用純文字，不加 HTML。
 - `tapeVoice` 的每個鍵對應一段有起訖時間的字幕。五卷依序為 laundry、brick、sea、night、roof。語音檔與字幕獨立。
-- `radio` 內以 `_original` 結尾的是既有英文廣播稿，供比對原聲。畫面字幕使用 `_caption`。哈瓦那對白另見 havana、pa、dream。
+- `radio` 內以 `_original` 結尾的是既有英文廣播稿，供比對原聲。畫面字幕使用 `_caption`。介紹哈瓦那先生的繁中字幕請改 `zh-TW.json` 的 `radio.hotel_1_caption.text`，飯店名為「迪露露大飯店」。重新打包後請執行 `node tests/locales.mjs` 確認仍讀取此鍵。哈瓦那對白另見 havana、pa、dream。
 - 薇拉的異相沿用內部代號 `preserve`。電梯模型程式 `vera.js` 沒有玩家文字。查找 `stamp.preserve_name`、`stamp.preserve_place`、`havana.hint_preserve`、`cards.preserve_title`、`cards.preserve_intro`。
 - 暱稱「測試」是遊戲的測試存檔口令。公開留言的欄名與是否隱藏等資料判斷也維持原值。
 - `share` 控制網頁標題與分享資訊。未執行 JavaScript 的外部爬蟲只讀取 index.html 預填的繁中資料及 og.jpg。各語言若要不同社群預覽，需要另備靜態入口或伺服器輸出。

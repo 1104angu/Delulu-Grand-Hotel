@@ -23,6 +23,8 @@ for(const [area,rows] of Object.entries(dict)) {
 for(const m of source.matchAll(/(?:__t|__ui|__uiHTML|__html)\(["'](\w+\.\w+)["']|\[\[(\w+\.\w+)\]\]/g))
   assert.ok(keys.has(m[1]||m[2]),m[0]);
 assert.deepEqual(languages,['zh-TW','en','ja','ko']);
+assert.ok(read('assets/index-Cu0rZrRB.js').includes('"1":"radio.hotel_1_caption"'), 'Hotel announcement must read its localized caption');
+assert.ok(!source.includes('德露露大飯店'), 'Outdated hotel name in game source');
 assert.equal(t('radio.hotel_1_caption'),'迪露露大飯店謹向各位介紹哈瓦那先生。');
 assert.equal(t('cards.preserve_title'),'薇拉');
 assert.equal(Object.keys(dict.tapeVoice).length,Object.values(tapeCaptions).flat().length);
