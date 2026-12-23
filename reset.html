@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>重新入住｜迪露露大飯店</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#171714;color:#f3e6c4;font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{width:min(420px,88vw);padding:32px 26px;border:1px solid #b8913f;box-sizing:border-box;text-align:center}
+h1{font-size:24px;margin:0 0 14px;letter-spacing:.1em}
+p{margin:0 0 14px}
+#now{padding:10px;background:#26241d;border-left:3px solid #b8913f;text-align:left}
+button,a{display:block;width:100%;box-sizing:border-box;padding:14px;margin-top:12px;font:inherit;text-decoration:none;cursor:pointer;border:1px solid #b8913f;background:none;color:inherit}
+button{background:#8f1f2c;border-color:#8f1f2c;color:#fff}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>重新入住</h1>
+<p id="now"></p>
+<div id="ask">
+<p>按下去會清掉這台裝置上的印章、時間、成就和照片，從零開始。清掉就救不回來。</p>
+<button type="button" id="go">清空，重新開始</button>
+<a href="./">先不要，回飯店</a>
+</div>
+<div id="done" hidden>
+<p>清乾淨了。進去之後請簽你自己的暱稱。</p>
+<a href="./">辦理入住</a>
+</div>
+</main>
+<script>
+const SAVES=['delulu.register.','delulu.angu.','delulu.collectibles.','delulu.rohe.','delulu-office-finds-'];
+const BOOK='delulu.register.2', $=id=>document.getElementById(id);
+function show(){
+  let b=null;try{b=JSON.parse(localStorage.getItem(BOOK))}catch{}
+  $('now').textContent=b?`目前的住客：${b.guest||'還沒簽名'}　印章 ${(b.ids||[]).length} 枚${b.testStay?'（測試檔，不能登記）':''}`:'這台裝置上沒有住宿紀錄。';
+}
+const drop=name=>new Promise(r=>{try{const q=indexedDB.deleteDatabase(name);q.onsuccess=()=>r(true);q.onerror=q.onblocked=()=>r(false)}catch{r(false)}});
+$('go').onclick=async()=>{
+  $('go').disabled=true;
+  // Only the hotel's own saves. Language, settings (hotel-*) and other pages on this site stay.
+  for(const s of [localStorage,sessionStorage])for(const k of Object.keys(s))if(SAVES.some(p=>k.startsWith(p)))s.removeItem(k);
+  const ok=(await Promise.all(['delulu.v8','delulu.monitors'].map(drop))).every(Boolean);
+  if(!ok||localStorage.getItem(BOOK)){ $('go').disabled=false; $('now').textContent='沒有清乾淨。請先關掉其他開著飯店的分頁，再按一次。'; return }
+  show();$('ask').hidden=true;$('done').hidden=false;
+};
+show();
+</script>
+</body>
+</html>
