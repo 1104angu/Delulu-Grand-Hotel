@@ -129,39 +129,39 @@
 
 | 檔名 | 用途 |
 |---|---|
-| `assets/sounds/atlas.mp3` | 異相音樂片段 · 卡斯托 |
-| `assets/sounds/bees.mp3` | 異相音樂片段 · 微觀叛亂：阿爾法菌株進化論 |
-| `assets/sounds/canopy.mp3` | 異相音樂片段 · 席多瑪 |
-| `assets/sounds/choir.mp3` | 異相音樂片段 · 南街殷賑：1930偽人 |
-| `assets/sounds/compass.mp3` | 異相音樂片段 · 諾斯托斯 |
+| `assets/sounds/atlas.mp3` | 異象音樂片段 · 卡斯托 |
+| `assets/sounds/bees.mp3` | 異象音樂片段 · 微觀叛亂：阿爾法菌株進化論 |
+| `assets/sounds/canopy.mp3` | 異象音樂片段 · 席多瑪 |
+| `assets/sounds/choir.mp3` | 異象音樂片段 · 南街殷賑：1930偽人 |
+| `assets/sounds/compass.mp3` | 異象音樂片段 · 諾斯托斯 |
 | `assets/sounds/cough-chesty-fit.mp3` | 咳嗽 |
-| `assets/sounds/dining.mp3` | 異相音樂片段 · 荒神朝歌 |
-| `assets/sounds/flutter.mp3` | 異相音樂片段 · 卡齊米日 |
+| `assets/sounds/dining.mp3` | 異象音樂片段 · 荒神朝歌 |
+| `assets/sounds/flutter.mp3` | 異象音樂片段 · 卡齊米日 |
 | `assets/sounds/gramophone.mp3` | 留聲機播放音樂 |
 | `assets/sounds/honey.mp3` | 開始畫面《蜂蜜色失憶》 |
-| `assets/sounds/kings.mp3` | 異相音樂片段 · 黑白之吻：白兵與黑王的玫瑰戰爭 |
-| `assets/sounds/late.mp3` | 異相音樂片段 · 南洋一 |
-| `assets/sounds/lift.mp3` | 異相音樂片段 · 巴克・羅塞特 |
+| `assets/sounds/kings.mp3` | 異象音樂片段 · 黑白之吻：白兵與黑王的玫瑰戰爭 |
+| `assets/sounds/late.mp3` | 異象音樂片段 · 南洋一 |
+| `assets/sounds/lift.mp3` | 異象音樂片段 · 巴克・羅塞特 |
 | `assets/sounds/Muthari.mp3` | 片尾曲《Muthari》 |
-| `assets/sounds/north.mp3` | 異相音樂片段 · 貓大人，請上班 |
+| `assets/sounds/north.mp3` | 異象音樂片段 · 貓大人，請上班 |
 | `assets/sounds/ocean-sand-roar.mp3` | 海浪 |
-| `assets/sounds/pit.mp3` | 異相音樂片段 · SHB-0 |
-| `assets/sounds/polarnight.mp3` | 異相音樂片段 · 絲絨囚籠EX |
-| `assets/sounds/r201.mp3` | 異相音樂片段 · 牧神的地窖 |
-| `assets/sounds/r205.mp3` | 異相音樂片段 · 〈廟後〉 |
-| `assets/sounds/r206.mp3` | 異相音樂片段 · 潘 |
-| `assets/sounds/r208.mp3` | 異相音樂片段 · 放學後根本沒有鬼 |
-| `assets/sounds/r209.mp3` | 異相音樂片段 · 羅赫 |
+| `assets/sounds/pit.mp3` | 異象音樂片段 · SHB-0 |
+| `assets/sounds/polarnight.mp3` | 異象音樂片段 · 絲絨囚籠EX |
+| `assets/sounds/r201.mp3` | 異象音樂片段 · 牧神的地窖 |
+| `assets/sounds/r205.mp3` | 異象音樂片段 · 〈廟後〉 |
+| `assets/sounds/r206.mp3` | 異象音樂片段 · 潘 |
+| `assets/sounds/r208.mp3` | 異象音樂片段 · 放學後根本沒有鬼 |
+| `assets/sounds/r209.mp3` | 異象音樂片段 · 羅赫 |
 | `assets/sounds/react-applause-stadium.mp3` | 掌聲 |
-| `assets/sounds/row0.mp3` | 異相音樂片段 · 梅花江湖易數算命師——狛胡 |
-| `assets/sounds/snow.mp3` | 異相音樂片段 · UN/VEIL：白鎮 41 號 |
-| `assets/sounds/stillsecond.mp3` | 異相音樂片段 · 江止淵 |
-| `assets/sounds/sun.mp3` | 異相音樂片段 · 席多瑪EX |
+| `assets/sounds/row0.mp3` | 異象音樂片段 · 梅花江湖易數算命師——狛胡 |
+| `assets/sounds/snow.mp3` | 異象音樂片段 · UN/VEIL：白鎮 41 號 |
+| `assets/sounds/stillsecond.mp3` | 異象音樂片段 · 江止淵 |
+| `assets/sounds/sun.mp3` | 異象音樂片段 · 席多瑪EX |
 | `assets/sounds/toilet-flush-tank.mp3` | 沖水 |
-| `assets/sounds/token.mp3` | 異相音樂片段 · 哈瓦那 |
-| `assets/sounds/triple.mp3` | 異相音樂片段 · 禁男島的粉紅三夜：Melongeno |
-| `assets/sounds/wall.mp3` | 異相音樂片段 · 相馬大輔 |
-| `assets/sounds/wash.mp3` | 異相音樂片段 · 元老院肥皂案 |
+| `assets/sounds/token.mp3` | 異象音樂片段 · 哈瓦那 |
+| `assets/sounds/triple.mp3` | 異象音樂片段 · 禁男島的粉紅三夜：Melongeno |
+| `assets/sounds/wall.mp3` | 異象音樂片段 · 相馬大輔 |
+| `assets/sounds/wash.mp3` | 異象音樂片段 · 元老院肥皂案 |
 | `assets/angu/animal-bird-chirp-rise.mp3` | 安谷房間窗外鳥鳴。 |
 
 ## 範圍註記
