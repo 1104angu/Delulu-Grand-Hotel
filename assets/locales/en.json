@@ -202,7 +202,9 @@
   "line_036": "Delulu Grand Hotel　 ·　 1928",
   "line_037": "♫　Muthari",
   "line_038": "Pause",
-  "line_039": "Skip credits　›"
+  "line_039": "Skip credits　›",
+  "skip_note": "Don't go yet! Want to try for the fastest time? Watch to the end and you can.",
+  "skip_anyway": "Skip anyway　›"
  },
  "deck": {
   "line_001": "Get up　×",
@@ -298,7 +300,7 @@
   "line_015": "♫　Anomaly Records Catalog",
   "line_016": "Preview & download　↗",
   "line_017": "Replay credits",
-  "line_018": "Try Again",
+  "line_018": "Speedrun",
   "line_019": "Keep exploring　→",
   "line_020": "Hidden ending　／　Reverse Gaze",
   "line_021": "A note before checkout",
@@ -893,7 +895,7 @@
   "line_008": "Watch credits",
   "line_009": "Rewatch hidden ending",
   "line_010": "Checkout Card",
-  "retry": "Try Again",
+  "retry": "Speedrun",
   "line_012": "Stung　− 1 ♥",
   "line_013": "Whole hotel · {entry}",
   "line_014": "Lounge",

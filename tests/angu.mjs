@@ -229,7 +229,8 @@ test('30 stamps alone, ticket view and skipped credits do not unlock the restart
 });
 test('audio and silent end unlock the button, skip never reports completion',()=>{
  assert(bundle.includes('m>=201.2?T(!0)')&&bundle.includes('o.onended=()=>{u==='+'\x60roll\x60'+'&&T(!0)}'));
- assert(bundle.includes('i(\x60.skip\x60).onclick=()=>T()'));
+ // The first press only shows the reminder; the second calls T() without the finished flag.
+ assert(bundle.includes('if(!e.creditsSeen&&e.eligible&&!skipAsked){skipAsked=!0;skipNote();return}T()}'));
  angu.finishCredits(joe,'roll',true);assert(guest().creditsSeen)
 });
 test('cancel leaves all run data intact',()=>{
