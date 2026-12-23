@@ -211,9 +211,7 @@
   "line_002": "Tone · Tape",
   "line_003": "Subtitles on",
   "line_004": "Toggle subtitles",
-  "line_005": "Previous tape",
   "line_006": "Play",
-  "line_007": "Next tape",
   "line_008": "Subtitles off",
   "line_009": "Tone · Original",
   "line_010": "Switch to Angu's original voice",
@@ -229,7 +227,8 @@
   "line_020": "{title}　·　not yet recorded",
   "line_021": "Tape {index}　／　of 5",
   "now": "ROJO   ·   0{index}　{title}",
-  "action": "{action} · {title}"
+  "action": "{action} · {title}",
+  "line_022": "Pick a tape to put in the player."
  },
  "dispatch": {
   "line_001": "Havana",
