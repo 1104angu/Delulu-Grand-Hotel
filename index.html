@@ -22,7 +22,8 @@
     <meta name="twitter:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" data-lang-key="share.twitter_image_alt" />
     <title>[[share.line_007]]</title>
     <script type="module" crossorigin src="./assets/index-Cu0rZrRB.js?angu=22"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css?i18n=4">
+    <script type="module" src="./assets/angu/rotate.js?angu=1"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css?i18n=5">
   </head>
   <body>
     <main id="game">
@@ -134,10 +135,18 @@
       </section>
       <div class="version-tag"></div>
       <section id="rotate" class="touch-only">
-        <div class="eyebrow">[[start.line_022]]</div>
-        <svg width="84" height="84" viewBox="0 0 84 84" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
-          <rect x="10" y="31" width="64" height="34" rx="5"/><path d="M65 31v34M20 22q8-14 25-10l11 5m-6-11 6 11-11 4"/>
-        </svg><strong>[[start.rotate]]</strong><span>[[start.line_024]]</span>
+        <div class="rotate-door" aria-hidden="true"></div>
+        <div class="rotate-card">
+          <i class="rotate-phone" aria-hidden="true"></i>
+          <strong>[[start.rotate]]</strong>
+          <span class="rotate-note">[[start.line_024]]</span>
+          <span class="rotate-tip">[[start.rotate_tip]]</span>
+          <span class="rotate-app">[[start.rotate_app]]</span>
+          <span class="rotate-save" hidden>[[start.rotate_save]]</span>
+          <button type="button" id="rotate-lock" hidden>[[start.rotate_lock]]</button>
+          <button type="button" id="rotate-open">[[start.rotate_open]]</button>
+          <button type="button" id="rotate-copy"><b>[[start.rotate_copy]]</b><b hidden>[[start.rotate_copied]]</b></button>
+        </div>
       </section>
     </main>
   </body>
