@@ -214,11 +214,18 @@ const bundle=readFileSync(new URL('../assets/index-Cu0rZrRB.js',import.meta.url)
 // Run the shipped register against a fake clock and in-memory storage.
 const aStart=bundle.indexOf('var Op=new Set(Ep'),aEnd=bundle.indexOf('}},Pp=[{min:30')+2;
 assert(aStart>0&&aEnd>aStart);
-const Register=new Function('__angu','Ep',bundle.slice(aStart,aEnd)+';return Np')(angu,Array.from({length:32},(_,id)=>({id})));
+const fStart=bundle.indexOf('var __fusedNow=null;'),fEnd=bundle.indexOf('var __art=new Map;');
+assert(fStart>0&&fEnd>fStart);
+const Register=new Function('__angu','Ep',bundle.slice(fStart,fEnd)+bundle.slice(aStart,aEnd)+';return Np')(angu,Array.from({length:32},(_,id)=>({id})));
 const savedStay=mkStore();let tick=0;
 const guest=()=>new Register(savedStay,()=>tick);
 const joe=guest();joe.sign('房客乙');joe.ticking(true);
-tick=84758;joe.sting();joe.gold=true;joe.smokeDream=3;
+tick=84758;joe.sting();
+test('the hidden sting scene waits for the last heart and plays once',()=>{
+  const eve=new Register(mkStore(),()=>0),before=Array.from({length:12},()=>eve.sting(false));
+  assert(before.every(v=>v===false));assert.equal(eve.sting(true),true);assert.equal(eve.sting(true),false)
+});
+joe.gold=true;joe.smokeDream=3;
 for(let i=0;i<30;i++)joe.note(i);
 test('30 stamps alone, ticket view and skipped credits do not unlock the restart',()=>{
  assert(joe.eligible);assert.equal(joe.restart(),false);assert.equal(joe.duration,84758);
