@@ -6,6 +6,7 @@ const android = /Android/i.test(ua);
 const apple = /iPhone|iPad|iPod/i.test(ua);
 const line = /\bLine\//i.test(ua);
 const inApp = line || /Barcelona|Threads|Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|Twitter|TikTok|musical_ly|BytedanceWebview|Snapchat|Discord/i.test(ua)
+  || /(^|\/\/|\.)caveduck\./i.test(document.referrer) || document.referrer.startsWith('android-app://') || window.top !== window
   || (android && /; wv\)/.test(ua)) || (apple && !/Safari\//.test(ua));
 
 function address() {
@@ -15,6 +16,8 @@ function address() {
   return url;
 }
 function open() {
+  // Some apps ignore the request. Leave the guest with the address instead.
+  setTimeout(() => { if (document.visibilityState === 'visible' && document.hasFocus()) copy(true); }, 1600);
   const url = address();
   if (line) {
     url.searchParams.set('openExternalBrowser', '1');
@@ -25,7 +28,7 @@ function open() {
   } else if (apple) location.href = 'x-safari-' + url.href;
   else window.open(url.href, '_blank', 'noopener');
 }
-async function copy() {
+async function copy(quiet) {
   const text = address().href;
   let done = false;
   try { await navigator.clipboard.writeText(text); done = true; } catch {}
@@ -40,7 +43,10 @@ async function copy() {
     try { done = document.execCommand('copy'); } catch {}
     field.remove();
   }
-  if (!done) return void window.prompt('', text);
+  if (!done) {
+    if (quiet !== true) window.prompt('', text);
+    return;
+  }
   const [idle, copied] = box.querySelectorAll('#rotate-copy b');
   idle.hidden = true;
   copied.hidden = false;

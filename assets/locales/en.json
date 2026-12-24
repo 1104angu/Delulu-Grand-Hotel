@@ -1091,7 +1091,7 @@
   "signature": "Guest signature",
   "placeholder": "Enter your nickname",
   "enter": "Enter the hotel",
-  "rotate_tip": "Nothing happens? Turn off your phone's rotation lock first.",
+  "rotate_tip": "Nothing happens? Turn off your phone's rotation lock, or open this in your browser.",
   "rotate_lock": "Turn it for me",
   "rotate_app": "You opened this inside an app, so the screen may not turn. Please check in from your browser.",
   "rotate_open": "Open in browser",
