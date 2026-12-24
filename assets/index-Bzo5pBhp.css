@@ -32,3 +32,7 @@ html:not([lang^=zh]) .touch #rotate strong{font-size:22px;letter-spacing:.04em}
 @keyframes rotate-phone{0%,22%{transform:none}48%,84%{transform:rotate(90deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#rotate .rotate-phone{animation:none;transform:rotate(90deg)}}
 html[lang=ja] .touch #rotate strong{font-size:20px;letter-spacing:0}
+@media (orientation:portrait){
+#rotate::before{content:"";position:absolute;z-index:2;top:calc(var(--t) + 6px);left:16px;right:16px;height:22px;pointer-events:none;background:linear-gradient(#fff,#fff) 0 0/22px 2px,linear-gradient(#fff,#fff) 0 0/2px 22px,linear-gradient(#fff,#fff) 100% 0/22px 2px,linear-gradient(#fff,#fff) 100% 0/2px 22px;background-repeat:no-repeat;opacity:.9}
+#rotate::after{content:"REC";position:absolute;z-index:2;top:calc(var(--t) + 18px);left:30px;padding-left:20px;font:600 17px/20px Cascadia Mono,Consolas,Menlo,monospace;letter-spacing:.08em;color:#fff;text-shadow:0 0 5px #000,0 1px 3px #000;pointer-events:none;background:radial-gradient(circle at 6px 10px,#f4242f 5.5px,transparent 6px)}
+}
