@@ -82,5 +82,8 @@ html:is([lang=ko],[lang=ja]) .touch :is(#jump,#sit){font-size:11px;letter-spacin
 @media (prefers-reduced-motion:reduce){.souls #game-over .souls-end{animation:none}}
 .souls #game-over{background:radial-gradient(#0b0505f2,#000 80%)}
 @media (width<=820px){.touch #difficulty{flex-direction:column;align-items:stretch;gap:5px}.touch #difficulty button{min-width:108px}}
-.touch:has(#camcorder[aria-pressed=true]) .hint{left:calc(50% + (var(--l) - var(--r)) / 2 - 25px);max-width:calc(100% - var(--l) - var(--r) - 372px)}
+.touch:has(#camcorder[aria-pressed=true]) .hint{bottom:auto;top:calc(var(--t) + 64px);max-width:min(420px,54vw)}
+.touch #frozen{left:auto;right:var(--r);top:calc(var(--t) + 104px);transform:none}
+.touch:has(#camcorder[aria-pressed=true]) .toast{top:calc(var(--t) + 64px)}
+.touch:has(#camcorder[aria-pressed=true]) #game:has(.toast.is-visible) .hint{visibility:hidden}
 .touch .toast{top:45%}
