@@ -354,9 +354,9 @@
   "locked": "Projection Booth　·　Locked　／　Rojo's tapes {count} / 5"
  },
  "guide": {
-  "line_001": "Move on the left, swipe on the right to look",
+  "line_001": "Left stick to walk, outer ring to walk briskly. Swipe right side to look",
   "line_002": "WASD to move, mouse or arrow keys to look",
-  "line_003": "Tap V8",
+  "line_003": "Tap V8 at the lower right",
   "line_004": "Press V to raise the V8",
   "line_005": "Tap \"Map\" at bottom left",
   "line_006": "Press M for the map",
@@ -399,7 +399,7 @@
   "line_043": "Find all five of Rojo's tapes to put Rojo's background on your checkout card. Open \"Tapes\" in the Guest Register to see the covers. Tapes don't count as stamps. The bed in 207 is good for a night's sleep.",
   "line_044": "Watch out for staff",
   "line_045": "There are no staff in 207 or the screening room.",
-  "line_046": "Touching staff gets you stung and costs a heart. When all ten are gone you can check in again; your stamps and total time are kept.",
+  "line_046": "Touching staff gets you stung and costs a heart. When they are all gone you can check in again; your stamps and total time are kept. Pick a difficulty before you check in: Normal gives you 10 hearts, Soulslike only 3.",
   "line_047": "Map & Guest Register",
   "line_048": "Tap \"Map\" at bottom left for this floor; tap \"Log\" for stamps and tapes.",
   "line_049": "Press M to view this floor; press again to close. Press J for stamps and tapes.",
@@ -407,7 +407,7 @@
   "line_051": "The stopwatch pauses while you view the map or register, pause, or switch tabs. After clearing, you can start a new run and chase your personal best.",
   "line_052": "The fastest prize, \"Angu's Cyber Smooch,\" is judged separately and only uses full timing from the front entrance.",
   "line_053": "Moving & interacting",
-  "line_054": "Hold the stick with your left thumb. With your right, drag to look, tap \"Brisk\" to change speed, jump, or raise the V8. Tap objects to interact; tap \"Radio\" in the lounge to listen.",
+  "line_054": "Hold the stick with your left thumb: the inner ring walks, the outer ring walks briskly. With your right, drag to look, or use the hexagon buttons at the lower right to jump, raise the V8, take photos and hold staff. Tap objects to interact; tap \"Radio\" in the lounge to listen.",
   "line_055": "WASD to move, mouse to look, Shift to walk briskly, Space to jump. Click objects to interact; press R in the lounge for the radio. Esc pauses. H brings up this guide.",
   "line_056": "DELULU　/　GUEST GUIDE",
   "line_057": "Guest Guide",
@@ -542,10 +542,11 @@
  },
  "lost": {
   "saved": "Anomaly record　{count}　kept",
+  "souls": "YOU DIED",
   "line_002": "DELULU　 GRAND HOTEL　 ·　 1928",
   "line_003": "Your stay has ended",
   "line_004": "GAME OVER",
-  "line_005": "Check in again　·　10 ♥"
+  "line_005": "Check in again"
  },
  "lottery": {
   "line_001": "Draws go from the top prize down. If you miss, you join the next round. One win per person.",
@@ -1071,6 +1072,9 @@
  },
  "start": {
   "line_001": "D E L U L U　／　G R A N D　 H O T E L　 ·　1 9 2 8",
+  "difficulty": "Difficulty",
+  "normal": "Normal",
+  "souls": "Soulslike",
   "title": "Delulu Grand Hotel",
   "line_003": "Sound on is recommended. Listen for footsteps.",
   "line_004": "Fright level 2",

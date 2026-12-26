@@ -21,9 +21,9 @@
     <meta name="twitter:image" content="https://1104angu.github.io/Delulu-Grand-Hotel/og.jpg" />
     <meta name="twitter:image:alt" content="Delulu 大飯店的長走廊，六角花紋地毯盡頭站著兩名紅制服員工。" data-lang-key="share.twitter_image_alt" />
     <title>[[share.line_007]]</title>
-    <script type="module" crossorigin src="./assets/index-Cu0rZrRB.js?angu=24"></script>
+    <script type="module" crossorigin src="./assets/index-Cu0rZrRB.js?angu=25"></script>
     <script type="module" src="./assets/angu/rotate.js?angu=2"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css?i18n=6">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bzo5pBhp.css?i18n=7">
   </head>
   <body>
     <main id="game">
@@ -40,26 +40,25 @@
       <div id="frozen" hidden></div>
       <div id="sting"></div>
       <section id="game-over" hidden>
-        <div>[[lost.line_002]]</div><h2>[[lost.line_003]]</h2>
+        <div>[[lost.line_002]]</div><h2 class="plain">[[lost.line_003]]</h2><h2 class="souls-end">[[lost.souls]]</h2>
         <p>[[lost.line_004]]</p>
         <p data-count="lost.saved"><strong></strong></p>
-        <button type="button" id="return-to-hotel">[[lost.line_005]]</button>
+        <button type="button" id="return-to-hotel"><span>[[lost.line_005]]</span>　·　<b>10</b> ♥</button>
       </section>
       <div id="hint" class="hint">[[hud.line_003]]</div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
       <div class="touch-layer" id="touch-layer" hidden>
-        <div id="stick" aria-hidden="true"><i></i></div>
+        <div id="stick" aria-hidden="true"><i></i><b>[[hud.line_017]]</b></div>
         <button type="button" id="register" aria-label="[[hud.register]]">[[hud.line_007]]</button>
         <button type="button" id="question" hidden>[[hud.line_008]]</button>
         <button type="button" id="pause" aria-label="[[hud.line_009]]">[[hud.pause]]</button>
-        <button type="button" id="camcorder" aria-label="[[hud.line_011]]" aria-pressed="false">[[hud.line_012]]</button>
-        <button type="button" id="pin-staff" hidden>[[hud.line_013]]</button>
-        <button type="button" id="shutter" hidden>[[hud.line_014]]</button>
+        <button type="button" id="camcorder" aria-label="[[hud.line_011]]" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11v9H3zM14 11l6-3v9l-6-3M5 8V5h5v3"/><circle cx="8.5" cy="12.5" r="2"/></svg><span>[[hud.line_012]]</span></button>
+        <button type="button" id="pin-staff" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M6 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3M3 7V3h4M17 3h4v4"/></svg><span>[[hud.line_013]]</span></button>
+        <button type="button" id="shutter" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.7"/></svg><span>[[hud.line_014]]</span></button>
         <div class="actions">
-          <button type="button" id="listen" hidden>[[hud.line_015]]</button>
-          <button type="button" id="sit" hidden>[[hud.line_016]]</button>
-          <button type="button" id="brisk" aria-pressed="false">[[hud.line_017]]</button>
-          <button type="button" id="jump">[[hud.line_018]]</button>
+          <button type="button" id="listen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM7 9l10-5"/><circle cx="9" cy="14.5" r="2.5"/><path d="M14.500 13H17M14.500 16.500H17"/></svg><span>[[hud.line_015]]</span></button>
+          <button type="button" id="sit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V4h10v8M4 10v7h16v-7M7 12h10v5M6 17v3M18 17v3"/></svg><span>[[hud.line_016]]</span></button>
+          <button type="button" id="jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v10M5 20h14"/></svg><span>[[hud.line_018]]</span></button>
         </div>
       </div>
       <button type="button" id="map-open" hidden aria-controls="folio" aria-haspopup="dialog" aria-label="[[hud.line_019]]">
@@ -123,6 +122,7 @@
         <label class="tilt"><input type="checkbox" id="head-bob"> [[settings.head_bob]]</label>
         </details>
         <button type="button" id="lobby-music" aria-pressed="false">[[start.line_018]]</button>
+        <div id="difficulty" role="group" aria-label="[[start.difficulty]]"><span>[[start.difficulty]]</span><button type="button" value="normal" aria-pressed="true"><span>[[start.normal]]</span> 10 ♥</button><button type="button" value="souls" aria-pressed="false"><span>[[start.souls]]</span> 3 ♥</button></div>
         <div class="check-in">
           <label class="signature" for="guest-name">
             <span>[[start.signature]]</span>

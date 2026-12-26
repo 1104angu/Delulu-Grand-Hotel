@@ -37,3 +37,50 @@ html[lang=ja] .touch #rotate strong{font-size:20px;letter-spacing:0}
 #rotate::after{content:"REC";position:absolute;z-index:2;top:calc(var(--t) + 18px);left:30px;padding-left:20px;font:600 17px/20px Cascadia Mono,Consolas,Menlo,monospace;letter-spacing:.08em;color:#fff;text-shadow:0 0 5px #000,0 1px 3px #000;pointer-events:none;background:radial-gradient(circle at 6px 10px,#f4242f 5.5px,transparent 6px)}
 }
 #rotate:not(.in-app) #rotate-lock:not([hidden])~#rotate-open{background:#1d1712;color:#ead9b2;border-color:#a58754;box-shadow:none;font-weight:inherit;margin-top:0}
+/* Phone controls: honeycomb at the right thumb, two-ring stick at the left */
+.touch-layer .actions{display:contents}
+.touch :is(#camcorder,#shutter,#pin-staff,#listen,#sit,#jump){--w:70px;--edge:#c9a25c;--face:#0d1f1eeb;position:absolute;top:auto;right:calc(var(--r) + var(--x));bottom:calc(var(--b) + var(--y));grid-area:auto;width:var(--w);height:calc(var(--w)*.866);min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:var(--edge);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#f8eacb;font-size:12px;line-height:1.15;letter-spacing:.04em;isolation:isolate}
+.touch :is(#camcorder,#shutter,#pin-staff,#listen,#sit,#jump):before{content:"";position:absolute;z-index:-1;inset:2px;background:var(--face);clip-path:inherit}
+.touch :is(#camcorder,#shutter,#pin-staff,#listen,#sit,#jump)[hidden]{display:none}
+.touch-layer button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.touch-layer button :is(svg,span){pointer-events:none}
+.touch #camcorder{--w:94px;--x:54px;--y:0px;--face:#3b2a17f2;font-size:14px;font-weight:700}
+.touch #camcorder svg{width:32px;height:32px}
+.touch #jump{--x:0px;--y:44px}
+.touch #shutter{--x:58px;--y:85px}
+.touch #pin-staff{--x:131px;--y:44px}
+.touch #sit{--x:131px;--y:108px}
+.touch #listen{--x:0px;--y:108px}
+.touch :is(#camcorder,#shutter,#pin-staff,#listen,#sit,#jump):is(:active,[aria-pressed=true]){--edge:#fff3cf;--face:#e3c28c;color:#221808;text-shadow:none}
+html:is([lang=ko],[lang=ja]) .touch :is(#jump,#sit){font-size:11px;letter-spacing:0}
+.touch #register{right:calc(var(--r) + 73px)}
+.touch.exploring #tip-bulb{right:calc(var(--r) + 134px)}
+#stick{left:calc(var(--l) + 75px);width:150px;height:150px;opacity:.85;background:radial-gradient(circle,#16120d66 0 45px,#e5bd7499 45.5px 46.5px,#16120d30 47px);border-color:#e5bd7466}
+#stick i{grid-area:1/1;width:46px;height:46px}
+#stick b{grid-area:1/1;align-self:start;margin-top:8px;color:#f3dcaa;font-size:11px;font-weight:600;letter-spacing:.06em;text-shadow:0 1px 3px #000}
+#stick.fast{border-color:#ffe2a0;background:radial-gradient(circle,#16120d66 0 45px,#ffe2a0 45.5px 46.5px,#d9a84a5c 47px)}
+#stick.fast i{background:#f0ce86;border-color:#fff3cf}
+#stick.fast b{color:#fff6dc}
+.touch #map-open{bottom:calc(var(--b) + 158px)}
+@media (height<=295px){.touch #map-open{left:calc(var(--l) + 160px);bottom:calc(var(--b) + 76px)}}
+.touch .hint,.touch .hint[data-lesson]{max-width:calc(100% - var(--l) - var(--r) - 340px)}
+.touch .hint[data-lesson]{font-size:13px}
+
+/* Difficulty at check-in */
+#difficulty{position:absolute;left:max(24px,env(safe-area-inset-left));bottom:24px;display:flex;align-items:center;gap:6px;color:#e6d3a6;font-size:13px}
+#difficulty[hidden]{display:none}
+#difficulty>span{margin-right:4px;letter-spacing:.1em;text-shadow:0 1px 4px #000}
+#difficulty button{min-width:0;min-height:44px;margin:0;padding:0 12px;border:1px solid #c3a470b5;border-radius:0;background:#13120feb;box-shadow:none;color:#ead9b2;font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}
+#difficulty button[aria-pressed=true]{background:#e2c994;color:#2a2013}
+#difficulty button[value=souls][aria-pressed=true]{background:#7c1a17;border-color:#e07a5f;color:#ffe6d2}
+.touch #difficulty{left:var(--l);bottom:var(--b)}
+.touch #difficulty>span{display:none}
+.touch .start-panel:has(#guest-name:focus) #difficulty{display:none}
+#game-over .souls-end,.souls #game-over .plain,.souls #game-over .plain~p:first-of-type{display:none}
+.souls #game-over .souls-end{display:block;color:#b3211c;font:500 clamp(44px,15vh,104px)/1.1 "Times New Roman",Georgia,serif;letter-spacing:.12em;text-shadow:0 0 34px #6d0b0899;animation:souls-end 2.2s ease-out}
+@keyframes souls-end{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){.souls #game-over .souls-end{animation:none}}
+.souls #game-over{background:radial-gradient(#0b0505f2,#000 80%)}
+@media (width<=820px){.touch #difficulty{flex-direction:column;align-items:stretch;gap:5px}.touch #difficulty button{min-width:108px}}
+.touch:has(#camcorder[aria-pressed=true]) .hint{left:calc(50% + (var(--l) - var(--r)) / 2 - 25px);max-width:calc(100% - var(--l) - var(--r) - 372px)}
+.touch .toast{top:45%}
