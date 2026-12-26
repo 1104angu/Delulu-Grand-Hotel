@@ -87,3 +87,5 @@ html:is([lang=ko],[lang=ja]) .touch :is(#jump,#sit){font-size:11px;letter-spacin
 .touch:has(#camcorder[aria-pressed=true]) .toast{top:calc(var(--t) + 64px)}
 .touch:has(#camcorder[aria-pressed=true]) #game:has(.toast.is-visible) .hint{visibility:hidden}
 .touch .toast{top:45%}
+.touch .start-panel:has([hidden]>#guest-name) #difficulty{bottom:calc(var(--b) + 106px)}
+body:not(.touch) .start-panel:has([hidden]>#guest-name) #difficulty{bottom:124px;z-index:1}
