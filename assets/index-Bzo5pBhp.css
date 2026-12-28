@@ -88,7 +88,7 @@ html:is([lang=ko],[lang=ja]) .touch :is(#jump,#sit){font-size:11px;letter-spacin
 .touch:has(#camcorder[aria-pressed=true]) #game:has(.toast.is-visible) .hint{visibility:hidden}
 .touch .toast{top:45%}
 .touch .start-panel:has([hidden]>#guest-name) #difficulty{bottom:calc(var(--b) + 106px)}
-body:not(.touch) .start-panel:has([hidden]>#guest-name) #difficulty{bottom:124px;z-index:1}
+body:not(.touch) #difficulty{top:76px;bottom:auto;left:max(20px,env(safe-area-inset-left))}
 
 /* Frosted glass for the phone controls */
 .touch{--glass:linear-gradient(155deg,#ffffff38,#ffffff0d 42%,#0e181a47);--lit:linear-gradient(155deg,#fff6dccc,#f0c977a6)}
@@ -115,3 +115,24 @@ body:not(.touch) .start-panel:has([hidden]>#guest-name) #difficulty{bottom:124px
 .touch #lobby-music[aria-pressed=true]{color:#ffe0a0}
 .touch :is(.hint:not(:empty),.toast:not(:has(.smoke-reply)),#frozen,.broadcast-caption){background:linear-gradient(155deg,#ffffff1f,#ffffff08 45%,#0000),#0e181a80;-webkit-backdrop-filter:blur(9px) saturate(1.4) brightness(.7);backdrop-filter:blur(9px) saturate(1.4) brightness(.7);border:1px solid #ffffff3d;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff2e,0 3px 14px #0004;text-shadow:0 1px 3px #000c}
 .touch .broadcast-caption:empty{display:none}
+
+/* Desktop text size (--tz is set on body) */
+#text-size{position:absolute;right:24px;top:76px;z-index:3;display:flex;align-items:center;color:#f5d99d;background:#101513db;border:1px solid #e5bd747a;border-radius:4px}
+#text-size button{min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:600 13px/1 system-ui,sans-serif;letter-spacing:0}
+#text-size button:last-child{font-size:21px}
+#text-size button:is(:hover,:focus-visible):enabled{background:#423318;color:#fff1b3}
+#text-size button:disabled{opacity:.35;cursor:default}
+#text-size output{min-width:46px;text-align:center;font:13px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.touch #text-size{display:none}
+body:not(.touch) :is(.hud,.hint,.toast,#frozen,.broadcast-caption,#havana-caption,#havana-replay,#prize-note,.office-slip,#guest-guide>*,#folio:not(.quick-map) article,#guest-disc>:not(.record-set)){zoom:var(--tz,1)}
+/* The check-in screen is crowded, so it only grows a little, and only in wide windows. */
+@media (width>=1200px){body:not(.touch) :is(#tip-bulb,#map-open,.sound-note,.start-panel>p,.controls,.settings,.hotel-language,#text-size,#lobby-music,#difficulty,.check-in){zoom:calc(1 + (var(--tz,1) - 1) * .4)}
+body:not(.touch) .settings[open]{max-height:66vh}}
+body:not(.touch) .hint{white-space:normal;text-align:center;width:max-content;max-width:min(calc((100vw - 370px) / var(--tz,1)),620px)}
+body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 370px) / var(--tz,1)),520px)}
+html[lang=en] body:not(.touch) #folio .ang-tab{font-size:12px;letter-spacing:-.01em;padding:0 2px}
+body:not(.touch) #havana-caption{max-width:min(calc(85vw / var(--tz,1)),720px)}
+body:not(.touch) .broadcast-caption{max-width:calc(80vw / var(--tz,1))}
+body:not(.touch) #guest-guide{width:min(calc(746px * var(--tz,1)),90vw)}
+@media(max-width:1100px){#text-size{top:130px}}
+@media(max-width:1199px){body:not(.touch) #guest-disc>:not(.record-set){zoom:calc(1 + (var(--tz,1) - 1) * .4)!important}body:not(.touch) .hint,body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 490px) / var(--tz,1)),520px)}}

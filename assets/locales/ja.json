@@ -983,6 +983,10 @@
  },
  "settings": {
   "language": "言語",
+  "text_size": "文字サイズ",
+  "text_smaller": "文字を小さく",
+  "text_larger": "文字を大きく",
+  "text_glyph": "あ",
   "summary": "言語・画質・視点速度",
   "quality": "画質",
   "line_004": "自動",

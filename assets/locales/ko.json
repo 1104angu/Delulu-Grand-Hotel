@@ -983,6 +983,10 @@
  },
  "settings": {
   "language": "언어",
+  "text_size": "글자 크기",
+  "text_smaller": "글자 작게",
+  "text_larger": "글자 크게",
+  "text_glyph": "가",
   "summary": "언어, 화질, 시점 속도",
   "quality": "화질",
   "line_004": "자동",

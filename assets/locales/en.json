@@ -983,6 +983,10 @@
  },
  "settings": {
   "language": "Language",
+  "text_size": "Text size",
+  "text_smaller": "Smaller text",
+  "text_larger": "Larger text",
+  "text_glyph": "A",
   "summary": "Language, quality & look speed",
   "quality": "Quality",
   "line_004": "Auto",
